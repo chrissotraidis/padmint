@@ -1,7 +1,7 @@
 # What PadMint still needs
 
 This page answers **"what do we still need to do for PadMint?"** Start here when
-continuing work. **Where we are** (29 November 2026, PadMint **0.6.11**) is the
+continuing work. **Where we are** (1 December 2026, PadMint **0.6.12**) is the
 first section; then what is built but not published. The platform counts under
 "Where it stands" remain the 12 November snapshot, and the dated sections after it
 are history with their evidence. Any PR that finishes an item below updates this
@@ -15,15 +15,15 @@ Evidence and history live in other files:
 - [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md): wording decisions
 - [ROADMAP.md](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md): longer-term ideas and earlier handoffs
 
-## Where we are — 29 November 2026
+## Where we are — 1 December 2026
 
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
 
-- **PadMint:** [0.6.11](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.11)
-  is the latest release (SunPad 0.4.0 on its new engine). The catalog audit
-  reads the 34 published game recipes with zero problems (29 November); the
-  other catalog entries are ready-made apps and paused EctoPad.
+- **PadMint:** [0.6.12](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.12)
+  is the latest release (MeleePad 0.4.1 on its native engine, with Slippi
+  3.7.0). The catalog audit reads the 34 published game recipes with zero
+  problems; the other catalog entries are ready-made apps and paused EctoPad.
   The next PadMint release would carry the library's TV changes
   ([#294](https://github.com/chrissotraidis/padmint/pull/294)), which wait for a
   TV retest.
@@ -33,8 +33,8 @@ the detail and the evidence.
   fixes built and held (the table below).
 - **Chris's iPad (iPad Pro 12.9-inch, 6th generation):** every catalog game is
   at or ahead of its published release, including KartPad 0.8.13 (279), SunPad
-  0.4.0 (22) and the held TV builds, and each answers its padmint-<game> link.
-  The PadMint library app on it is 0.6.11 (17) with #294.
+  0.4.0 (22), MeleePad 0.4.1 (47) and the held TV builds, and each answers its
+  padmint-<game> link. The PadMint library app on it is 0.6.12 (18) with #294.
 - **Backups on the Mac:** one latest verified backup per game in
   `~/.codex/private/ipad-backups-20261119/<game>` (its manifest.json names it),
   and the library app's in `~/.codex/private/tv-rollout/staging/padmint-abrmqbd6`.
@@ -58,14 +58,14 @@ of this table. What to test on the TV for each is in [TV-TESTS.md](TV-TESTS.md).
 
 | App | Built and on the iPad | PR | Fixes | Before release |
 |---|---|---|---|---|
-| MeleePad | 0.3.2 (40) | [meleepad#63](https://github.com/chrissotraidis/meleepad/pull/63) | Full-speed menus and loading on v1.02; TV orientations | Merge [RecompCore#71](https://github.com/chrissotraidis/RecompCore/pull/71), then [ModernGekko#5](https://github.com/chrissotraidis/ModernGekko/pull/5), then #63. Player check needs the base app as its fifth argument |
+| MeleePad | 0.4.1 (47) | [meleepad#63](https://github.com/chrissotraidis/meleepad/pull/63) | TV orientations | 0.4.1 is published (native engine), so release #63 as 0.4.2 |
 | TribesPad | 0.3.2 (8) | [tribespad#47](https://github.com/chrissotraidis/tribespad/pull/47) | Tribes 2 crash on Play; TV display | |
 | KidPad | 2.0.1 (4) | [kidpad#8](https://github.com/chrissotraidis/kidpad/pull/8) | Screen flashing on the TV | The draft 2.0.1 release and its tag point at the previous main: move the tag or release 2.0.2 |
 | ETPad | 0.1.1 (3) | [etpad#6](https://github.com/chrissotraidis/etpad/pull/6) | Crash when the TV disconnects | 0.1.1 is published, so release as 0.1.2 |
 | AgePad | 1.2.1 (6) | [agepad#20](https://github.com/chrissotraidis/agepad/pull/20) | Closing on first launch from PadMint | Black screen on quit is still open |
 | GoldenPad | 0.3.3 (22) | [goldenpad#63](https://github.com/chrissotraidis/goldenpad/pull/63) | Right-stick speed setting; TV display (#62, merged) | |
 | DaggerPad | 0.1.1 (7) | [daggerpad#12](https://github.com/chrissotraidis/daggerpad/pull/12) | iPad controller scheme; TV display (#11, merged) | |
-| PadMint library app | 0.6.11 (17) | [padmint#294](https://github.com/chrissotraidis/padmint/pull/294) | TV hint bar, text size on bigger TVs, logo position | Ships in the next PadMint release |
+| PadMint library app | 0.6.12 (18) | [padmint#294](https://github.com/chrissotraidis/padmint/pull/294) | TV hint bar, text size on bigger TVs, logo position | Ships in the next PadMint release |
 | KartPad | (TV change not built) | branch `codex/tv-extended-display-rebased` | TV orientations | 0.8.13 shipped without it; ship it with the next KartPad release |
 
 Also unpublished, for other reasons:
@@ -77,8 +77,8 @@ Also unpublished, for other reasons:
   [bearbirdpad#34](https://github.com/chrissotraidis/bearbirdpad/pull/34),
   [dinopad#27](https://github.com/chrissotraidis/dinopad/pull/27)).
 - **Open bugs with no fix yet:** AgePad's black screen on quit, Starsiege
-  stopping input with a controller, GoldenPad textures, MeleePad matches at
-  33–44 fps.
+  stopping input with a controller, GoldenPad textures. MeleePad's 33–44 fps
+  matches are fixed in 0.4.1, whose native engine holds 60 FPS on USA v1.02.
 
 On 28 November every catalog game on Chris's iPad was at or ahead of its
 published release (KartPad 0.8.13 and SunPad 0.4.0 included), and each answers

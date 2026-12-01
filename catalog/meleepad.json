@@ -15,13 +15,13 @@
   ],
   "host_notes": {
     "windows": {
-      "text": "Experimental on Windows: this build has completed on Windows 11 ARM64, but a Windows-built copy hasn't been installed and played on an iPhone or iPad yet, and a native x64 Windows PC hasn't been tried.",
+      "text": "Experimental on Windows: this build has completed on Windows 11 ARM64, but a Windows-built copy hasn't been installed and played on an iPhone or iPad yet, and a native x64 Windows PC hasn't been tried. The faster native engine for v1.02 is built only on a Mac, so a Windows-built copy plays on the translated engine.",
       "translations": {
         "es": {
-          "text": "Experimental en Windows: esta compilación se completó en Windows 11 ARM64, pero todavía no se ha instalado ni jugado en un iPhone o iPad una copia creada en Windows, y no se ha probado en un PC con Windows x64 nativo."
+          "text": "Experimental en Windows: esta compilación se completó en Windows 11 ARM64, pero todavía no se ha instalado ni jugado en un iPhone o iPad una copia creada en Windows, y no se ha probado en un PC con Windows x64 nativo. El motor nativo más rápido para v1.02 solo se compila en un Mac, así que una copia creada en Windows usa el motor traducido."
         },
         "pt": {
-          "text": "Experimental no Windows: esta compilação foi concluída no Windows 11 ARM64, mas uma cópia criada no Windows ainda não foi instalada e jogada num iPhone ou iPad, e um PC com Windows x64 nativo ainda não foi testado."
+          "text": "Experimental no Windows: esta compilação foi concluída no Windows 11 ARM64, mas uma cópia criada no Windows ainda não foi instalada e jogada num iPhone ou iPad, e um PC com Windows x64 nativo ainda não foi testado. O motor nativo mais rápido para v1.02 só é compilado num Mac, então uma cópia criada no Windows usa o motor traduzido."
         }
       }
     }
@@ -29,14 +29,14 @@
   "game_ids": [
     "GALE01"
   ],
-  "free_space_gb": 8,
+  "free_space_gb": 12,
   "player_help": "https://github.com/chrissotraidis/meleepad#get-meleepad",
   "reviewed_revision": null,
-  "notes": "Empty app plus a game module made from the player's own disc (D11: no Nintendo keys in the published app).",
+  "notes": "Empty app plus what PadMint builds on the player's computer: a game module from their own disc and, on a Mac, the native v1.02 engine (melee-pc) and the Slippi module (D11: no Nintendo keys in the published app).",
   "manifest": null,
   "before_build": {
     "commands": [
-      "brew install ripgrep",
+      "brew install ripgrep gcc",
       "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh",
       ". \"$HOME/.cargo/env\"",
       "rustup toolchain install 1.88.0 --target aarch64-apple-ios"
