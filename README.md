@@ -345,3 +345,6 @@ trademarks of their owners. This repository contains no game data, ROMs, disc
 images or extracted assets. You need your own legally obtained copy of each
 game, and PadMint builds it on your own machine.
 
+## License
+
+PadMint is released under the [MIT License](https://github.com/chrissotraidis/padmint/blob/main/LICENSE).
