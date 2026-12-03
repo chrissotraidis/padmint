@@ -15,6 +15,8 @@ Evidence and history live in other files:
 - [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md): wording decisions
 - [ROADMAP.md](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md): longer-term ideas and earlier handoffs
 
+A local game recipe can now declare `n64` as its build target and return a private cartridge. The first requesting project is Montezuma's Return!. Catalog publication is a separate release decision.
+
 ## Where we are — 1 December 2026
 
 Ask "where are we at?" and this section is the answer; the rest of the page has

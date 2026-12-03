@@ -279,7 +279,7 @@ These folders can contain private game files; inspect them before removing them.
 
 `windows-*` in a target's `hosts` means **this Windows computer can run the
 build**. It does not create a Windows desktop game. The target still names its
-player device (`ios`, `macos`, `android` or `windows`); an iPhone target built
+player device (for example `ios`, `macos`, `android`, `windows` or `n64`); an iPhone target built
 with Windows tools produces an iPhone/iPad `.ipa`. Label that copy **Build
 here** in the app or release notes, never “Windows version”. A separate **GitHub
 Mac** route means GitHub's macOS runner performs the build after PadMint starts
