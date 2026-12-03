@@ -1,7 +1,7 @@
 # What PadMint still needs
 
 This page answers **"what do we still need to do for PadMint?"** Start here when
-continuing work. **Where we are** (1 December 2026, PadMint **0.6.12**) is the
+continuing work. **Where we are** (3 December 2026, PadMint **0.6.13**) is the
 first section; then what is built but not published. The platform counts under
 "Where it stands" remain the 12 November snapshot, and the dated sections after it
 are history with their evidence. Any PR that finishes an item below updates this
@@ -21,15 +21,16 @@ Evidence and history live in other files:
 
 A local game recipe can now declare `n64` as its build target and return a private cartridge. The first requesting project is Montezuma's Return!. Catalog publication is a separate release decision.
 
-## Where we are — 1 December 2026
+## Where we are — 3 December 2026
 
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
 
-- **PadMint:** [0.6.12](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.12)
-  is the latest release (MeleePad 0.4.1 on its native engine, with Slippi
-  3.7.0). The catalog audit reads the 34 published game recipes with zero
-  problems; the other catalog entries are ready-made apps and paused EctoPad.
+- **PadMint:** [0.6.13](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.13)
+  is the latest release (rustup's `cargo` found from the Mac app, setup lines
+  that hide once done, SnapPad's `pigment64` line). The catalog audit reads the
+  34 published game recipes with zero problems; the other catalog entries are
+  ready-made apps and paused EctoPad.
   The next PadMint release would carry the library's TV changes
   ([#294](https://github.com/chrissotraidis/padmint/pull/294)), which wait for a
   TV retest.
