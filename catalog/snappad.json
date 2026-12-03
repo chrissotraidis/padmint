@@ -15,6 +15,7 @@
   "before_build": {
     "commands": [
       "brew install cmake ninja jq ripgrep uv rust gcc",
+      "cargo install pigment64 --locked",
       "xcodebuild -downloadComponent MetalToolchain"
     ]
   },
