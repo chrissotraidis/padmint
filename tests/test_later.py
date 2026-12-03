@@ -136,7 +136,7 @@ class LaterTests(unittest.TestCase):
         note = lambda data, game: next(g for g in data["games"] if g["id"] == game)["note"]
         self.assertIn("Windows 11 ARM64", note(windows, "goldenpad"))
         self.assertIsNone(note(mac, "goldenpad"))
-        self.assertIn("Steam", note(mac, "agepad"))
+        self.assertIsNone(note(mac, "agepad"))  # AgePad 0.1.2 no longer needs its Mac note
         self.assertIsNone(note(linux, "kartpad"))
         # Linux says before the build or download that installing from Linux isn't tested.
         install = "directly from Linux isn't tested"

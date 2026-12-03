@@ -1,7 +1,7 @@
 # What PadMint still needs
 
 This page answers **"what do we still need to do for PadMint?"** Start here when
-continuing work. **Where we are** (3 December 2026, PadMint **0.6.13**) is the
+continuing work. **Where we are** (4 December 2026, PadMint **0.6.14**) is the
 first section; then what is built but not published. The platform counts under
 "Where it stands" remain the 12 November snapshot, and the dated sections after it
 are history with their evidence. Any PR that finishes an item below updates this
@@ -21,21 +21,21 @@ Evidence and history live in other files:
 
 A local game recipe can now declare `n64` as its build target and return a private cartridge. The first requesting project is Montezuma's Return!. Catalog publication is a separate release decision.
 
-## Where we are — 3 December 2026
+## Where we are — 4 December 2026
 
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
 
-- **PadMint:** [0.6.13](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.13)
-  is the latest release (rustup's `cargo` found from the Mac app, setup lines
-  that hide once done, SnapPad's `pigment64` line). The catalog audit reads the
+- **PadMint:** [0.6.14](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.14)
+  is the latest release (AgePad 0.1.2 for game build 26272505, without the
+  known-problem note). The catalog audit reads the
   34 published game recipes with zero problems; the other catalog entries are
   ready-made apps and paused EctoPad.
   The next PadMint release would carry the library's TV changes
   ([#294](https://github.com/chrissotraidis/padmint/pull/294)), which wait for a
   TV retest.
-- **Games:** every catalog game has a published release. AgePad v0.1.0 no
-  longer builds once Steam updates; its fix (0.1.1) is merged but unreleased.
+- **Games:** every catalog game has a published release. AgePad 0.1.2 builds
+  with the 29 November game update.
   The latest TV pass (26 November) shipped twelve games; seven more have TV
   fixes built and held (the table below).
 - **Chris's iPad (iPad Pro 12.9-inch, 6th generation):** every catalog game is
@@ -69,7 +69,7 @@ of this table. What to test on the TV for each is in [TV-TESTS.md](TV-TESTS.md).
 | TribesPad | 0.3.2 (8) | [tribespad#47](https://github.com/chrissotraidis/tribespad/pull/47) | Tribes 2 crash on Play; TV display | |
 | KidPad | 2.0.1 (4) | [kidpad#8](https://github.com/chrissotraidis/kidpad/pull/8) | Screen flashing on the TV | The draft 2.0.1 release and its tag point at the previous main: move the tag or release 2.0.2 |
 | ETPad | 0.1.1 (3) | [etpad#6](https://github.com/chrissotraidis/etpad/pull/6) | Crash when the TV disconnects | 0.1.1 is published, so release as 0.1.2 |
-| AgePad | 1.2.1 (6) | [agepad#20](https://github.com/chrissotraidis/agepad/pull/20) | Closing on first launch from PadMint | Black screen on quit is still open |
+| AgePad | 1.2.2 (7) | [agepad#21](https://github.com/chrissotraidis/agepad/pull/21) (merged, in 0.1.2 with #20) | Closing on first launch from PadMint | Published as 0.1.2; black screen on quit is still open |
 | GoldenPad | 0.3.3 (22) | [goldenpad#63](https://github.com/chrissotraidis/goldenpad/pull/63) | Right-stick speed setting; TV display (#62, merged) | |
 | DaggerPad | 0.1.1 (7) | [daggerpad#12](https://github.com/chrissotraidis/daggerpad/pull/12) | iPad controller scheme; TV display (#11, merged) | |
 | PadMint library app | 0.6.12 (18) | [padmint#294](https://github.com/chrissotraidis/padmint/pull/294) | TV hint bar, text size on bigger TVs, logo position | Ships in the next PadMint release |
@@ -117,12 +117,11 @@ An Intel Mac builds only KartPad itself (its recipe is the only one declaring
 which Sideloadly installs from an Intel Mac too. Earlier versions of this page
 counted only Apple Silicon Macs under "Mac".
 
-The Mac's one miss is **AgePad**: 6 of its 8 pinned Steam files no longer match
-an installed Steam, so v0.1.0 stops after Steam updates (reproduced on 8
-November). [agepad#15](https://github.com/chrissotraidis/agepad/pull/15) fixes it
-for 0.1.1: the build downloads the pinned Steam for Mac libraries from Valve
-instead of reading the installed Steam, and the player check passed with it in
-21 s. Its release waits for an iPad run of a 0.1.1 build. HaloPad's `actool`
+The Mac's one miss was **AgePad**: 6 of its 8 pinned Steam files no longer matched
+an installed Steam, so v0.1.0 stopped after Steam updates (reproduced on 8
+November). [AgePad 0.1.2](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.2)
+(4 December) downloads the pinned Steam for Mac libraries from Valve and is made
+for the 29 November game update; it ran on the iPad and its player check passed. HaloPad's `actool`
 failure ([#220](https://github.com/chrissotraidis/padmint/issues/220)) is fixed
 in [HaloPad 0.3.14](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.14)
 (5 November).
