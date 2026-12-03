@@ -7,6 +7,10 @@ first section; then what is built but not published. The platform counts under
 are history with their evidence. Any PR that finishes an item below updates this
 page too.
 
+N64 is available to private recipes and guided builds on Apple Silicon Macs.
+The private Montezuma player check produced a personal four-cartridge ZIP.
+A public game listing requires the owner’s decision.
+
 Evidence and history live in other files:
 
 - [WINDOWS.md](WINDOWS.md): the Windows evidence for each game

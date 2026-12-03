@@ -313,8 +313,8 @@ def _read_catalog():
         if revision is not None and not re.fullmatch(r"[0-9a-f]{40}", str(revision)):
             raise ValueError(f"catalog/{path.name}: reviewed_revision must be a full commit or null")
         targets = entry.get("player_targets", [])
-        if not isinstance(targets, list) or not set(targets) <= {"android", "ios", "macos", "windows"}:
-            raise ValueError(f"catalog/{path.name}: player_targets lists android, ios, macos or windows")
+        if not isinstance(targets, list) or not set(targets) <= {"android", "ios", "macos", "windows", "n64"}:
+            raise ValueError(f"catalog/{path.name}: player_targets lists android, ios, macos, windows or n64")
         if entry.get("player_game_file", "build") not in ("build", "installed", "in-app"):
             raise ValueError(f"catalog/{path.name}: player_game_file is build, installed or in-app")
         for flag in ("ios_off_mac", "ios_intel_mac"):

@@ -140,6 +140,7 @@ MESSAGES = {
     "next_link": {"en": "Next: {guide}", "es": "Siguiente paso: {guide}", "pt": "Próximo passo: {guide}"},
     "platform_android": {"en": "Android", "es": "Android", "pt": "Android"},
     "platform_ios": {"en": "iPhone and iPad", "es": "iPhone y iPad", "pt": "iPhone e iPad"},
+    "platform_n64": {"en": "Nintendo 64", "es": "Nintendo 64", "pt": "Nintendo 64"},
     "platform_macos": {"en": "Mac", "es": "Mac", "pt": "Mac"},
     "platform_windows": {"en": "Windows", "es": "Windows", "pt": "Windows"},
     "your_copy": {"en": "Your {name} for {platform}: {path}", "es": "Tu {name} para {platform}: {path}",
@@ -404,6 +405,7 @@ MESSAGES = {
     "w_short_android": {"en": "Android", "es": "Android", "pt": "Android"},
     "w_short_ios": {"en": "iPhone/iPad", "es": "iPhone/iPad", "pt": "iPhone/iPad"},
     "w_short_macos": {"en": "Mac", "es": "Mac", "pt": "Mac"},
+    "w_short_n64": {"en": "N64", "es": "N64", "pt": "N64"},
     "w_short_windows": {"en": "Windows", "es": "Windows", "pt": "Windows"},
     # A device the game's recipe can make but PadMint doesn't offer yet (catalog unoffered_targets).
     "w_held_tag": {"en": "Not yet", "es": "Todavía no", "pt": "Ainda não"},
