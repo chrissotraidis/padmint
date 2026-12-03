@@ -9,7 +9,7 @@
     "macos"
   ],
   "free_space_gb": 20,
-  "player_help": "https://github.com/chrissotraidis/ottsel#build-your-own-with-padmint",
+  "player_help": "https://github.com/chrissotraidis/ottsel#get-ottsel",
   "reviewed_revision": null,
   "notes": "Ottsel owns its recipe (ottsel-v...-padmint.json in each release). Apple Silicon Mac only; the disc must be the USA SCUS-97124 Black Label release, which the build checks.",
   "before_build": {

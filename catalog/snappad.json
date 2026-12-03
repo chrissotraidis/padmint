@@ -19,7 +19,7 @@
       "xcodebuild -downloadComponent MetalToolchain"
     ]
   },
-  "player_help": "https://github.com/chrissotraidis/snappad#build-from-source",
+  "player_help": "https://github.com/chrissotraidis/snappad#get-snappad",
   "reviewed_revision": null,
   "notes": "Manifest owned by the game repository: pinned ROM-free sources, the player's ROM decompiled privately and an ahead-of-time core; the copy stays personal.",
   "manifest": {
