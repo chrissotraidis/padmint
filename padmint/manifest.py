@@ -23,7 +23,7 @@ HOSTS = {"macos-arm64", "macos-x86_64", "linux-x86_64", "linux-arm64", "windows-
 SYSTEMS = {"macos", "linux", "windows"}
 HOST_STATES = {"verified", "experimental", "planned", "unsupported"}
 RUNNABLE_STATES = {"verified", "experimental"}
-TARGETS = {"ios", "macos", "android", "windows", "linux"}
+TARGETS = {"ios", "macos", "android", "windows", "linux", "n64"}
 # {app}: the published app a game pack links against (padmint build --app).
 # {python}: the Python running PadMint (Windows has no python3 command).
 # {ios_sdk}, {ios_toolchain}: the open-source iPhone SDK and its CMake toolchain file,
