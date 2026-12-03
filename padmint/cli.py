@@ -1212,10 +1212,29 @@ def check_program(tool):
             f"{detail} (need {tool['min_version']}+)" if text else tool.get("note") or "not installed")
 
 
+# Homebrew packages a player may already have another way: rustup's cargo stands in for
+# Homebrew's rust, and installing both leaves two Rust toolchains competing on PATH.
+INSTALLED_ELSEWHERE = {"rust": "cargo"}
+
+
+def setup_line_done(line):
+    """Whether a before-build line that isn't brew install has already been run here:
+    cargo install finds its program on PATH, and Xcode's Metal Toolchain answers xcrun."""
+    words = line.split()
+    if words[:2] == ["cargo", "install"] and len(words) > 2:
+        return shutil.which(words[2]) is not None
+    if words == ["xcodebuild", "-downloadComponent", "MetalToolchain"]:
+        try:
+            return subprocess.run(["xcrun", "metal", "--version"], capture_output=True, timeout=30).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+    return False
+
+
 def before_build(game):
     """On a Mac: the Terminal lines a game's README asks players to run once (catalog
-    "before_build"), and whether Homebrew and each package they install are already here.
-    None elsewhere, or for games that need nothing."""
+    "before_build") that aren't done yet, and whether Homebrew and each package they install
+    are already here. None elsewhere, or for games that need nothing."""
     before = catalog()[game].get("before_build")
     if not before or not host_id().startswith("macos-"):
         return None
@@ -1223,8 +1242,13 @@ def before_build(game):
     opt = Path(brew).resolve().parent.parent / "opt" if brew else None
     names = [name for line in before["commands"] if line.startswith("brew install ")
              for name in line.split()[2:] if not name.startswith("-")]
-    return {"commands": before["commands"], "homebrew": bool(brew),
-            "packages": [{"name": name, "ok": bool(opt and (opt / name).exists())} for name in names]}
+    packages = []
+    for name in names:
+        elsewhere = INSTALLED_ELSEWHERE.get(name)
+        ok = bool(opt and (opt / name).exists()) or bool(elsewhere and shutil.which(elsewhere))
+        packages.append({"name": name, "ok": ok})
+    commands = [line for line in before["commands"] if line.startswith("brew install ") or not setup_line_done(line)]
+    return {"commands": commands, "homebrew": bool(brew), "packages": packages}
 
 
 def published_recipe(game, release=None):
@@ -1961,7 +1985,9 @@ def build_parser():
 
 # Homebrew installs programs here. A Terminal window opened before Homebrew was installed
 # doesn't have them on its PATH, so PadMint would keep saying "not found" after the player
-# installed them; PadMint looks there too (after everything already on PATH).
+# installed them; PadMint looks there too (after everything already on PATH). Rustup puts
+# cargo in ~/.cargo/bin, which only a configured shell adds, so the Mac app and a Finder
+# launch need it added the same way.
 HOMEBREW_BINS = ("/opt/homebrew/bin", "/usr/local/bin")
 
 
@@ -1971,7 +1997,7 @@ def homebrew_on_path(environ=None):
         return
     parts = [part for part in environ.get("PATH", "").split(os.pathsep) if part]
     extra = []
-    for folder in HOMEBREW_BINS:
+    for folder in (*HOMEBREW_BINS, str(Path.home() / ".cargo" / "bin")):
         if folder in parts:
             continue
         try:
