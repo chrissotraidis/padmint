@@ -287,6 +287,18 @@ class MacCopyTests(unittest.TestCase):
             self.assertEqual(cli.platform_label("macos", "es"), "Este Mac")
 
 
+class Nintendo64Tests(unittest.TestCase):
+    def test_guided_n64_choice(self):
+        entry = {"id": "sample", "name": "Sample", "player_targets": ["n64"]}
+        with mock.patch.object(cli, "catalog", return_value={"sample": entry}), \
+                mock.patch.object(cli, "on_android", return_value=False):
+            for host in ("macos-arm64", "macos-x86_64", "windows-x86_64", "linux-x86_64"):
+                with self.subTest(host=host), mock.patch.object(cli, "host_id", return_value=host):
+                    expected = [("sample", "Sample", ["n64"])] if host == "macos-arm64" else []
+                    self.assertEqual(cli.player_games(), expected)
+            self.assertEqual(cli.platform_label("n64", "en"), "Nintendo 64")
+
+
 class IntelIphoneTests(unittest.TestCase):
     def test_intel_catalog_flag_requires_boolean_and_ios_target(self):
         from padmint import manifest

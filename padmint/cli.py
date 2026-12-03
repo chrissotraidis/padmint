@@ -1483,7 +1483,8 @@ def player_games():
     Windows PC it runs on, and a Mac copy on the Apple Silicon Mac it runs on."""
     host = host_id()
     apple_silicon = host == "macos-arm64"
-    here = {"ios": None, "windows": host.startswith("windows-"), "macos": apple_silicon and not on_android()}
+    here = {"ios": None, "windows": host.startswith("windows-"), "macos": apple_silicon and not on_android(),
+            "n64": apple_silicon and not on_android()}
     games = []
     for game, entry in sorted(catalog().items()):
         here["ios"] = not on_android() and host in ios_build_hosts(entry)
@@ -1542,7 +1543,7 @@ def ios_host_help(entry, lang=None):
 def platform_label(platform_name, lang=None):
     """How the menu names a device: an iPhone copy needs this Mac, or is experimental elsewhere."""
     key = {"android": "android", "ios": "ios_mac" if host_id() == "macos-arm64" else "ios_off_mac",
-           "windows": "windows_here", "macos": "mac_here"}
+           "windows": "windows_here", "macos": "mac_here", "n64": "platform_n64"}
     if platform_name not in key:
         return platform_name
     return phrase(key[platform_name], lang) if lang else t(key[platform_name])
@@ -1927,7 +1928,7 @@ def build_parser():
     get_parser.add_argument("--ref", help="Branch or tag (default: the repository's default branch)")
     make_parser = commands.add_parser("make", help="Make your own copy of a game from your game file")
     make_parser.add_argument("game")
-    make_parser.add_argument("platform", help="android, ios, macos or windows")
+    make_parser.add_argument("platform", help="android, ios, macos, windows or n64")
     make_parser.add_argument("--disc", type=Path, help="Your own game file (when the build reads it)")
     make_parser.add_argument("--out", type=Path, default=Path.cwd(), help="Where to save the result")
     make_parser.add_argument("--jobs", type=int, choices=range(1, 17),
