@@ -21,7 +21,7 @@ Evidence and history live in other files:
 
 A local game recipe can now declare `n64` as its build target and return a private cartridge. The first requesting project is Montezuma's Return!. Catalog publication is a separate release decision.
 
-## Where we are — 4 December 2026
+## Where we are — 5 December 2026
 
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
@@ -78,8 +78,6 @@ of this table. What to test on the TV for each is in [TV-TESTS.md](TV-TESTS.md).
 
 Also unpublished, for other reasons:
 
-- **BlueWake 0.13.0:** a draft release from 22 November waits for review. The
-  iPad has 0.12.1 (13); 0.12.0 is the published release.
 - **BananaPad, BearBirdPad, DinoPad:** draft PRs that drop the "releases are
   paused" note ([bananapad#29](https://github.com/chrissotraidis/bananapad/pull/29),
   [bearbirdpad#34](https://github.com/chrissotraidis/bearbirdpad/pull/34),
@@ -300,7 +298,7 @@ A game counts as done when its published recipe declares Windows hosts,
 | SnapPad | [snappad#12](https://github.com/chrissotraidis/snappad/pull/12) uses a private tool bundle | PadMint publishes its Windows IDO, binutils, Rabbitizer and asm-processor builds (**needs Chris's approval**). SnapPad's release pause still applies |
 | AnnePad | [annepad#20](https://github.com/chrissotraidis/annepad/pull/20) built the ROM-to-module step on Windows in 25 min | The same tool publication, then the shell, recipe and device check |
 | Ottsel | [ottsel#7](https://github.com/chrissotraidis/ottsel/pull/7): Windows output matches the Mac byte for byte | Device-check the changed Mac output, then a game-free app with a private game library |
-| AgePad | Broken on Mac too (stale Steam pins) | Release [agepad#15](https://github.com/chrissotraidis/agepad/pull/15) for the Mac first, then the Mac game files via SteamCMD on Windows |
+| AgePad | Builds on Mac again since 0.1.2, which downloads the pinned Steam for Mac from Valve (3 December) | The Mac game files via SteamCMD on Windows |
 | NightPad | Added in 0.5.30; its recipe declares only Mac | Finish its iPad gameplay check first, then assess a Windows route |
 | HaloPad Custom Edition | Converts the PC game with Wine and Mac tools | No Windows design yet. The Xbox edition is covered by HaloPad's own GitHub workflow |
 
