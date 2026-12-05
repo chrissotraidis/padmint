@@ -34,8 +34,9 @@ the detail and the evidence.
   The next PadMint release would carry the library's TV changes
   ([#294](https://github.com/chrissotraidis/padmint/pull/294)), which wait for a
   TV retest.
-- **Games:** every catalog game has a published release. AgePad 0.1.2 builds
-  with the 29 November game update.
+- **Games:** every catalog game has a published release. AgePad 0.1.3 builds
+  with the 29 November game update, and its copy check counts the player's own
+  game files ([agepad#16](https://github.com/chrissotraidis/agepad/issues/16)).
   The latest TV pass (26 November) shipped twelve games; seven more have TV
   fixes built and held (the table below).
 - **Chris's iPad (iPad Pro 12.9-inch, 6th generation):** every catalog game is
