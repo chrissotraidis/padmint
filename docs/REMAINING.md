@@ -55,6 +55,13 @@ the detail and the evidence.
 - **Next work without Chris:** the [queue](#the-queue-in-order), starting with
   Windows and Linux routes; the open bugs listed under the table below.
 
+## To do: week of 7 December 2026
+
+1. **TV session (Chris).** Test the held builds in the table below on a TV with a controller, as [TV-TESTS.md](TV-TESTS.md) describes. Each one that passes is merged, released and player-checked, then its row leaves the table.
+2. **Windows tool builds (Chris decides).** Publishing PadMint's Windows IDO, binutils, Rabbitizer and asm-processor builds (decision 2 at the end of this page) unblocks SnapPad and AnnePad on Windows.
+3. **Library carousel ([#272](https://github.com/chrissotraidis/padmint/pull/272)).** Check the faster cover carousel on the iPad before it merges. It was measured only in the Simulator.
+4. **Old drafts.** Keep or close [#168](https://github.com/chrissotraidis/padmint/pull/168) and [#172](https://github.com/chrissotraidis/padmint/pull/172).
+
 ## Not published yet: come back to these
 
 Built and tested as far as possible without a TV, but **held** until Chris
