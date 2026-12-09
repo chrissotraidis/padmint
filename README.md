@@ -181,6 +181,7 @@ column works from any computer with a browser.
 | SquirrelPad | Conker's Bad Fur Day (N64) | ✓ | Exp. | — |
 | StarshipPad | Star Fox 64 (N64) | ✓ | — | ✓ |
 | SunPad | Super Mario Sunshine (GameCube) | ✓ | — | — |
+| TheftPad | Grand Theft Auto 2 (PC) | ✓ | — | — |
 | TribesPad | Tribes 2 (PC), Starsiege: Tribes and Tribes: Vengeance | ✓ + Mac app | — | ✓ |
 | UTP | Unreal Tournament (PC) | ✓ | — | ✓ |
 
