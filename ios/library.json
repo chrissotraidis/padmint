@@ -548,6 +548,20 @@
       "checked": false
     },
     {
+      "id": "theftpad",
+      "name": "TheftPad",
+      "title": "Grand Theft Auto 2",
+      "platform": "PC",
+      "game": "Grand Theft Auto 2 (PC)",
+      "repo": "https://github.com/chrissotraidis/theftpad",
+      "art": "https://raw.githubusercontent.com/chrissotraidis/padmint/main/art/theftpad.png",
+      "box_art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12180/library_600x900_2x.jpg",
+      "box_back": null,
+      "box_spine": null,
+      "link": "padmint-theftpad",
+      "checked": false
+    },
+    {
       "id": "tribespad",
       "name": "TribesPad",
       "title": "Tribes 2",

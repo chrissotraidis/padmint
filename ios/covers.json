@@ -258,6 +258,11 @@
       "box_back": "https://images.launchbox-app.com/fd508c64-464d-4d1f-9579-ca487af3b6eb.jpg",
       "box_spine": "https://images.launchbox-app.com/63ff4db4-76a8-4b93-9dca-9a00d2106c34.jpg"
     },
+    "theftpad": {
+      "title": "Grand Theft Auto 2",
+      "platform": "PC",
+      "box_art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12180/library_600x900_2x.jpg"
+    },
     "tribespad": {
       "title": "Tribes 2",
       "platform": "PC",

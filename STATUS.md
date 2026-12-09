@@ -1,10 +1,12 @@
 # PadMint status
 
-What each recent PadMint release changed. Updated **4 December 2026**.
+What each recent PadMint release changed. Updated **9 December 2026**.
 
 **Next work:** [What PadMint still needs](docs/REMAINING.md) is the current
 queue. Older releases, from 0.5.22 back, and the October build evidence are in
 [STATUS-HISTORY.md](STATUS-HISTORY.md).
+
+**v0.6.15:** adds [TheftPad](https://github.com/chrissotraidis/theftpad) ([TheftPad 0.1.0](https://github.com/chrissotraidis/theftpad/releases/tag/v0.1.0)), Grand Theft Auto 2 native on iPhone and iPad through reG2 (#313). PadMint builds the reG2 engine and iOS/iPadOS app from source on an Apple Silicon Mac (requires full Xcode and `brew install cmake ninja xcodegen`); players import their own PC copy of GTA2 in TheftPad. TheftPad 0.1.0's player check passed before tagging and against the published release with Apple's Python 3.9 and an empty PadMint folder.
 
 **v0.6.14:** AgePad moves to [AgePad 0.1.2](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.2), made for Age of Empires II: DE game build 26272505, which Steam installed on 29 November; AgePad 0.1.0 stopped at the inject step with it ([agepad#16](https://github.com/chrissotraidis/agepad/issues/16)). Steam for Mac's libraries now come from Valve at the pinned version, so a Steam client update no longer stops the build, and AgePad's card drops its known-problem note. AgePad 0.1.2's player check passed before tagging and against the published release with Apple's Python 3.9 and an empty PadMint folder.
 
