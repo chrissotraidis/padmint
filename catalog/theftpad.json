@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "theftpad",
+  "repo_url": "https://github.com/chrissotraidis/theftpad",
+  "name": "TheftPad",
+  "game": "Grand Theft Auto 2 (PC)",
+  "player_targets": [
+    "ios"
+  ],
+  "free_space_gb": 5,
+  "player_game_file": "in-app",
+  "player_help": "https://github.com/chrissotraidis/theftpad#get-theftpad",
+  "reviewed_revision": null,
+  "notes": "TheftPad owns its recipe. PadMint builds the iOS/iPadOS app and reG2 engine from source on the player's Apple silicon Mac; no compiled IPA is distributed. Each player supplies their own PC copy of GTA2 inside TheftPad.",
+  "manifest": null,
+  "before_build": {
+    "commands": [
+      "brew install cmake ninja xcodegen"
+    ]
+  },
+  "player_next": {
+    "ios": {
+      "sideload": true,
+      "steps": [
+        "Open TheftPad and use Choose GTA2 Folder or File… to import your own GTA2 PC installation from Files (Steam folder, 1999 CD, or 2004 Rockstar Classics installer).",
+        "Keep the same signing identity and install updates over the existing app to retain saves, imported data and touch settings."
+      ],
+      "translations": {
+        "es": {
+          "steps": [
+            "Abre TheftPad y usa Choose GTA2 Folder or File… para importar tu propia instalación de GTA2 para PC desde Archivos (carpeta de Steam, CD de 1999 o instalador de Rockstar Classics de 2004).",
+            "Mantén la misma identidad de firma e instala las actualizaciones sobre la app existente para conservar tus partidas, datos importados y ajustes táctiles."
+          ]
+        },
+        "pt": {
+          "steps": [
+            "Abra o TheftPad e use Choose GTA2 Folder or File… para importar sua própria instalação de GTA2 para PC pelo app Arquivos (pasta da Steam, CD de 1999 ou instalador Rockstar Classics de 2004).",
+            "Mantenha a mesma identidade de assinatura e instale as atualizações por cima do app existente para manter seus saves, dados importados e ajustes de toque."
+          ]
+        }
+      }
+    }
+  }
+}
