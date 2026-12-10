@@ -1,7 +1,7 @@
 # What PadMint still needs
 
 This page answers **"what do we still need to do for PadMint?"** Start here when
-continuing work. **Where we are** (4 December 2026, PadMint **0.6.14**) is the
+continuing work. **Where we are** (10 December 2026, PadMint **0.6.15**) is the
 first section; then what is built but not published. The platform counts under
 "Where it stands" remain the 12 November snapshot, and the dated sections after it
 are history with their evidence. Any PR that finishes an item below updates this
@@ -21,22 +21,39 @@ Evidence and history live in other files:
 
 A local game recipe can now declare `n64` as its build target and return a private cartridge. The first requesting project is Montezuma's Return!. Catalog publication is a separate release decision.
 
-## Where we are — 5 December 2026
+## Where we are (10 December 2026)
 
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
 
-- **PadMint:** [0.6.14](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.14)
-  is the latest release (AgePad 0.1.2 for game build 26272505, without the
-  known-problem note). The catalog audit reads the
-  34 published game recipes with zero problems; the other catalog entries are
-  ready-made apps and paused EctoPad.
-  The next PadMint release would carry the library's TV changes
-  ([#294](https://github.com/chrissotraidis/padmint/pull/294)), which wait for a
-  TV retest.
+- **PadMint:** [0.6.15](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.15)
+  is the latest release (adds **TheftPad 0.1.0** to the catalog). The catalog
+  audit reads all 36 published game recipes with zero problems (plus 8 ready-made
+  apps and paused EctoPad: 45 catalog entries total), and
+  `scripts/audit-catalog.py --windows-routes` passes across all 8 Windows-route
+  games with zero problems. Since 0.6.15, `main` has merged
+  [#314](https://github.com/chrissotraidis/padmint/pull/314) (unified build
+  route names and output glossary across EN, ES and PT) and
+  [#315](https://github.com/chrissotraidis/padmint/pull/315) (Windows route
+  audit guardrail and offline `--repo` ownership check). The next PadMint
+  release would carry those changes plus the library's TV changes
+  ([#294](https://github.com/chrissotraidis/padmint/pull/294), draft, rebased on
+  `main`) once they pass a TV retest, and the off-main-thread iPad carousel
+  ([#272](https://github.com/chrissotraidis/padmint/pull/272), ready, rebased on
+  `main`) once checked on an iPad.
 - **Games:** every catalog game has a published release. AgePad 0.1.3 builds
   with the 29 November game update, and its copy check counts the player's own
   game files ([agepad#16](https://github.com/chrissotraidis/agepad/issues/16)).
+  On 10 December, [meleepad#85](https://github.com/chrissotraidis/meleepad/pull/85)
+  (v1.02 translated-engine menu/load wait loops),
+  [squirrelpad#18](https://github.com/chrissotraidis/squirrelpad/pull/18) (save
+  export/import), and
+  [snappad#22](https://github.com/chrissotraidis/snappad/pull/22) (retrying
+  interrupted/partial MIPS binutils downloads) merged to their `main` branches.
+  Draft fix PRs are open for AgePad's quit black screen
+  ([agepad#25](https://github.com/chrissotraidis/agepad/pull/25)) and
+  Starsiege controller input
+  ([tribespad#50](https://github.com/chrissotraidis/tribespad/pull/50)).
   The latest TV pass (26 November) shipped twelve games; seven more have TV
   fixes built and held (the table below).
 - **Chris's iPad (iPad Pro 12.9-inch, 6th generation):** every catalog game is
@@ -77,7 +94,7 @@ of this table. What to test on the TV for each is in [TV-TESTS.md](TV-TESTS.md).
 | TribesPad | 0.3.2 (8) | [tribespad#47](https://github.com/chrissotraidis/tribespad/pull/47) | Tribes 2 crash on Play; TV display | |
 | KidPad | 2.0.1 (4) | [kidpad#8](https://github.com/chrissotraidis/kidpad/pull/8) | Screen flashing on the TV | The draft 2.0.1 release and its tag point at the previous main: move the tag or release 2.0.2 |
 | ETPad | 0.1.1 (3) | [etpad#6](https://github.com/chrissotraidis/etpad/pull/6) | Crash when the TV disconnects | 0.1.1 is published, so release as 0.1.2 |
-| AgePad | 1.2.2 (7) | [agepad#21](https://github.com/chrissotraidis/agepad/pull/21) (merged, in 0.1.2 with #20) | Closing on first launch from PadMint | Published as 0.1.2; black screen on quit is still open |
+| AgePad | 1.2.2 (7) | [agepad#21](https://github.com/chrissotraidis/agepad/pull/21) (merged, in 0.1.2 with #20) | Closing on first launch from PadMint | Published as 0.1.2 (and 0.1.3); quit black screen fix open in [agepad#25](https://github.com/chrissotraidis/agepad/pull/25) |
 | GoldenPad | 0.3.3 (22) | [goldenpad#63](https://github.com/chrissotraidis/goldenpad/pull/63) | Right-stick speed setting; TV display (#62, merged) | |
 | DaggerPad | 0.1.1 (7) | [daggerpad#12](https://github.com/chrissotraidis/daggerpad/pull/12) | iPad controller scheme; TV display (#11, merged) | |
 | PadMint library app | 0.6.12 (18) | [padmint#294](https://github.com/chrissotraidis/padmint/pull/294) | TV hint bar, text size on bigger TVs, logo position | Ships in the next PadMint release |
@@ -89,9 +106,16 @@ Also unpublished, for other reasons:
   paused" note ([bananapad#29](https://github.com/chrissotraidis/bananapad/pull/29),
   [bearbirdpad#34](https://github.com/chrissotraidis/bearbirdpad/pull/34),
   [dinopad#27](https://github.com/chrissotraidis/dinopad/pull/27)).
-- **Open bugs with no fix yet:** AgePad's black screen on quit, Starsiege
-  stopping input with a controller, GoldenPad textures. MeleePad's 33–44 fps
-  matches are fixed in 0.4.1, whose native engine holds 60 FPS on USA v1.02.
+- **Open bugs:** AgePad's black screen on quit now has a draft fix PR
+  ([agepad#25](https://github.com/chrissotraidis/agepad/pull/25)), and Starsiege
+  stopping input with a controller has a draft fix PR
+  ([tribespad#50](https://github.com/chrissotraidis/tribespad/pull/50)); both
+  await device checks. GoldenPad textures remains open with no fix yet.
+  MeleePad's 33-44 fps matches were fixed in 0.4.1 (60 FPS on USA v1.02), and
+  its v1.02 menu/load wait-loop fix
+  ([meleepad#85](https://github.com/chrissotraidis/meleepad/pull/85)) is merged
+  on `main` along with SquirrelPad save export/import
+  ([squirrelpad#18](https://github.com/chrissotraidis/squirrelpad/pull/18)).
 
 On 28 November every catalog game on Chris's iPad was at or ahead of its
 published release (KartPad 0.8.13 and SunPad 0.4.0 included), and each answers
@@ -212,8 +236,8 @@ compiler probe; all five release assets passed both gates. After space was
 freed, DarkPad 0.1.1 passed its clean local player check on 16 November in
 about seven minutes, using PadMint main `3bbf6c0`.
 The other earlier failures were network failures and passed on retry.
-SnapPad's binutils download does not retry interrupted partial transfers; a
-small robustness fix remains a separate follow-up.
+SnapPad's binutils download retry robustness fix merged on 10 December in
+[snappad#22](https://github.com/chrissotraidis/snappad/pull/22).
 
 The live catalog audit checked all 41 entries with zero problems.
 
@@ -513,8 +537,9 @@ ownership offline for `--repo` checkouts across `build`, `plan`, `doctor` and
 - [#168](https://github.com/chrissotraidis/padmint/pull/168): plan for KartPad
   Android and BlueWake Windows built locally. Reconcile it with item 9.
 - [#272](https://github.com/chrissotraidis/padmint/pull/272): iPad library covers
-  off the main thread and a faster 3D carousel (open since 15 November). Check it
-  against #294 before merging either.
+  off the main thread and a faster 3D carousel (open since 15 November; rebased
+  onto current `main` on 10 December alongside `#294`). Check it on an iPad and
+  reconcile against `#294` before merging both.
 - The six Linux recipe PRs in "Where it stands" (bearbirdpad#29, goldenpad#54,
   bananapad#24, squirrelpad#11, dinopad#22, meleepad#60) are still open
   (29 November recheck).
