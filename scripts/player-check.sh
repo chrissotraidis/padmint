@@ -72,4 +72,9 @@ else
   PADMINT_HOME="$check_folder/padmint" "$player_python" -m padmint make "$game" "$platform" \
     "${make_args[@]}"
 fi
+if [ -f "catalog/$game.json" ] && grep -q '"windows-' "catalog/$game.json" 2>/dev/null; then
+  echo "Note: $game also has a Windows route. Verify a Windows build before announcing Windows support."
+elif [ -n "$checkout" ] && [ -f "$checkout/padmint.json" ] && grep -q '"windows-' "$checkout/padmint.json" 2>/dev/null; then
+  echo "Note: $game also declares a Windows route in padmint.json. Verify a Windows build before announcing Windows support."
+fi
 echo "Player check passed. Delete $check_folder when you are done with it."

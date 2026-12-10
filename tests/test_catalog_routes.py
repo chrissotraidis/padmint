@@ -205,6 +205,89 @@ class CatalogRouteTests(unittest.TestCase):
             self.assertEqual(audit_catalog.published_app_problems(entry(), released, ("v1.2.3", {})), [])
         fetch.assert_not_called()
 
+    def test_windows_route_guardrail_validates_scripts_tools_module_and_commands(self):
+        win_entry = dict(entry(), github_build=False, ios_hosts=["macos-arm64", "windows-x86_64", "windows-arm64"])
+        win_recipe = {
+            "id": "testpad",
+            "inputs": [{"when": "build"}],
+            "kind": "disc-translation",
+            "targets": {
+                "ios": {
+                    "hosts": {"macos-arm64": "verified", "windows-x86_64": "experimental", "windows-arm64": "experimental"},
+                    "tools": ["git", "cmake", "ninja", "llvm", "libcxx"],
+                    "published_app": "TestPad-v{version}-ios-shell.ipa",
+                    "ios_module": {"on": ["windows"], "file": "{work}/Game.dylib", "into": "Game.dylib"},
+                    "steps": [
+                        {"stage": "mac", "on": ["macos"], "command": ["bash", "{repo}/scripts/build-mac.sh"]},
+                        {"stage": "win", "on": ["windows"],
+                         "command": ["{python}", "{repo}/scripts/build-win.py", "--toolchain", "{ios_toolchain}"]},
+                    ],
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            script = Path(folder, "scripts/build-win.py")
+            script.parent.mkdir(parents=True)
+            script.write_text("print('ok')\n")
+            self.assertEqual(audit_catalog.windows_route_problems(win_entry, win_recipe, checkout=folder), [])
+
+            # Missing script in checkout is caught immediately.
+            script.unlink()
+            problems = audit_catalog.windows_route_problems(win_entry, win_recipe, checkout=folder)
+            self.assertTrue(any("missing script scripts/build-win.py" in p for p in problems), problems)
+
+        # Missing script in tagged release on GitHub is caught too.
+        with mock.patch.object(audit_catalog, "repo_file_exists", return_value=False):
+            problems = audit_catalog.windows_route_problems(win_entry, win_recipe, tag="v1.0.0")
+            self.assertTrue(any("missing script scripts/build-win.py" in p for p in problems), problems)
+
+        # Unix-only commands and .sh scripts fail on Windows routes.
+        unix_recipe = copy.deepcopy(win_recipe)
+        unix_recipe["targets"]["ios"]["steps"][1]["command"] = ["bash", "{repo}/scripts/build-win.sh"]
+        with mock.patch.object(audit_catalog, "repo_file_exists", return_value=True):
+            problems = audit_catalog.windows_route_problems(win_entry, unix_recipe, tag="v1.0.0")
+            self.assertTrue(any("Unix-only command" in p for p in problems), problems)
+            self.assertTrue(any("shell script" in p for p in problems), problems)
+
+        # {ios_toolchain} without active ios_module on Windows fails.
+        no_module = copy.deepcopy(win_recipe)
+        no_module["targets"]["ios"]["ios_module"]["on"] = ["linux"]
+        with mock.patch.object(audit_catalog, "repo_file_exists", return_value=True):
+            problems = audit_catalog.windows_route_problems(win_entry, no_module, tag="v1.0.0")
+            self.assertTrue(any("without an active ios_module" in p for p in problems), problems)
+
+        # Missing published_app with ios_module fails.
+        no_app = copy.deepcopy(win_recipe)
+        no_app["targets"]["ios"].pop("published_app")
+        with mock.patch.object(audit_catalog, "repo_file_exists", return_value=True):
+            problems = audit_catalog.windows_route_problems(win_entry, no_app, tag="v1.0.0")
+            self.assertTrue(any("needs published_app" in p for p in problems), problems)
+
+        # Tool without a Windows download in tools.lock.json fails.
+        missing_tool = copy.deepcopy(win_recipe)
+        missing_tool["targets"]["ios"]["tools"] = ["git", "mac-only-tool"]
+        fake_lock = dict(audit_catalog.tools.lock(), **{"mac-only-tool": {"version": "1", "hosts": {"macos-arm64": {"url": "x"}}}})
+        with mock.patch.object(audit_catalog, "repo_file_exists", return_value=True), \
+                mock.patch.object(audit_catalog.tools, "lock", return_value=fake_lock):
+            problems = audit_catalog.windows_route_problems(win_entry, missing_tool, tag="v1.0.0")
+            self.assertTrue(any("no windows-x86_64 download" in p for p in problems), problems)
+            self.assertTrue(any("no windows-arm64 download" in p for p in problems), problems)
+
+    def test_windows_only_audit_filters_to_games_with_windows_routes(self):
+        mac_only = dict(entry(), id="macpad", github_build=False)
+        win_game = dict(entry(), id="winpad", github_build=False, ios_hosts=["macos-arm64", "windows-x86_64"])
+        win_recipe = dict(recipe(), id="winpad")
+        win_recipe["targets"]["ios"]["hosts"] = {"macos-arm64": "verified", "windows-x86_64": "experimental"}
+        win_recipe["targets"]["ios"]["command"] = ["{python}", "-m", "winpad_builder"]
+        with mock.patch.object(audit_catalog, "catalog", return_value={"macpad": mac_only, "winpad": win_game}), \
+                mock.patch.object(audit_catalog.cli, "latest_release", return_value=("v1.0.0", {})) as latest, \
+                mock.patch.object(audit_catalog.cli, "published_recipe", return_value=(win_recipe, "winpad v1.0.0 release")), \
+                mock.patch("sys.stdout", new_callable=io.StringIO) as output:
+            self.assertEqual(audit_catalog.audit(json_output=True, windows_only=True), 0)
+        report = json.loads(output.getvalue())
+        self.assertEqual([row["game"] for row in report["games"]], ["winpad"])
+        latest.assert_called_once_with(win_game["repo_url"])
+
 
 if __name__ == "__main__":
     unittest.main()

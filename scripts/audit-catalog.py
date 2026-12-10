@@ -28,12 +28,15 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from padmint import cli  # noqa: E402
-from padmint.manifest import catalog, ios_build_hosts, needs_build_input, player_input_mode, validate_github_build  # noqa: E402
+from padmint import cli, tools  # noqa: E402
+from padmint.manifest import (catalog, ios_build_hosts, module_here, needs_build_input,  # noqa: E402
+                              player_input_mode, steps_here, validate_github_build)
 
 SHORT = {"macos-arm64": "Mac", "macos-x86_64": "Intel Mac", "windows-x86_64": "Windows",
          "windows-arm64": "Windows ARM", "linux-x86_64": "Linux", "linux-arm64": "Linux ARM"}
 OFF_MAC_HOSTS = ("windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64")
+WINDOWS_HOSTS = ("windows-x86_64", "windows-arm64")
+UNIX_ONLY_COMMANDS = frozenset({"bash", "sh", "zsh", "python3", "xcodebuild", "xcrun", "brew"})
 
 
 def route_problems(entry, recipe):
@@ -136,6 +139,99 @@ def anchor(heading):
     return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
 
 
+def repo_file_exists(repo_url, tag, relative_path):
+    """True when relative_path exists in the tagged release on GitHub."""
+    path = urllib.parse.urlsplit(repo_url).path.strip("/").removesuffix(".git")
+    quoted_path = urllib.parse.quote(relative_path.lstrip("/"), safe="/")
+    url = f"https://raw.githubusercontent.com/{path}/{urllib.parse.quote(tag, safe='')}/{quoted_path}"
+    request = urllib.request.Request(url, method="HEAD")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return 200 <= getattr(response, "status", 200) < 300
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return False
+        if error.code == 405:
+            try:
+                with urllib.request.urlopen(url, timeout=30):
+                    return True
+            except urllib.error.HTTPError as get_error:
+                if get_error.code == 404:
+                    return False
+                raise
+        raise
+
+
+def _step_repo_script(template):
+    """Relative path under {repo}/ invoked by a step command, or None."""
+    if not template:
+        return None
+    head = template[0]
+    if head.startswith("{repo}/"):
+        return head[len("{repo}/"):]
+    interpreters = {"{python}", "python", "python3", "bash", "sh", "zsh"}
+    if len(template) > 1 and (head in interpreters or Path(head).name in interpreters):
+        if template[1].startswith("{repo}/"):
+            return template[1][len("{repo}/"):]
+    return None
+
+
+def windows_route_problems(entry, recipe, tag=None, checkout=None):
+    """Guardrail for Windows routes: verify steps, tools, module config and scripts
+    actually resolve for every Windows host the recipe declares runnable."""
+    problems = []
+    table = tools.lock()
+    offered = set(entry.get("player_targets") or [])
+    checked_scripts = {}
+    for target_name, target in (recipe.get("targets") or {}).items():
+        if offered and target_name not in offered:
+            continue
+        hosts = target.get("hosts") or {}
+        win_hosts = [host for host in WINDOWS_HOSTS if hosts.get(host) in cli.RUNNABLE_STATES]
+        if not win_hosts:
+            continue
+        templates = ([target["command"]] if "command" in target
+                     else [step["command"] for step in steps_here(target, win_hosts[0])])
+        if not templates:
+            problems.append(f"{target_name} declares Windows hosts ({', '.join(win_hosts)}) but has no Windows steps")
+            continue
+        uses_ios_sdk = any("{ios_toolchain}" in arg or "{ios_sdk}" in arg for cmd in templates for arg in cmd)
+        uses_app = any("{app}" in arg for cmd in templates for arg in cmd)
+        for cmd in templates:
+            head = Path(cmd[0]).name.lower() if cmd else ""
+            if head in UNIX_ONLY_COMMANDS or head.endswith(".sh"):
+                problems.append(f"{target_name} Windows step runs Unix-only command {cmd[0]!r}")
+            script = _step_repo_script(cmd)
+            if script:
+                if script.lower().endswith(".sh"):
+                    problems.append(f"{target_name} Windows step runs shell script {script}")
+                if script not in checked_scripts:
+                    if checkout is not None:
+                        checked_scripts[script] = (Path(checkout) / script).is_file()
+                    elif tag:
+                        try:
+                            checked_scripts[script] = repo_file_exists(entry["repo_url"], tag, script)
+                        except OSError as error:
+                            problems.append(f"cannot verify Windows script {script} at {tag} ({error})")
+                            checked_scripts[script] = True
+                if script in checked_scripts and not checked_scripts[script]:
+                    where = f"checkout {checkout}" if checkout is not None else f"release {tag}"
+                    problems.append(f"{target_name} Windows step references missing script {script} in {where}")
+        for host in win_hosts:
+            mod = module_here(target, host)
+            if uses_ios_sdk and not mod:
+                problems.append(f"{target_name} on {host} uses {{ios_toolchain}}/{{ios_sdk}} without an active ios_module")
+            if (mod or uses_app) and not target.get("published_app"):
+                problems.append(f"{target_name} on {host} needs published_app in the recipe")
+            for tool_name in target.get("tools") or []:
+                tool = table.get(tool_name)
+                if tool is None:
+                    problems.append(f"{target_name} on {host} requests unknown tool {tool_name}")
+                elif tools.host_entry(tool, host, any_host=bool(mod)) is None:
+                    problems.append(f"{target_name} on {host} requires tool {tool_name}, which has no {host} download in tools.lock.json")
+    return problems
+
+
 def checkout_hidden_hosts(game, recipe_path):
     """Before a game is tagged: the hosts its new recipe builds on that the catalog doesn't
     offer yet. The catalog can't list them until the release is out (the daily check would
@@ -145,11 +241,18 @@ def checkout_hidden_hosts(game, recipe_path):
     return [problem for problem in route_problems(entry, recipe) if "hides" in problem]
 
 
-def audit(json_output=False, only=None):
+def has_windows_route(entry):
+    return "ios" in (entry.get("player_targets") or []) and any(
+        host.startswith("windows-") for host in ios_build_hosts(entry))
+
+
+def audit(json_output=False, only=None, windows_only=False):
     problems = []
     rows = []
     for game, entry in sorted(catalog().items()):
         if only and game != only:
+            continue
+        if windows_only and not has_windows_route(entry):
             continue
         targets = entry.get("player_targets") or []
         row = {"game": game, "repo_url": entry["repo_url"], "player_targets": targets,
@@ -181,6 +284,8 @@ def audit(json_output=False, only=None):
         for problem in published_app_problems(entry, recipe, release):
             found(problem)
         tag = source.split()[1] if source.endswith(" release") else "HEAD"
+        for problem in windows_route_problems(entry, recipe, tag=tag):
+            found(problem)
         ready = entry.get("ready_to_play")
         if ready:
             for name in ready.get("platforms", targets):
@@ -276,8 +381,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="emit the release/host/target matrix and findings as JSON")
     parser.add_argument("--game", help="audit only this game (scripts/player-check.sh uses it)")
-    parser.add_argument("--recipe", help="with --game: compare an unpublished padmint.json instead, and only "
-                                         "list the hosts the catalog will have to add once it is published")
+    parser.add_argument("--windows-routes", action="store_true",
+                        help="audit only catalog games that offer a local Windows route")
+    parser.add_argument("--recipe", help="with --game: compare an unpublished padmint.json instead, report "
+                                         "hidden hosts and fail if its Windows route is broken")
     args = parser.parse_args()
     if args.game and args.game not in catalog():
         parser.error(f"{args.game} is not in the catalog")
@@ -286,5 +393,10 @@ if __name__ == "__main__":
             parser.error("--recipe needs --game")
         for problem in checkout_hidden_hosts(args.game, args.recipe):
             print(f"{args.game}: {problem}")
-        sys.exit(0)
-    sys.exit(audit(json_output=args.json, only=args.game))
+        entry = catalog()[args.game]
+        recipe = json.loads(Path(args.recipe).read_text())
+        win_problems = windows_route_problems(entry, recipe, checkout=Path(args.recipe).resolve().parent)
+        for problem in win_problems:
+            print(f"{args.game}: {problem}", file=sys.stderr)
+        sys.exit(1 if win_problems else 0)
+    sys.exit(audit(json_output=args.json, only=args.game, windows_only=args.windows_routes))
