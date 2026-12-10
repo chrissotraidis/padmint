@@ -192,7 +192,8 @@ generator tools natively, the same reason Windows asks for Visual Studio.
 
 Times include fresh tool downloads on ARM64 but not on x86-64, so they don't
 compare. Players get Linux for each game with its next release, whose recipe
-PadMint reads; those six PRs remain open as of 16 November. The published local Linux
+PadMint reads; all six PRs merged to their respective `main` branches on
+10 December 2026 (not yet published in new game releases). The published local Linux
 route counted above is KartPad's (SunPad's ended with 0.4.0). No Linux-built
 copy has been played on a device, and no run used a native Linux PC.
 
@@ -540,9 +541,12 @@ ownership offline for `--repo` checkouts across `build`, `plan`, `doctor` and
   off the main thread and a faster 3D carousel (open since 15 November; rebased
   onto current `main` on 10 December alongside `#294`). Check it on an iPad and
   reconcile against `#294` before merging both.
-- The six Linux recipe PRs in "Where it stands" (bearbirdpad#29, goldenpad#54,
-  bananapad#24, squirrelpad#11, dinopad#22, meleepad#60) are still open
-  (29 November recheck).
+- The six Linux recipe PRs in "Where it stands" (`bearbirdpad#29`, `goldenpad#54`,
+  `bananapad#24`, `squirrelpad#11`, `dinopad#22`, `meleepad#60`) were rebased and
+  merged to their respective `main` branches on 10 December 2026 (players get them
+  with each game's next release; device check and native Linux PC run still open).
+  `agepad#13` also merged on 10 December (`padmint/catalog/agepad.json` will need
+  `"player_game_file": "installed"` when a release ships that recipe).
 
 ### 9. Later: games for desktops and Android
 
