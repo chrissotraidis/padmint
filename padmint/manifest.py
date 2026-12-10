@@ -10,9 +10,12 @@ from pathlib import Path
 import platform
 import re
 import string
+import subprocess
+import urllib.parse
 
 # Removed recipe-only wrappers for another person's project. Local recipes must
 # not bring them back through build --repo, plan, doctor or tools.
+OWNER_SLUG = "chrissotraidis"
 REMOVED_GAMES = frozenset({"melee-pc", "melee-pc-padmint"})
 
 SCHEMA_VERSION = 2
@@ -450,6 +453,125 @@ def _read_catalog():
     return entries
 
 
+def github_repo_slug(url):
+    """Return lowercase (owner, repo) for a GitHub HTTPS/SSH/git URL, or None."""
+    text = (url or "").strip()
+    if not text:
+        return None
+    scp = re.fullmatch(r"(?:[^@/\s]+@)?github\.com:([^/\s]+)/([^/\s]+?)(?:\.git)?/?", text, re.IGNORECASE)
+    if scp:
+        return scp.group(1).lower(), scp.group(2).lower()
+    parsed = urllib.parse.urlsplit(text)
+    if (parsed.hostname or "").lower() != "github.com":
+        return None
+    parts = [part for part in parsed.path.strip("/").split("/") if part]
+    if len(parts) != 2:
+        return None
+    owner, repo = parts[0].lower(), parts[1].lower()
+    if repo.endswith(".git"):
+        repo = repo[:-4]
+    return (owner, repo) if owner and repo else None
+
+
+def _local_remote_path(url, base_repo):
+    """Return a local Path when url is a local clone path or file:// URL, else None."""
+    text = (url or "").strip()
+    if not text:
+        return None
+    if text.startswith("file://"):
+        parsed = urllib.parse.urlsplit(text)
+        return Path(urllib.parse.unquote(parsed.path))
+    if "://" in text:
+        return None
+    # SCP-style remote (git@host:owner/repo) has ':' before any '/'. Exclude Windows drive letters (C:\...).
+    if ":" in text and not re.match(r"^[A-Za-z]:[\\/]", text) and text.index(":") < (
+            text.index("/") if "/" in text else len(text)):
+        return None
+    candidate = Path(text)
+    return candidate if candidate.is_absolute() else (Path(base_repo) / candidate)
+
+
+def _git_remotes(repo):
+    """Read local git remote URLs offline (works for normal checkouts and worktrees)."""
+    repo_path = Path(repo)
+    if not repo_path.exists():
+        return {}
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repo_path), "config", "--get-regexp", r"^remote\..*\.url$"],
+            capture_output=True, text=True, check=False,
+        )
+    except OSError:
+        return {}
+    if result.returncode != 0:
+        return {}
+    remotes = {}
+    for line in result.stdout.splitlines():
+        key, _, value = line.partition(" ")
+        parts = key.split(".")
+        if len(parts) >= 3 and parts[0] == "remote" and parts[-1] == "url" and value.strip():
+            remotes[".".join(parts[1:-1])] = value.strip()
+    return remotes
+
+
+def _resolved_remote_urls(repo):
+    """Non-local remote URLs to validate for repo, following local clone origins."""
+    current = Path(repo)
+    seen = set()
+    for _ in range(3):
+        key = str(current.resolve()) if current.exists() else str(current)
+        if key in seen:
+            return []
+        seen.add(key)
+        remotes = _git_remotes(current)
+        if not remotes:
+            return []
+        if "origin" in remotes:
+            origin = remotes["origin"]
+            local = _local_remote_path(origin, current)
+            if local is not None:
+                current = local
+                continue
+            return [origin]
+        return [url for url in remotes.values() if _local_remote_path(url, current) is None]
+    return []
+
+
+def check_repo_ownership(game, repo):
+    """Enforce AGENTS.md ownership rules offline for --repo checkouts before reading recipes.
+
+    - Removed projects are always refused (by game ID or remote repository name).
+    - If a checkout has a non-local git origin (directly or via a local clone), it must
+      belong to Chris's GitHub namespace (chrissotraidis), and for catalogued games it
+      must match that game's catalog repo_url.
+    - Purely local offline checkouts without a non-local remote remain supported for
+      developing a new own-port recipe before publishing.
+    """
+    if game in REMOVED_GAMES:
+        raise ValueError(f"{game} was removed: PadMint only supports Chris's own ports; "
+                         "a local recipe cannot re-enable it")
+    if repo is None:
+        return
+    urls = _resolved_remote_urls(repo)
+    if not urls:
+        return
+    entry = catalog().get(game)
+    expected = github_repo_slug(entry["repo_url"]) if entry else None
+    for url in urls:
+        slug = github_repo_slug(url)
+        if slug is None or slug[0] != OWNER_SLUG:
+            raise ValueError(
+                f"Checkout origin {url} is not a {OWNER_SLUG} repository: "
+                "PadMint only supports Chris's own ports")
+        if slug[1] in REMOVED_GAMES:
+            raise ValueError(
+                f"Checkout origin {url} points to removed project {slug[1]}: "
+                "PadMint only supports Chris's own ports")
+        if expected is not None and slug != expected:
+            raise ValueError(
+                f"Checkout origin {url} does not match catalog repository {entry['repo_url']} for {game}")
+
+
 def repository_manifest(repo):
     """A checkout's padmint.json, or padforge.json from before the rename (0.2.0)."""
     for name in ("padmint.json", "padforge.json"):
@@ -460,12 +582,13 @@ def repository_manifest(repo):
 
 def manifest_for(game, repo=None):
     """The game repository's own manifest wins; otherwise the catalog's interim one."""
-    if game in REMOVED_GAMES:
-        raise ValueError(f"{game} was removed: PadMint only supports Chris's own ports; "
-                         "a local recipe cannot re-enable it")
+    check_repo_ownership(game, repo)
     path = repository_manifest(repo) if repo is not None else None
     if path is not None:
         data = load_manifest(path)
+        if data["id"] in REMOVED_GAMES:
+            raise ValueError(f"{data['id']} was removed: PadMint only supports Chris's own ports; "
+                             "a local recipe cannot re-enable it")
         if data["id"] != game:
             raise ValueError(f"Checkout's {path.name} declares {data['id']}, not {game}")
         return data, "repository"
