@@ -59,3 +59,21 @@ jobs:
           else
             gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body"
           fi
+
+  windows-routes:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check Windows route audit rules
+        run: python -B -m unittest discover -s tests -p test_catalog_routes.py -v
+      - name: Audit published Windows routes from a Windows host
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PADMINT_HOME = Join-Path $env:RUNNER_TEMP 'padmint-windows-audit'
+          New-Item -ItemType Directory -Force $env:PADMINT_HOME | Out-Null
+          python -B scripts/audit-catalog.py --windows-routes

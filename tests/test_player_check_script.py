@@ -116,13 +116,21 @@ sys.exit(int(os.environ.get('FAIL_AUDIT', '0')))
         self.assertNotIn('Player check passed', result.stdout)
 
     def test_checkout_names_the_hosts_the_catalog_will_need_and_still_builds(self):
-        (self.checkout / "padmint.json").write_text("{}")
+        (self.checkout / "padmint.json").write_text('{"targets": {"ios": {"hosts": {"windows-x86_64": "experimental"}}}}')
         result, calls = self.run_check(HIDDEN="fixture: the published recipe builds iPhone on windows-x86_64, "
                                               "but the catalog hides it")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("windows-x86_64", result.stdout)
         self.assertIn("release PadMint with it", result.stdout)
+        self.assertIn("Windows route", result.stdout)
         self.assertEqual([c['args'][0] for c in calls], ['tools', 'build'])
+
+    def test_checkout_stops_before_building_when_recipe_audit_fails(self):
+        (self.checkout / "padmint.json").write_text("{}")
+        result, calls = self.run_check(FAIL_AUDIT="1")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(calls, [])
+        self.assertNotIn("Player check passed", result.stdout)
 
 
 if __name__ == '__main__':

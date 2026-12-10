@@ -405,24 +405,37 @@ Still open:
   offline cases. Installed app versions often omit preview/build suffixes, so
   same-version preview revisions still need manual comparison on the release page.
   The iPad library does not install updates or verify installed game versions.
-- **A game update can silently break a Windows route.** The player check runs
-  on a Mac, and the daily catalog check reads recipes without building. Add a
-  Windows build to the release checklist (or CI) of each game with a Windows
-  route.
+- **Windows route guardrail (audit + CI + player-check).** `scripts/audit-catalog.py`
+  now verifies every declared Windows route's steps, tool downloads in
+  `tools.lock.json` (`windows-x86_64` and `windows-arm64`), `ios_module` /
+  `published_app` contract, Windows-compatible step commands, and `{repo}/...`
+  script presence at the tagged release (and in local `--recipe` pre-tag checks).
+  `.github/workflows/catalog-check.yml` also runs `audit-catalog.py --windows-routes`
+  on `windows-latest`, and `scripts/player-check.sh` reminds maintainers to verify
+  a Windows build for games with a Windows route. Full game compilation on Windows
+  still needs a player's own game file, so per-game Windows release builds remain
+  a manual verification step.
 
 ### 7. Ownership check for `build --repo`
 
 Normal library, `make`, `get` and cached-source routes reject removed games.
-The local-recipe path now also refuses the known removed IDs `melee-pc` and
-`melee-pc-padmint` before reading a recipe (shipped in 0.6.7).
-This covers `build --repo` and other commands using the same manifest lookup.
-Synthetic tests verify rejection and preserve new-recipe development with both
-`padmint.json` and legacy `padforge.json`.
+`padmint/manifest.py` (`check_repo_ownership`, called by `manifest_for` before
+reading a local recipe, planning, downloading or executing) now enforces
+ownership offline for `--repo` checkouts across `build`, `plan`, `doctor` and
+`tools`:
 
-Still open: a broader ownership check for unknown local recipes. The removed-ID
-guard is not proof that another recipe belongs to Chris. Keep new own-port
-recipe development possible (see the
-[roadmap](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md#next-implementation-pass)).
+- Refuses removed game IDs (`melee-pc`, `melee-pc-padmint`) by argument,
+  manifest ID or Git remote slug.
+- Inspects local Git remotes offline (including Git worktrees and local clone
+  chains such as `scripts/player-check.sh`): any non-local remote must belong to
+  `chrissotraidis` on GitHub, and for catalogued games it must match the
+  catalog's `repo_url`.
+- Preserves existing-port local edits and uncatalogued new own-port recipe
+  development (both `chrissotraidis/*` remotes and offline local-only checkouts
+  with no remotes yet), in both `padmint.json` and legacy `padforge.json`.
+- Covered by synthetic tests in `tests/test_catalog_ownership.py` (unknown and
+  retired IDs, mismatched/third-party origins, existing-port edits, uncatalogued
+  own-port fixtures, worktrees, local clones and offline CLI planning).
 
 ### 8. Small items and drafts to reconcile
 
