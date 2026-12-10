@@ -54,11 +54,11 @@ class LaterTests(unittest.TestCase):
         self.assertIn("kartpad", built)
         self.assertNotIn("snappad", built)
         self.assertIn("Apple Silicon", waiting["snappad"]["text"])
-        self.assertEqual(waiting["snappad"]["tag"], "Needs Apple Silicon Mac")
+        self.assertEqual(waiting["snappad"]["tag"], "Needs an Apple Silicon Mac")
         self.assertEqual(waiting["snappad"]["about"], "Pokémon Snap (N64)")
-        # A game that takes its game file in the app points to GitHub Cloud Build instead.
+        # A game that takes its game file in the app points to Build on GitHub's Mac instead.
         self.assertNotIn("bellpad", built)
-        self.assertEqual(waiting["bellpad"]["tag"], "GitHub Cloud Build")
+        self.assertEqual(waiting["bellpad"]["tag"], "Build on GitHub's Mac")
         self.assertIn("pick bellpad", waiting["bellpad"]["text"])
         self.assertEqual(waiting["bellpad"]["link"], ui.GITHUB_BUILD_HELP)
         self.assertTrue(waiting["bellpad"]["github"])
@@ -68,11 +68,11 @@ class LaterTests(unittest.TestCase):
         everything = built | set(waiting) | {app["id"] for app in data["downloads"]}
         self.assertEqual(everything, set(manifest.catalog()))
         self.assertEqual(data["host_name"], "Windows x64")
-        self.assertEqual(data["text"]["tab_build"], "Build here")
-        self.assertEqual(data["text"]["tab_github"], "GitHub Cloud Build")
-        self.assertEqual(data["text"]["other_routes_head"], "Other routes")
-        self.assertEqual(data["text"]["github_build_tag"], "GitHub Cloud Build")
-        self.assertEqual(data["text"]["needs_mac_head"], "Apple Silicon Mac")
+        self.assertEqual(data["text"]["tab_build"], "Build on this computer")
+        self.assertEqual(data["text"]["tab_github"], "Build on GitHub's Mac")
+        self.assertEqual(data["text"]["other_routes_head"], "Needs another computer")
+        self.assertEqual(data["text"]["github_build_tag"], "Build on GitHub's Mac")
+        self.assertEqual(data["text"]["needs_mac_head"], "Needs an Apple Silicon Mac")
         self.assertEqual(sum(item.get("github", False) for item in data["later"]), 17)
         self.assertIn("nothing compiles on this computer", waiting["bellpad"]["text"])
         self.assertIn("Builds here make iPhone/iPad apps or Android game data", data["text"]["here_other_hosts"])
@@ -97,7 +97,7 @@ class LaterTests(unittest.TestCase):
             self.assertIn("Build HaloPad (Xbox edition)", halo["cloud"]["text"])
             if group == "later":
                 self.assertTrue(halo["github"])
-                self.assertEqual(halo["tag"], "GitHub Cloud Build (Xbox edition)")
+                self.assertEqual(halo["tag"], "Build on GitHub's Mac (Xbox edition)")
                 self.assertEqual(halo["steps"], [])
             bluewake_group = "games" if host in ("macos-arm64", "windows-x86_64") else "later"
             bluewake = next(item for item in data[bluewake_group] if item["id"] == "bluewake")
@@ -195,7 +195,7 @@ class LaterTests(unittest.TestCase):
             self.assertEqual("macos" in [p["id"] for p in kartpad["platforms"]], has_mac)
             if host == "macos-x86_64":
                 self.assertEqual([p["id"] for p in kartpad["held"]], ["macos"])
-                self.assertEqual(kartpad["held"][0]["tag"], "Requires Apple Silicon")
+                self.assertEqual(kartpad["held"][0]["tag"], "Needs an Apple Silicon Mac")
                 self.assertIn("cannot run on an Intel Mac", kartpad["held"][0]["text"])
                 self.assertEqual([p["id"] for p in kartpad["platforms"]], ["android", "ios"])
             else:

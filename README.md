@@ -209,7 +209,8 @@ known problems.
 </details>
 
 <a id="no-mac-build-on-githubs-mac"></a>
-## GitHub Cloud Build (no Mac needed)
+<a id="github-cloud-build-no-mac-needed"></a>
+## Build on GitHub's Mac (no Mac needed)
 
 Seventeen games build on GitHub's Mac. You start the build on GitHub in your
 browser from any computer, and a free GitHub account is enough. These games take
