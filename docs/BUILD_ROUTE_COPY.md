@@ -7,6 +7,32 @@ Portuguese. Button destinations, workflows, publication permissions and catalog
 hosts are unchanged; one decision stays open
 ([DarkPad](#darkpad-is-not-technically-a-different-kind-of-personal-build)).
 
+## Canonical glossary
+
+Every PadMint page, tab, tag, button, CLI line and README section uses one name
+for each route and one meaning for each output word, in English, Spanish and
+Portuguese.
+
+### Routes
+
+| Route | English | Spanish | Portuguese | Where used |
+|---|---|---|---|---|
+| Local build | **Build on this computer** (game-page heading names the exact host: *Build on this Mac*, *Build on this Windows PC*, *Build on this Linux computer*) | **Compilar en esta computadora** (*Compilar en este Mac*, *Compilar en este PC con Windows*, *Compilar en esta computadora con Linux*) | **Compilar neste computador** (*Compilar neste Mac*, *Compilar neste PC com Windows*, *Compilar neste computador com Linux*) | Tabs, library buttons, host badges, game-page headings, README |
+| Hosted cloud build | **Build on GitHub's Mac** | **Compilar en el Mac de GitHub** | **Compilar no Mac do GitHub** | Tabs, tags, cards, README, CLI and catalog audit (sub-routes add a short qualifier such as *(Xbox edition)* or *(experimental)*) |
+| Unavailable on this computer | **Needs an Apple Silicon Mac** (Apple Silicon-only games) / **Needs another computer** (exact-host or mixed off-Mac tabs and tags) | **Necesita un Mac con Apple Silicon** / **Necesita otra computadora** | **Precisa de um Mac com Apple Silicon** / **Precisa de outro computador** | Unavailable tabs, tags, disabled target chips and cards |
+| Ready-made download | **Download the app** (route label); **ready-made app** (prose noun) | **Descargar la app**; **app lista** | **Baixar o app**; **app pronto** | Tabs, library buttons, tags, headings and README (distinct from optional *ready-to-play downloads* alongside a buildable game, such as KartPad for Android) |
+
+### Output words
+
+| Word | English | Spanish | Portuguese | Meaning |
+|---|---|---|---|---|
+| **app** | app | app | app | The playable program you install and open on a device, or a port's published base app without game data. Do not mix *aplicación*/*aplicativo* with *app*. |
+| **copy** | copy | copia | cópia | The personal output PadMint builds from your own game file (yours alone; keep it private), or the original game you own. Never used for ready-made downloads. |
+| **build** | build | compilación / compilar | compilação / compilar | The action or process of compiling (and intermediate build files), not a synonym for the finished app or file. |
+| **.ipa** | .ipa | .ipa | .ipa | The iPhone/iPad installer file you drag into Sideloadly. Always lowercase `.ipa` in player text. |
+
+In Spanish, always use **esta computadora** (never mixing *este ordenador* and *esta computadora*).
+
 ## What the player needs to know
 
 Each game page answers three questions in order, and names both ends of a build

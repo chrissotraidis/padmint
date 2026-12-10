@@ -153,7 +153,7 @@ def player_data(lang):
             "self_update": bool(update.platform()), "installed": installed.snapshot()}
 
 
-GITHUB_BUILD_HELP = "https://github.com/chrissotraidis/padmint#github-cloud-build-no-mac-needed"
+GITHUB_BUILD_HELP = "https://github.com/chrissotraidis/padmint#build-on-githubs-mac-no-mac-needed"
 
 
 def elsewhere_card(game, name, targets, lang):

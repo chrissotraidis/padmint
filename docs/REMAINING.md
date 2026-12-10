@@ -336,37 +336,29 @@ GitHub's Mac keeps these games available from Windows.
 ### 5. UI text that makes sense everywhere
 
 Words players see live in [`padmint/say.py`](https://github.com/chrissotraidis/padmint/blob/main/padmint/say.py) (English,
-Spanish and Portuguese). A review of the 0.5.29 English strings found these
-problems:
+Spanish and Portuguese). [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md#canonical-glossary)
+now holds the short canonical glossary, and `padmint/say.py`, catalog route
+tags, the README, `scripts/audit-catalog.py` and the UI tests all use it:
 
-- **One name per route.** Each route currently goes by several names. Pick one
-  for each and use it in tabs, tags, buttons, cards, the README and the CLI.
-  The README already leads with *Build on this computer*, *Build on GitHub's
-  Mac* and *Download the app*.
-
-  | Route | Names in the UI today |
-  |---|---|
-  | Local | **Build here** (tab and library button), *Built locally on this computer*, *Local build on {host}*, *Build on this Windows PC* |
-  | Cloud | **GitHub Cloud Build** (tab and tag), *Build on GitHub's Mac*, *GitHub build available*, *GitHub's hosted Mac*, *a temporary macOS machine* |
-  | Needs a Mac | *Apple Silicon Mac*, *Needs Apple Silicon Mac*, *Requires Apple Silicon*, *Other build computer*, *Build it on another computer*, *Other routes* |
-  | Ready-made | *Ready-made apps*, *No build needed*, *Get the app*, *Download the app*, *ready-to-play app* |
-
-- Fixed on main after 0.5.30 ([#236](https://github.com/chrissotraidis/padmint/pull/236)),
-  in all three languages: the home page now says *Your game file stays on this
-  computer* where it wrongly promised *Runs only on this computer* (false for the
-  17 games built on GitHub's Mac). Ready-made apps are called iPad apps
-  everywhere (seven of the eight run on iPad only; Emerald Tablet also runs on
-  iPhone). `why_2` names KartPad's ready-to-play download as Android, and
-  `update_help` tells Mac and Linux players to use the version button.
-- **GitHub steps are already numbered.** Rechecked on 16 November: English,
-  Spanish and Portuguese each supply five steps, rendered as an ordered list.
-  The earlier paragraph-only item was stale.
-- **"Copy", "app", "build" and ".ipa" are used interchangeably** for what the
-  player gets. Decide when each word is used and apply that everywhere.
-
-**Done when** [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md) holds a short glossary,
-and the pages served for Apple Silicon Mac, Intel Mac, Windows and Linux are
-checked in all three languages.
+- **One name per route** in tabs, tags, buttons, cards, the README and the CLI:
+  - Local build: **Build on this computer** (with game-page headings naming the
+    exact host: *Build on this Mac*, *Build on this Windows PC*, *Build on this
+    Linux computer*).
+  - Cloud build: **Build on GitHub's Mac** (with sub-route qualifiers such as
+    *(Xbox edition)* or *(experimental)*).
+  - Unavailable on this computer: **Needs an Apple Silicon Mac** (Apple
+    Silicon-only games) and **Needs another computer** (exact-host or mixed
+    off-Mac tabs and tags).
+  - Ready-made download: **Download the app** (route label) and **ready-made
+    app** (prose noun).
+- **One meaning per output word:** **app** (installed program or base app),
+  **copy** (your personal output or the original game you own), **build** (the
+  compiling process), and **.ipa** (the lowercase iPhone/iPad installer file).
+  Spanish also uses *esta computadora* consistently and avoids mixing
+  *aplicación*/*aplicativo* with *app*.
+- **Verified:** `tests/test_say.py` (`RouteGlossaryTests`) checks rendered
+  `ui.player_data(lang)` output for Apple Silicon Mac, Intel Mac, Windows x64
+  and Linux x64 in English, Spanish and Portuguese.
 
 ### 6. Game updates and previews
 
