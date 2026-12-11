@@ -26,7 +26,7 @@ iPadOS 27.2.1, PadMint library 0.6.10 (build 16, with
 | BananaPad | [0.3.2](https://github.com/chrissotraidis/bananapad/releases/tag/v0.3.2) | |
 | DinoPad | [0.3.3](https://github.com/chrissotraidis/dinopad/releases/tag/v0.3.3) | Restored Adventure present |
 | Emerald Tablet | [0.1.1 Preview 3](https://github.com/chrissotraidis/emeraldtablet/releases/tag/v0.1.1-preview.3) | The main menu now fills the TV |
-| PadMint | Unreleased (#294) | Hint bar and layout look right on the TV |
+| PadMint | [0.6.16](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.16) (#294) | Hint bar and layout look right on the TV; higher-resolution TV text size retest remains below |
 
 The TV changes for DaggerPad, AgePad and GoldenPad passed and are merged
 (daggerpad#11, agepad#19, goldenpad#62); each game keeps an open issue below and
@@ -37,10 +37,13 @@ StarshipPad, UTP, OpenRCT2 Touch) passed on 20 November.
 
 ## Open issues, in order
 
-Worked through on 28 November without the TV. Every fix below is on a draft
-PR; nothing from this list is released. "On the iPad" means installed in place
-after a verified backup of the game's data; each still needs the TV retest
-named under it before it can ship.
+Worked through on 28 November without the TV, and merged to `main` on 11 December
+while keeping releases held until Chris retests them on a TV with a controller
+(each of the six held repos -- `meleepad`, `tribespad`, `kidpad`, `etpad`,
+`goldenpad`, `daggerpad` -- documents its TV-retest hold in its own `docs/`).
+AgePad's quit-lifecycle fix shipped in [AgePad 0.1.4](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4).
+"On the iPad" means installed in place after a verified backup of the game's data;
+each held game still needs the TV retest named under it before it can ship.
 
 ### 1. MeleePad is unplayable (blocks its release)
 
