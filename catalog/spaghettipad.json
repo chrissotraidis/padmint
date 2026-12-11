@@ -13,7 +13,7 @@
   ],
   "free_space_gb": 15,
   "player_game_file": "in-app",
-  "player_help": "https://github.com/chrissotraidis/spaghettipad#get-started",
+  "player_help": "https://github.com/chrissotraidis/spaghettipad#get-spaghettipad",
   "reviewed_revision": null,
   "notes": "Manifest owned by the game repository (steps around its existing scripts; game data chosen in the app).",
   "manifest": null,
