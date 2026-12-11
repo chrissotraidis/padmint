@@ -63,15 +63,30 @@ the detail and the evidence.
   device), [ottsel#15](https://github.com/chrissotraidis/ottsel/pull/15) (ARM64
   vector swizzle fix, 60.0 fps in `village1` at 2732x2048), and
   [tribespad#50](https://github.com/chrissotraidis/tribespad/pull/50)
-  (Starsiege controller input fix, rebased onto #51).
+  (Starsiege controller input fix, rebased onto #51), and
+  [sunpad#94](https://github.com/chrissotraidis/sunpad/pull/94) (NSO GameCube
+  Bluetooth controller on 0.4.0 native engine); `meleepad` `main` (#85 + #84)
+  was also built and installed in place on Chris's iPhone 14 (keeping the iPad
+  Pro's held #63 TV build intact). Also merged on 11 December:
+  [bluewake#618](https://github.com/chrissotraidis/bluewake/pull/618) (Wind
+  Waker styled settings menu),
+  [bluewake#687](https://github.com/chrissotraidis/bluewake/pull/687) (Back+X/Y
+  controller save/load state),
+  [bluewake#695](https://github.com/chrissotraidis/bluewake/pull/695) (opt-in
+  HUD corner hide/fade), and
+  [kartpad#622](https://github.com/chrissotraidis/kartpad/pull/622) (Retro
+  Rewind comparison `.rkg` ghost transfer, superseding #375);
+  [bluewake#696](https://github.com/chrissotraidis/bluewake/pull/696) adds
+  texture pack load status and loaded-texture count (#336).
   The latest TV pass (26 November) shipped twelve games; seven more have TV
   fixes built and held (the table below).
 - **Chris's iPad (iPad Pro 12.9-inch, 6th generation):** every catalog game is
   at or ahead of its published release, including KartPad 0.8.13 (279), SunPad
-  0.4.0 (22), MeleePad 0.4.1 (47), the held TV builds, and the 11 December
-  candidate builds (EmeraldTablet #8, AgePad #25, SquirrelPad #18, AnnePad #26,
-  Ottsel #15, TribesPad #50), and each answers its padmint-<game> link. The
-  PadMint library app on it is 0.6.15 (21) with #272 + #294.
+  0.4.0 (22) with #94, MeleePad 0.4.1 (47), the held TV builds, and the 11
+  December candidate builds (EmeraldTablet #8, AgePad #25, SquirrelPad #18,
+  AnnePad #26, Ottsel #15, TribesPad #50), and each answers its
+  padmint-<game> link. The PadMint library app on it is 0.6.15 (21) with
+  #272 + #294.
 - **Backups on the Mac:** one latest verified backup per game in
   `~/.codex/private/ipad-backups-20261119/<game>` (its manifest.json names it),
   and the library app's in `~/.codex/private/tv-rollout/staging/padmint-abrmqbd6`.
