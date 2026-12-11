@@ -73,7 +73,7 @@ class LaterTests(unittest.TestCase):
         self.assertEqual(data["text"]["other_routes_head"], "Needs another computer")
         self.assertEqual(data["text"]["github_build_tag"], "Build on GitHub's Mac")
         self.assertEqual(data["text"]["needs_mac_head"], "Needs an Apple Silicon Mac")
-        self.assertEqual(sum(item.get("github", False) for item in data["later"]), 17)
+        self.assertEqual(sum(item.get("github", False) for item in data["later"]), 19)
         self.assertIn("nothing compiles on this computer", waiting["bellpad"]["text"])
         self.assertIn("Builds here make iPhone/iPad apps or Android game data", data["text"]["here_other_hosts"])
         self.assertIn("nothing compiles on this computer", data["text"]["github_note"])
