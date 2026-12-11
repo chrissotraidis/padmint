@@ -1,7 +1,7 @@
 # Plan: KartPad for Android and BlueWake for Windows, built on the player's computer
 
 Status: proposal for Chris, 19 October 2026. Nothing here is implemented yet. It
-carries out the rule in [ROADMAP.md](../ROADMAP.md#the-rule): every copy is made on
+carries out the rule in [ROADMAP.md](ROADMAP.md#the-rule): every copy is made on
 the player's computer from the player's own game files, and public releases hold
 no game code.
 
@@ -14,7 +14,7 @@ Two public downloads hold game code today:
 
 | Download | What's inside | Downloads |
 |---|---|---|
-| KartPad Android APK, v0.7.9 to v0.8.3 (11 releases) | `lib/arm64-v8a/libkartpad_game.so` (about 134 MB): the translated game, plus Mario Kart Wii's original PowerPC code (`kData__text`), data and `StaticR.rel` copied byte for byte | about 22,900 |
+| KartPad Android APK, v0.7.9 to v0.8.3 (11 releases) | `lib/arm64-v8a/libkartpad_game.so` (about 134 MB): the translated game, plus Mario Kart Wii's original PowerPC code, data and `StaticR.rel` copied byte for byte | about 22,900 |
 | BlueWake Windows zip, v0.4.0 to v0.8.0 | `BlueWake/gGZLE01_recomp.dll` (371 to 481 MB): Wind Waker's code, recompiled, with the game's own source-file and function names | about 13,000 |
 
 KartPad's iOS and Mac downloads from v0.7.9 to v0.7.13 had the same game code
@@ -235,8 +235,8 @@ unpacks every asset (APK, AAB, IPA, zip, tar.gz) and fails if any file:
 
 - is named `libkartpad_game.so`, `*_recomp.dll`, `*_recomp.dylib` or a
   known game library name;
-- exports `kData__text`, `kData__data`, `kData__rodata`, `kData_StaticR` or
-  `kModuleImage`;
+- exports the embedded original program section symbols (`__text`, `__data`,
+  `__rodata`, `StaticR` or `kModuleImage`);
 - contains more than a small threshold of big-endian PowerPC `mflr r0` prologues
   (`7C 08 02 A6`; the audit found 5,768 in the APK's game code), or the
   `9421ffe0 7c0802a6` pair;

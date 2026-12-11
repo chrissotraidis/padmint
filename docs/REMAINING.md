@@ -38,11 +38,16 @@ the detail and the evidence.
   audit guardrail and offline `--repo` ownership check), and
   [#272](https://github.com/chrissotraidis/padmint/pull/272) (off-main-thread
   iPad cover carousel, measured on physical iPad Pro at 106.8 ms first-6 /
-  507.1 ms all 113 faces / 94.7 MB / 29.0 ms max main-loop gap). The next
-  PadMint release would carry those changes plus the library's TV changes
-  ([#294](https://github.com/chrissotraidis/padmint/pull/294), draft, rebased on
-  `main` including #272 and installed on the iPad Pro) once they pass a TV
-  retest.
+  507.1 ms all 113 faces / 94.7 MB / 29.0 ms max main-loop gap),
+  [#294](https://github.com/chrissotraidis/padmint/pull/294) (TV hint bar, Play
+  button, square boxes and text size),
+  [#172](https://github.com/chrissotraidis/padmint/pull/172) (iPhone SDK POSIX
+  file and dynamic-linking headers for off-Mac game modules),
+  [#168](https://github.com/chrissotraidis/padmint/pull/168) (local Android and
+  Windows build plan), and
+  [#320](https://github.com/chrissotraidis/padmint/pull/320) (GitHub Cloud Build
+  for ETPad and OpenTTDPad). The next PadMint release carries all of those
+  changes plus SunPad and TheftPad on GitHub Cloud Build.
 - **Games:** every catalog game has a published release. AgePad 0.1.3 builds
   with the 29 November game update, and its copy check counts the player's own
   game files ([agepad#16](https://github.com/chrissotraidis/agepad/issues/16)).
@@ -75,11 +80,41 @@ the detail and the evidence.
   [bluewake#695](https://github.com/chrissotraidis/bluewake/pull/695) (opt-in
   HUD corner hide/fade), and
   [kartpad#622](https://github.com/chrissotraidis/kartpad/pull/622) (Retro
-  Rewind comparison `.rkg` ghost transfer, superseding #375);
-  [bluewake#696](https://github.com/chrissotraidis/bluewake/pull/696) adds
-  texture pack load status and loaded-texture count (#336).
-  The latest TV pass (26 November) shipped twelve games; seven more have TV
-  fixes built and held (the table below).
+  Rewind comparison `.rkg` ghost transfer, superseding #375),
+  [bluewake#696](https://github.com/chrissotraidis/bluewake/pull/696) (texture
+  pack load status and loaded-texture count, #336),
+  [bluewake#697](https://github.com/chrissotraidis/bluewake/pull/697) (Windows
+  DXGI/PDH and macOS IOKit performance monitor sampling, #535),
+  [bluewake#698](https://github.com/chrissotraidis/bluewake/pull/698) (Linux
+  x86-64/ARM64 extractor-only iOS module source builds),
+  [bluewake#347](https://github.com/chrissotraidis/bluewake/pull/347) (Android
+  input recovery and `-Xcheck:jni` safety),
+  [RecompCore#39](https://github.com/chrissotraidis/RecompCore/pull/39) (Picto
+  Box cold-cache Metal fix),
+  [emeraldtablet#8](https://github.com/chrissotraidis/emeraldtablet/pull/8) +
+  [emeraldtablet#9](https://github.com/chrissotraidis/emeraldtablet/pull/9),
+  [ottsel#15](https://github.com/chrissotraidis/ottsel/pull/15) +
+  [ottsel#7](https://github.com/chrissotraidis/ottsel/pull/7),
+  [agepad#25](https://github.com/chrissotraidis/agepad/pull/25) +
+  [agepad#23](https://github.com/chrissotraidis/agepad/pull/23),
+  [sunpad#94](https://github.com/chrissotraidis/sunpad/pull/94) (superseding
+  #83), [tribespad#50](https://github.com/chrissotraidis/tribespad/pull/50) +
+  [tribespad#47](https://github.com/chrissotraidis/tribespad/pull/47),
+  [goldenpad#63](https://github.com/chrissotraidis/goldenpad/pull/63),
+  [snappad#12](https://github.com/chrissotraidis/snappad/pull/12),
+  [annepad#20](https://github.com/chrissotraidis/annepad/pull/20),
+  [meleepad#63](https://github.com/chrissotraidis/meleepad/pull/63),
+  [etpad#6](https://github.com/chrissotraidis/etpad/pull/6),
+  [kidpad#8](https://github.com/chrissotraidis/kidpad/pull/8),
+  [daggerpad#12](https://github.com/chrissotraidis/daggerpad/pull/12),
+  [harkinianpad#28](https://github.com/chrissotraidis/harkinianpad/pull/28),
+  [SpaghettiKart#1](https://github.com/chrissotraidis/SpaghettiKart/pull/1) +
+  [spaghettipad#29](https://github.com/chrissotraidis/spaghettipad/pull/29),
+  [altstore#5](https://github.com/chrissotraidis/altstore/pull/5), and the
+  release-unpause PRs
+  [bananapad#29](https://github.com/chrissotraidis/bananapad/pull/29),
+  [bearbirdpad#34](https://github.com/chrissotraidis/bearbirdpad/pull/34), and
+  [dinopad#27](https://github.com/chrissotraidis/dinopad/pull/27).
 - **Chris's iPad (iPad Pro 12.9-inch, 6th generation):** every catalog game is
   at or ahead of its published release, including KartPad 0.8.13 (279), SunPad
   0.4.0 (22) with #94, MeleePad 0.4.1 (47), the held TV builds, and the 11
@@ -104,7 +139,7 @@ the detail and the evidence.
 1. **TV session (Chris).** Test the held builds in the table below on a TV with a controller, as [TV-TESTS.md](TV-TESTS.md) describes. Each one that passes is merged, released and player-checked, then its row leaves the table.
 2. **Windows tool builds (Chris decides).** Publishing PadMint's Windows IDO, binutils, Rabbitizer and asm-processor builds (decision 2 at the end of this page) unblocks SnapPad and AnnePad on Windows.
 3. **Library carousel ([#272](https://github.com/chrissotraidis/padmint/pull/272)).** Done: verified on physical iPad Pro and merged on 11 December.
-4. **Old drafts.** Keep or close [#168](https://github.com/chrissotraidis/padmint/pull/168) and [#172](https://github.com/chrissotraidis/padmint/pull/172).
+4. **Old drafts.** Done: [#168](https://github.com/chrissotraidis/padmint/pull/168) and [#172](https://github.com/chrissotraidis/padmint/pull/172) merged on 11 December.
 
 ## Not published yet: come back to these
 
@@ -320,14 +355,14 @@ No Chromebook has been tested, and the README says so. The answer below follows
 from the routes that exist.
 
 - **Browser only** (Linux not turned on, or a school or work Chromebook that
-  blocks it): the player can start GitHub Cloud Build for the 19 cloud games
+  blocks it): the player can start GitHub Cloud Build for the 21 cloud games
   with a free GitHub account. Installing the resulting `.ipa` needs a Windows PC
   or Mac, because Sideloadly has no ChromeOS or Linux version.
   [KartPad's Android download](https://github.com/chrissotraidis/kartpad/releases/latest)
   should install on a Chromebook that runs Android apps.
 - **With ChromeOS's Linux turned on:** PadMint for Linux should run (it needs
   Python 3.9+ and Git). The player then gets the Linux routes: KartPad locally,
-  plus the 19 cloud builds. KartPad's first build needs about 12 GB free on a
+  plus the 21 cloud builds. KartPad's first build needs about 12 GB free on a
   Mac, and Linux probably needs about as much, which is a lot for a cheap
   Chromebook. Many cheap Chromebooks have ARM chips. Full game builds have now
   passed on Linux ARM64 in containers (see the table above), but not on a

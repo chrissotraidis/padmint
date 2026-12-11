@@ -7,6 +7,7 @@
   "player_targets": [
     "ios"
   ],
+  "github_build": true,
   "game_ids": [
     "GMSE01"
   ],
