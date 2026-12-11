@@ -35,7 +35,7 @@ leads with the three routes. One decision is open: the visibility rule for
 personal cloud output (DarkPad private, other personal builds public).
 
 PadMint exposes seven local Windows routes; Linux exposes KartPad only. Both
-hosts can start 17 cloud routes (15 public PadMint choices, private DarkPad and
+hosts can start 19 cloud routes (17 public PadMint choices, private DarkPad and
 HaloPad Xbox in its own repository). The catalog has 30 ports with build
 routes, eight guided downloads and one paused entry. Six of the 30 still need a
 local Apple Silicon Mac for iPhone/iPad, including AgePad with its known
@@ -169,7 +169,7 @@ rules, and its demand figures are historical. Start with this resume queue.
    HaloPad's PC Custom Edition also needs an Apple Silicon Mac. The active
    release queue is in [WINDOWS.md](WINDOWS.md).
 
-Linux offers KartPad locally and the same 17 cloud routes, not the six new
+Linux offers KartPad locally and the same 19 cloud routes, not the six new
 Windows-only local routes. Installing an iPhone app directly from Linux is
 not validated. On Intel Macs, KartPad's local iPhone route uses Xcode; the
 other hosted choices remain available.
@@ -183,7 +183,7 @@ to players; the rest remain development work:
 | Route | What compiles | Games |
 |---|---|---|
 | **Build here** | The player's computer compiles from their game file | Windows: KartPad plus GoldenPad, BearBirdPad, BananaPad, SquirrelPad, DinoPad and MeleePad. Linux: KartPad only. All experimental |
-| **GitHub Cloud Build** | GitHub runs a temporary macOS machine and runs PadMint's shared workflow (`build-for-iphone.yml`) | BallPad, BarrelPad, BellPad, BrawlerPad, CTRPad, F0X, GalaxyPad, HarkinianPad, MaskPad, OpenRCT2 Touch, PaperPad, SpaghettiPad, StarshipPad, TribesPad, UTP |
+| **GitHub Cloud Build** | GitHub runs a temporary macOS machine and runs PadMint's shared workflow (`build-for-iphone.yml`) | BallPad, BarrelPad, BellPad, BrawlerPad, CTRPad, ETPad, F0X, GalaxyPad, HarkinianPad, MaskPad, OpenRCT2 Touch, OpenTTDPad, PaperPad, SpaghettiPad, StarshipPad, TribesPad, UTP |
 | **GitHub Cloud Build, private** | The same shared workflow in a private copy of PadMint | DarkPad, experimental; output-policy consistency remains to resolve |
 | **GitHub Cloud Build, project-owned** | The game's own GitHub macOS workflow | HaloPad's Xbox edition |
 | **Apple Silicon Mac** | The player's Mac with Xcode | Local iPhone routes for AnnePad, SnapPad, SunPad, BlueWake, Ottsel and AgePad are Mac-only; AgePad has a known blocker. Windows proofs do not enable buttons |
@@ -219,9 +219,9 @@ repository builds it from the player's disc, but PadMint doesn't run it yet.
 | PadMint on → to play on | iPhone / iPad | Mac | Android | Windows PC | Linux PC |
 |---|---|---|---|---|---|
 | **Mac, Apple Silicon** | 30 declared routes; AgePad has a blocker | PadMint: 12 | PadMint: KartPad's game part (see First). The game's builder: BlueWake | — | — |
-| **Mac, Intel** | Local: KartPad (experimental). Cloud: 15 public PadMint games, private DarkPad, HaloPad Xbox | HaloPad Xbox builds with GitHub Cloud Build for playing on Apple Silicon | PadMint: KartPad's game part | — | — |
-| **Windows** | Local: seven games (experimental; see WINDOWS.md). Cloud: 15 public PadMint games, private DarkPad, HaloPad Xbox | HaloPad Xbox builds with GitHub Cloud Build for playing on Apple Silicon | PadMint: KartPad's game part. The game's builder: BlueWake (checked on a phone) | BlueWake Windows x64 download; PadMint does not build desktop copies | — |
-| **Linux** | Local: KartPad (experimental). Cloud: 15 public PadMint games, private DarkPad, HaloPad Xbox. Installing from Linux is not validated | HaloPad Xbox builds with GitHub Cloud Build for playing on Apple Silicon | PadMint: KartPad's game part. The game's builder: BlueWake (untested past the disc check) | — | BlueWake Linux x86-64 AppImage; PadMint does not build desktop copies |
+| **Mac, Intel** | Local: KartPad (experimental). Cloud: 17 public PadMint games, private DarkPad, HaloPad Xbox | HaloPad Xbox builds with GitHub Cloud Build for playing on Apple Silicon | PadMint: KartPad's game part | — | — |
+| **Windows** | Local: seven games (experimental; see WINDOWS.md). Cloud: 17 public PadMint games, private DarkPad, HaloPad Xbox | HaloPad Xbox builds with GitHub Cloud Build for playing on Apple Silicon | PadMint: KartPad's game part. The game's builder: BlueWake (checked on a phone) | BlueWake Windows x64 download; PadMint does not build desktop copies | — |
+| **Linux** | Local: KartPad (experimental). Cloud: 17 public PadMint games, private DarkPad, HaloPad Xbox. Installing from Linux is not validated | HaloPad Xbox builds with GitHub Cloud Build for playing on Apple Silicon | PadMint: KartPad's game part. The game's builder: BlueWake (untested past the disc check) | — | BlueWake Linux x86-64 AppImage; PadMint does not build desktop copies |
 | **Android phone** (Termux) | — | — | PadMint: KartPad's game data (emulator only so far) | — | — |
 
 The 8 authorized ready-made apps (Caesar III, Daggerfall, Diablo,

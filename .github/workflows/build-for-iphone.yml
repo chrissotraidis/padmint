@@ -23,11 +23,13 @@ on:
           - brawlerpad
           - ctrpad
           - darkpad
+          - etpad
           - f0x
           - galaxypad
           - harkinianpad
           - maskpad
           - openrct2touch
+          - openttdpad
           - paperpad
           - spaghettipad
           - starshippad

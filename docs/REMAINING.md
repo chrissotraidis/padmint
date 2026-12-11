@@ -320,14 +320,14 @@ No Chromebook has been tested, and the README says so. The answer below follows
 from the routes that exist.
 
 - **Browser only** (Linux not turned on, or a school or work Chromebook that
-  blocks it): the player can start GitHub Cloud Build for the 17 cloud games
+  blocks it): the player can start GitHub Cloud Build for the 19 cloud games
   with a free GitHub account. Installing the resulting `.ipa` needs a Windows PC
   or Mac, because Sideloadly has no ChromeOS or Linux version.
   [KartPad's Android download](https://github.com/chrissotraidis/kartpad/releases/latest)
   should install on a Chromebook that runs Android apps.
 - **With ChromeOS's Linux turned on:** PadMint for Linux should run (it needs
   Python 3.9+ and Git). The player then gets the Linux routes: KartPad locally,
-  plus the 17 cloud builds. KartPad's first build needs about 12 GB free on a
+  plus the 19 cloud builds. KartPad's first build needs about 12 GB free on a
   Mac, and Linux probably needs about as much, which is a lot for a cheap
   Chromebook. Many cheap Chromebooks have ARM chips. Full game builds have now
   passed on Linux ARM64 in containers (see the table above), but not on a
