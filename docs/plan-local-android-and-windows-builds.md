@@ -1,7 +1,7 @@
 # Plan: KartPad for Android and BlueWake for Windows, built on the player's computer
 
 Status: proposal for Chris, 19 October 2026. Nothing here is implemented yet. It
-carries out the rule in [ROADMAP.md](../ROADMAP.md#the-rule): every copy is made on
+carries out the rule in [ROADMAP.md](ROADMAP.md#the-rule): every copy is made on
 the player's computer from the player's own game files, and public releases hold
 no game code.
 
