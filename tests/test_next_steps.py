@@ -93,7 +93,7 @@ class NextStepsTests(unittest.TestCase):
                 self.assertIn("0.1.3", text)
                 self.assertIn("Play Conker", text)
                 self.assertIsNotNone(note)
-                self.assertEqual(guide, "https://github.com/chrissotraidis/squirrelpad#get-started")
+                self.assertEqual(guide, "https://github.com/chrissotraidis/squirrelpad#get-squirrelpad")
 
     def test_spanish_player_gets_spanish_steps(self):
         stream = io.StringIO()
