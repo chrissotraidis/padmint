@@ -67,10 +67,11 @@ the detail and the evidence.
   (MIPS binutils retry + guide cleanup),
   [SpaghettiPad 0.2.4](https://github.com/chrissotraidis/spaghettipad/releases/tag/v0.2.4),
   [HarkinianPad 0.2.5](https://github.com/chrissotraidis/harkinianpad/releases/tag/v0.2.5),
+  [SunPad 0.4.1](https://github.com/chrissotraidis/sunpad/releases/tag/v0.4.1)
+  (NSO GameCube Bluetooth controller + controller disconnect crash fix from
+  [sunpad#94](https://github.com/chrissotraidis/sunpad/pull/94)),
   and [Emerald Tablet 0.1.1 Preview 4](https://github.com/chrissotraidis/emeraldtablet/releases/tag/v0.1.1-preview.4)
-  (mission victory fix). SunPad 0.4.1 (NSO GameCube Bluetooth controller +
-  disconnect crash fix from [sunpad#94](https://github.com/chrissotraidis/sunpad/pull/94))
-  is built, gated and queued behind [sunpad#95](https://github.com/chrissotraidis/sunpad/pull/95).
+  (mission victory fix).
   Six repos with merged TV/HDMI fixes (`etpad`, `kidpad`, `daggerpad`,
   `meleepad`, `tribespad`, `goldenpad`) stay held from publishing until Chris
   retests them on a TV with a controller; each repo now records that hold in its
@@ -164,7 +165,6 @@ of this table. What to test on the TV for each is in [TV-TESTS.md](TV-TESTS.md).
 
 Also open:
 - **GoldenPad textures:** remains open with no fix yet.
-- **SunPad 0.4.1:** NSO GameCube Bluetooth + disconnect crash fix ([sunpad#94](https://github.com/chrissotraidis/sunpad/pull/94)) is built, gated and waiting on [sunpad#95](https://github.com/chrissotraidis/sunpad/pull/95) CI to tag and publish.
 
 On 28 November every catalog game on Chris's iPad was at or ahead of its
 published release (KartPad 0.8.13 and SunPad 0.4.0 included), and each answers
