@@ -13,7 +13,7 @@
   ],
   "free_space_gb": 5,
   "player_game_file": "in-app",
-  "player_help": "https://github.com/chrissotraidis/harkinianpad#get-started",
+  "player_help": "https://github.com/chrissotraidis/harkinianpad#get-harkinianpad",
   "reviewed_revision": null,
   "notes": "Manifest owned by the game repository (steps around its existing scripts; ROM chosen in the app).",
   "manifest": null,
