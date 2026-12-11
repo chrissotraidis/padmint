@@ -7,6 +7,7 @@
   "player_targets": [
     "ios"
   ],
+  "github_build": true,
   "free_space_gb": 5,
   "player_game_file": "in-app",
   "player_help": "https://github.com/chrissotraidis/theftpad#get-theftpad",

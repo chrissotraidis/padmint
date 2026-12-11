@@ -33,6 +33,8 @@ on:
           - paperpad
           - spaghettipad
           - starshippad
+          - sunpad
+          - theftpad
           - tribespad
           - utp
   pull_request:
