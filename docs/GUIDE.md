@@ -113,7 +113,7 @@ computers and compared byte for byte before it is published.
 ## More about GitHub Cloud Build
 
 The [README's steps](../README.md#github-cloud-build-no-mac-needed) cover the
-17 games in PadMint's shared workflow. On a phone, tap the panel button to the
+20 games in PadMint's shared workflow. On a phone, tap the panel button to the
 left of **All workflows** to reveal the workflow list. The artifact download is
 separate from the repository's **Code → Download ZIP**; stay signed in to GitHub
 to download it.
@@ -306,10 +306,10 @@ nothing to build or download yet.
 
 Yes. A Windows PC builds eight games itself, experimentally: KartPad, GoldenPad,
 BearBirdPad, BananaPad, SquirrelPad, DinoPad, MeleePad and BlueWake.
-Linux builds KartPad.
-From either, 17 more build on [GitHub's Mac](../README.md#github-cloud-build-no-mac-needed).
-The other six (AgePad, AnnePad, NightPad, Ottsel, SnapPad and SunPad, whose
-new engine builds only on a Mac from 0.4.0) still need an Apple Silicon Mac; [Building games on Windows](WINDOWS.md)
+Linux builds KartPad and SquirrelPad.
+From either, 21 more build on [GitHub's Mac](../README.md#github-cloud-build-no-mac-needed).
+The other six (AgePad, AnnePad, NightPad, Ottsel, RingPad and SnapPad) still
+need an Apple Silicon Mac; [Building games on Windows](WINDOWS.md)
 tracks each one.
 
 </details>
@@ -317,9 +317,9 @@ tracks each one.
 <summary><strong>Can I use a Chromebook?</strong></summary>
 
 Partly, and it hasn't been tested. From the browser you can start GitHub Cloud
-Build for 17 games, but installing on an iPhone or iPad needs Sideloadly on a
+Build for 21 games, but installing on an iPhone or iPad needs Sideloadly on a
 Windows PC or Mac. With ChromeOS's Linux turned on, PadMint for Linux should
-build KartPad, which needs plenty of free space. KartPad's
+build KartPad and SquirrelPad, which need plenty of free space. KartPad's
 [Android download](https://github.com/chrissotraidis/kartpad/releases/latest)
 should install on a Chromebook that runs Android apps.
 

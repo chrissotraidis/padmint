@@ -124,12 +124,12 @@ that work on the computer you're using:
 
 | Your computer | Builds here | Builds on GitHub's Mac |
 |---|---|---|
-| **Mac with Apple Silicon** (M1 or newer) | All 34 games for iPhone/iPad, 11 of them also as Mac apps, and Lemonade Remixed for Mac | 17 games, under **Other ways to build** |
-| **Windows PC** | 8 games, experimental | 17 games |
-| **Linux** | KartPad, experimental | 17 games |
-| **Intel Mac** | KartPad, experimental | 17 games |
+| **Mac with Apple Silicon** (M1 or newer) | All 35 games for iPhone/iPad, 11 of them also as Mac apps, and Lemonade Remixed for Mac | 21 games, under **Other ways to build** |
+| **Windows PC** | 8 games, experimental | 21 games |
+| **Linux** | KartPad and SquirrelPad, experimental | 21 games |
+| **Intel Mac** | KartPad, experimental | 21 games |
 | **Android phone**, no computer | KartPad's game data, [experimental](docs/GUIDE.md#android-phone-only-experimental) | — |
-| **Chromebook** (untested) | With Linux turned on, the same as Linux | 17 games |
+| **Chromebook** (untested) | With Linux turned on, the same as Linux | 21 games |
 
 The ready-made apps install from any Windows PC or Mac. Installing on an iPhone
 or iPad needs Sideloadly on a Windows PC or Mac, so Linux and Chromebook players
@@ -149,7 +149,7 @@ column works from any computer with a browser.
 
 | Port | Game | Apple Silicon Mac | Windows PC | GitHub's Mac |
 |---|---|---|---|---|
-| AgePad | Age of Empires II: DE (Steam) | ✓ ¹ | — | — |
+| AgePad | Age of Empires II: DE (Steam) | ✓ | — | — |
 | AnnePad | Pokémon Stadium (N64) | ✓ + Mac app | — | — |
 | BallPad | Super Mario Strikers (GameCube) | ✓ | — | ✓ |
 | BananaPad | Donkey Kong 64 (N64) | ✓ | Exp. | — |
@@ -159,38 +159,37 @@ column works from any computer with a browser.
 | BlueWake | The Legend of Zelda: The Wind Waker (GameCube) | ✓ | Exp. | — |
 | BrawlerPad | Super Smash Bros. (N64) | ✓ + Mac app | — | ✓ |
 | CTRPad | Crash Team Racing (PlayStation) | ✓ + Mac app | — | ✓ |
-| DarkPad | Perfect Dark (N64) | ✓ | — | Exp. ² |
+| DarkPad | Perfect Dark (N64) | ✓ | — | Exp. ¹ |
 | DinoPad | Dinosaur Planet (N64 prototype) | ✓ | Exp. | — |
-| ETPad | Wolfenstein: Enemy Territory (ET: Legacy) | ✓ | — | — |
+| ETPad | Wolfenstein: Enemy Territory (ET: Legacy) | ✓ | — | ✓ |
 | F0X | F-Zero X (N64) | ✓ + Mac app | — | ✓ |
 | GalaxyPad | Super Mario Galaxy (Wii) | ✓ | — | ✓ |
 | GoldenPad | GoldenEye 007 (N64) | ✓ | Exp. | — |
-| HaloPad | Halo: Combat Evolved (Xbox) or Custom Edition (PC) | ✓ + Mac app | — | Xbox edition ³ |
+| HaloPad | Halo: Combat Evolved (Xbox) or Custom Edition (PC) | ✓ + Mac app | — | Xbox edition ² |
 | HarkinianPad | The Legend of Zelda: Ocarina of Time (N64) | ✓ | — | ✓ |
-| KartPad | Mario Kart Wii (Wii) | ✓ + Mac app | Exp., also Android data ⁴ | — |
+| KartPad | Mario Kart Wii (Wii) | ✓ + Mac app | Exp., also Android data ³ | — |
 | MaskPad | The Legend of Zelda: Majora's Mask (N64) | ✓ | — | ✓ |
 | MeleePad | Super Smash Bros. Melee (GameCube) | ✓ + Mac app | Exp. | — |
 | NightPad | 007: Nightfire (Xbox) | ✓ | — | — |
 | OpenRCT2 Touch | RollerCoaster Tycoon 2 (PC) | ✓ | — | ✓ |
-| OpenTTDPad | OpenTTD (Transport Tycoon Deluxe) | ✓ | — | — |
+| OpenTTDPad | OpenTTD (Transport Tycoon Deluxe) | ✓ | — | ✓ |
 | Ottsel | Jak and Daxter: The Precursor Legacy (PS2) | ✓ + Mac app | — | — |
 | PaperPad | Paper Mario (N64) | ✓ | — | ✓ |
 | RingPad | Sonic Adventure (Dreamcast) | ✓ | — | — |
 | SnapPad | Pokémon Snap (N64) | ✓ + Mac app | — | — |
 | SpaghettiPad | Mario Kart 64 (N64) | ✓ | — | ✓ |
-| SquirrelPad | Conker's Bad Fur Day (N64) | ✓ | Exp. | — |
+| SquirrelPad | Conker's Bad Fur Day (N64) | ✓ | Exp. ³ | — |
 | StarshipPad | Star Fox 64 (N64) | ✓ | — | ✓ |
-| SunPad | Super Mario Sunshine (GameCube) | ✓ | — | — |
-| TheftPad | Grand Theft Auto 2 (PC) | ✓ | — | — |
+| SunPad | Super Mario Sunshine (GameCube) | ✓ | — | ✓ |
+| TheftPad | Grand Theft Auto 2 (PC) | ✓ | — | ✓ |
 | TribesPad | Tribes 2 (PC), Starsiege: Tribes and Tribes: Vengeance | ✓ + Mac app | — | ✓ |
 | UTP | Unreal Tournament (PC) | ✓ | — | ✓ |
 
-1. AgePad's current release can stop after Steam updates its files
-   ([agepad#15](https://github.com/chrissotraidis/agepad/pull/15)). Its page says so first.
-2. DarkPad builds from a private copy of PadMint: [steps](docs/GUIDE.md#darkpad-private-github-build).
-3. With HaloPad's own workflow: [steps](docs/GUIDE.md#halopad-xbox-edition-on-github).
-4. KartPad also builds for iPhone/iPad on Linux and Intel Macs (experimental),
-   and its Android game data builds on any of them.
+1. DarkPad builds from a private copy of PadMint: [steps](docs/GUIDE.md#darkpad-private-github-build).
+2. With HaloPad's own workflow: [steps](docs/GUIDE.md#halopad-xbox-edition-on-github).
+3. KartPad also builds for iPhone/iPad on Linux and Intel Macs (experimental),
+   and its Android game data builds on any of them. SquirrelPad also builds for
+   iPhone/iPad on Linux (experimental).
 
 **Mac only:** Lemonade Remixed (Lemonade Tycoon Deluxe, the 2002 Windows game)
 builds as a Mac app on an Apple Silicon Mac. You choose your own Setup.exe in
@@ -212,7 +211,8 @@ known problems.
 <a id="github-cloud-build-no-mac-needed"></a>
 ## Build on GitHub's Mac (no Mac needed)
 
-Seventeen games build on GitHub's Mac. You start the build on GitHub in your
+Twenty-one games build on GitHub's Mac (20 in PadMint's shared workflow plus
+HaloPad's Xbox edition workflow). You start the build on GitHub in your
 browser from any computer, and a free GitHub account is enough. These games take
 your game file inside the app after you install it, so you never upload it.
 
