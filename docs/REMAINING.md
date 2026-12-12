@@ -1,7 +1,7 @@
 # What PadMint still needs
 
 This page answers **"what do we still need to do for PadMint?"** Start here when
-continuing work. **Where we are** (11 December 2026, PadMint **0.6.16**) is the
+continuing work. **Where we are** (12 December 2026, PadMint **0.6.16**) is the
 first section; then what is built but not published. The platform counts under
 "Where it stands" remain the 12 November snapshot, and the dated sections after it
 are history with their evidence. Any PR that finishes an item below updates this
@@ -21,7 +21,7 @@ Evidence and history live in other files:
 
 A local game recipe can now declare `n64` as its build target and return a private cartridge. The first requesting project is Montezuma's Return!. Catalog publication is a separate release decision.
 
-## Where we are (11 December 2026)
+## Where we are (12 December 2026)
 
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
@@ -155,7 +155,7 @@ of this table. What to test on the TV for each is in [TV-TESTS.md](TV-TESTS.md).
 
 | App | Built and on the iPad | PR | Fixes | Before release |
 |---|---|---|---|---|
-| MeleePad | 0.4.1 (47) (and `main` verified live on iPhone 14) | [meleepad#63](https://github.com/chrissotraidis/meleepad/pull/63) (merged; hold in [meleepad#86](https://github.com/chrissotraidis/meleepad/pull/86)) | TV orientations + v1.02 wait loops (#85) | 0.4.1 is published, so release after TV retest as 0.4.2 |
+| MeleePad | 0.4.1 (47) (and `main` verified live on iPhone 14) | [meleepad#63](https://github.com/chrissotraidis/meleepad/pull/63) (merged; hold merged in [meleepad#86](https://github.com/chrissotraidis/meleepad/pull/86)) | TV orientations + v1.02 wait loops (#85) | 0.4.1 is published, so release after TV retest as 0.4.2 |
 | TribesPad | 0.3.2 (8) + #50 | [tribespad#47](https://github.com/chrissotraidis/tribespad/pull/47), [tribespad#50](https://github.com/chrissotraidis/tribespad/pull/50) (merged; hold in [tribespad#52](https://github.com/chrissotraidis/tribespad/pull/52)) | Tribes 2 crash on Play; TV display; Starsiege controller input | Release as 0.3.2 after TV retest |
 | KidPad | 2.0.1 (4) | [kidpad#8](https://github.com/chrissotraidis/kidpad/pull/8) (merged; hold in [kidpad#10](https://github.com/chrissotraidis/kidpad/pull/10)) | Screen flashing on the TV | The existing 2.0.1 tag points at the previous main: release as 2.0.2 after TV retest |
 | ETPad | 0.1.1 (3) | [etpad#6](https://github.com/chrissotraidis/etpad/pull/6) (merged; hold in [etpad#8](https://github.com/chrissotraidis/etpad/pull/8)) | Crash when the TV disconnects | 0.1.1 is published, so release as 0.1.2 after TV retest |
@@ -582,20 +582,21 @@ ownership offline for `--repo` checkouts across `build`, `plan`, `doctor` and
   ([maskpad#26](https://github.com/chrissotraidis/maskpad/pull/26)), a 144×144
   PNG made from MaskPad's `ios/IconSource.png`. Shipped in 0.6.6.
 - [#172](https://github.com/chrissotraidis/padmint/pull/172): iPhone SDK headers
-  for game modules (draft). It belongs to step 3 and waits for the first game
-  that needs it.
+  for game modules. Merged on 11 December and shipped in PadMint 0.6.16.
 - [#168](https://github.com/chrissotraidis/padmint/pull/168): plan for KartPad
-  Android and BlueWake Windows built locally. Reconcile it with item 9.
+  Android and BlueWake Windows built locally. Merged on 11 December and shipped
+  in PadMint 0.6.16 (`docs/plan-local-android-and-windows-builds.md`).
 - [#272](https://github.com/chrissotraidis/padmint/pull/272): iPad library covers
-  off the main thread and a faster 3D carousel (open since 15 November; rebased
-  onto current `main` on 10 December alongside `#294`). Check it on an iPad and
-  reconcile against `#294` before merging both.
+  off the main thread and a faster 3D carousel. Verified on physical iPad Pro,
+  merged on 11 December alongside `#294`, and shipped in PadMint 0.6.16 (build 22).
 - The six Linux recipe PRs in "Where it stands" (`bearbirdpad#29`, `goldenpad#54`,
-  `bananapad#24`, `squirrelpad#11`, `dinopad#22`, `meleepad#60`) were rebased and
-  merged to their respective `main` branches on 10 December 2026 (players get them
-  with each game's next release; device check and native Linux PC run still open).
-  `agepad#13` also merged on 10 December (`padmint/catalog/agepad.json` will need
-  `"player_game_file": "installed"` when a release ships that recipe).
+  `bananapad#24`, `squirrelpad#11`, `dinopad#22`, `meleepad#60`) merged to their
+  respective `main` branches on 10 December 2026. `SquirrelPad 0.2.3` shipped
+  Linux ARM64/x86-64 on 11 December (`padmint#323`); `bananapad`, `bearbirdpad`,
+  and `dinopad` are clean to release next, while `goldenpad` and `meleepad` wait
+  on TV retests (device check and native Linux PC run still open). `AgePad 0.1.4`
+  shipped `agepad#13` and `catalog/agepad.json` now sets
+  `"player_game_file": "installed"` (`padmint#323`).
 
 ### 9. Later: games for desktops and Android
 
