@@ -780,7 +780,7 @@ def release_tags(base):
 
 def release_assets(base, tag):
     """(tag, assets) for one release, from its SHA256SUMS."""
-    download = f"{base}/releases/download/{urllib.parse.quote(tag)}"
+    download = f"{base}/releases/download/{urllib.parse.quote(tag, safe='')}"
     try:
         with tools.open_url(f"{download}/SHA256SUMS") as response:
             listed = response.read().decode()
@@ -934,6 +934,8 @@ def _make(game, platform_name, disc, out, ref=None, app=None, jobs=None, results
     version = (read_game_version(source) or {}).get("version") or ref.lstrip("v")
     if target.get("published_app") and app is None:
         name = target["published_app"].format(version=version)
+        if not assets and ref is not None and entry.get("repo_url"):
+            _, assets = release_assets(entry["repo_url"].removesuffix(".git").rstrip("/"), ref)
         print(t("published_app", name=name), flush=True)
         report("app", state="running", name=name, repo=entry["repo_url"])
         app = published_app(name, assets, home / "apps" / game)

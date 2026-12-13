@@ -60,6 +60,56 @@ class MakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "not both"):
                 cli.make("game", "ios", None, Path("out"), ref="main", release=("v1", {}))
 
+    def test_explicit_ref_fetches_matching_release_assets_when_app_not_passed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source"
+            source.mkdir()
+            (source / "version.json").write_text(json.dumps({"version": "0.8.14", "build": 280}))
+            recipe = {"name": "KartPad", "inputs": [{"when": "in-app"}], "targets": {"ios": {
+                "hosts": {cli.host_id(): "experimental"}, "steps": [],
+                "published_app": "KartPad-v{version}-ios-for-padmint.ipa"}}}
+            tag_assets = {"KartPad-v0.8.14-ios-for-padmint.ipa": "https://example.invalid/app",
+                          "SHA256SUMS": "https://example.invalid/sums"}
+            with mock.patch.object(cli, "catalog", return_value={"kartpad": {"repo_url": "https://github.com/x/kartpad"}}), \
+                    mock.patch.object(cli, "release_source", return_value=(source, "v0.8.14", {})), \
+                    mock.patch.object(cli, "manifest_for", return_value=(recipe, "repository")), \
+                    mock.patch.object(cli.tools, "tools_root", return_value=root / "home/tools"), \
+                    mock.patch.object(cli.tools, "install"), \
+                    mock.patch.object(cli, "release_assets", return_value=("v0.8.14", tag_assets)) as lookup, \
+                    mock.patch.object(cli, "published_app", return_value=root / "app.ipa") as fetch_app, \
+                    mock.patch.object(cli, "finish_submodules"), \
+                    mock.patch.object(cli, "git", return_value="0" * 40), \
+                    mock.patch.object(cli, "execute", return_value=23):
+                self.assertEqual(cli.make("kartpad", "ios", None, root / "out", ref="v0.8.14"), 23)
+            lookup.assert_called_once_with("https://github.com/x/kartpad", "v0.8.14")
+            fetch_app.assert_called_once_with("KartPad-v0.8.14-ios-for-padmint.ipa", tag_assets, root / "home/apps/kartpad")
+
+    def test_explicit_ref_with_local_app_skips_release_asset_lookup(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source"
+            source.mkdir()
+            (source / "version.json").write_text(json.dumps({"version": "0.8.14", "build": 280}))
+            local_app = root / "local.ipa"
+            local_app.write_bytes(b"ipa")
+            recipe = {"name": "KartPad", "inputs": [{"when": "in-app"}], "targets": {"ios": {
+                "hosts": {cli.host_id(): "experimental"}, "steps": [],
+                "published_app": "KartPad-v{version}-ios-for-padmint.ipa"}}}
+            with mock.patch.object(cli, "catalog", return_value={"kartpad": {"repo_url": "https://github.com/x/kartpad"}}), \
+                    mock.patch.object(cli, "release_source", return_value=(source, "main", {})), \
+                    mock.patch.object(cli, "manifest_for", return_value=(recipe, "repository")), \
+                    mock.patch.object(cli.tools, "tools_root", return_value=root / "home/tools"), \
+                    mock.patch.object(cli.tools, "install"), \
+                    mock.patch.object(cli, "release_assets") as lookup, \
+                    mock.patch.object(cli, "published_app") as fetch_app, \
+                    mock.patch.object(cli, "finish_submodules"), \
+                    mock.patch.object(cli, "git", return_value="0" * 40), \
+                    mock.patch.object(cli, "execute", return_value=23):
+                self.assertEqual(cli.make("kartpad", "ios", None, root / "out", ref="main", app=local_app), 23)
+            lookup.assert_not_called()
+            fetch_app.assert_not_called()
+
     def test_player_path_names_the_published_app_and_result_by_version(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
