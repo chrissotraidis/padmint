@@ -31,7 +31,7 @@
   },
   "ios_off_mac": true,
   "reviewed_revision": null,
-  "notes": "Players: padmint make kartpad android|ios|macos. The published or repository recipe is authoritative; this fallback mirrors KartPad 0.8.2's recipe. Mac apps require Apple Silicon; iPhone/iPad builds on Intel Mac remain experimental.",
+  "notes": "Players: padmint make kartpad android|ios|macos. The published or repository recipe is authoritative; this fallback mirrors KartPad 0.8.14's recipe. Mac apps require Apple Silicon; iPhone/iPad builds on Intel Mac remain experimental.",
   "player_next": {
     "android": {
       "steps": [
@@ -228,12 +228,16 @@
           {
             "stage": "preflight",
             "command": [
-              "/bin/bash",
-              "{repo}/scripts/build-user-ipa.sh",
+              "{python}",
+              "-m",
+              "kartpad_builder.cli",
               "bootstrap",
               "--target",
               "macos"
-            ]
+            ],
+            "env": {
+              "PYTHONPATH": "{repo}/builder"
+            }
           },
           {
             "stage": "translate",
@@ -243,7 +247,7 @@
               "--image",
               "{disc}",
               "--retro-root",
-              "{repo}/private/builder/retro-rewind-downloads/6.13.1-extracted/RetroRewind6",
+              "{repo}/private/builder/retro-rewind-downloads/6.14.0-extracted/RetroRewind6",
               "--payload",
               "{repo}/private/builder/retro-rewind-downloads/payload.RMCPD00.bin"
             ],
