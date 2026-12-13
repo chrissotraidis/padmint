@@ -8,7 +8,7 @@ a player: a target the recipe lacks, a target the recipe builds that PadMint sil
 a ready-to-play download the release doesn't publish, a menu showing a raw target name, a copy
 with no finishing steps, an Xcode iPhone build that does not check Xcode's iOS platform, a game
 file asked for at the wrong time, a player tool without install steps, a step run with {python}
-that needs a newer Python than PadMint's own, a help link to a missing README heading, a
+that needs a newer Python than PadMint's own, a help link to a missing README anchor, a
 missing base app, a Windows/Linux host no longer allowed by the recipe, an unsafe GitHub
 build, or a game-code recipe that allows public binaries. It also prints where each
 target builds; --json records the release, architecture and target matrix without claiming
@@ -135,8 +135,23 @@ def readme(repo_url, tag):
     return ""
 
 
-def anchor(heading):
-    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
+def readme_anchors(text):
+    """Include explicit compatibility anchors kept when README headings change."""
+    anchors = set()
+    fence = None
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not line[marker.end():].strip():
+                fence = None
+            continue
+        if marker:
+            fence = marker[1]
+        elif heading := re.match(r"^#+\s+(.+)$", line):
+            anchors.add(re.sub(r"[^\w\- ]", "", heading[1].strip().lower()).replace(" ", "-"))
+        elif tag := re.match(r"""^ {0,3}<a\s+(?:id|name)\s*=\s*(["'])([^"']+)\1\s*>""", line, re.I):
+            anchors.add(tag[2])
+    return anchors
 
 
 def repo_file_exists(repo_url, tag, relative_path):
@@ -354,8 +369,8 @@ def audit(json_output=False, only=None, windows_only=False):
         help_url = entry.get("player_help") or ""
         if "#" in help_url:
             text = readme(entry["repo_url"], tag) or readme(entry["repo_url"], "HEAD")
-            if help_url.split("#", 1)[1] not in {anchor(h) for h in re.findall(r"^#+\s+(.+)$", text, re.M)}:
-                found(f"help link {help_url} has no matching README heading")
+            if help_url.split("#", 1)[1] not in readme_anchors(text):
+                found(f"help link {help_url} has no matching README heading or anchor")
         if recipe.get("kind") in ("decomp-patches", "disc-translation") \
                 and recipe.get("publication", {}).get("public_binaries") is not False:
             found("a game-code recipe allows public binaries")
