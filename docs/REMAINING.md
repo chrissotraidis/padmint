@@ -26,6 +26,9 @@ A local game recipe can now declare `n64` as its build target and return a priva
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
 
+- **Catalog audit, December 13.** The README help check now recognizes explicit
+  HTML anchors as well as headings. BlueWake 0.14.0 keeps `#install` above
+  its renamed download section. The catalog link and player app are unchanged.
 - **PadMint:** [0.6.16](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.16)
   is the latest release. The catalog audit reads all 36 published game recipes
   with zero problems (plus 8 ready-made apps and paused EctoPad: 45 catalog

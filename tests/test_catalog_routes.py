@@ -136,6 +136,17 @@ class CatalogRouteTests(unittest.TestCase):
         findings = audit_catalog.route_problems(dict(entry(), github_build=False), dict(recipe(), id="otherpad"))
         self.assertEqual(findings, ["the published recipe declares otherpad, not testpad"])
 
+    def test_readme_help_anchors(self):
+        text = """<a id="install"></a>
+<a name='legacy'></a>
+## Get BlueWake
+[Missing](#missing)
+```html
+<a id="example"></a>
+```
+"""
+        self.assertEqual(audit_catalog.readme_anchors(text), {"install", "legacy", "get-bluewake"})
+
     def test_json_report_preserves_architecture_status_and_marks_evidence_limits(self):
         data = entry()
         released = recipe()
