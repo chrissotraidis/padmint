@@ -352,6 +352,20 @@
       "checked": true
     },
     {
+      "id": "montezumasreturn",
+      "name": "Montezuma's Return!",
+      "title": "Montezuma's Return!",
+      "platform": "PC",
+      "game": "Montezuma's Return! (Windows)",
+      "repo": "https://github.com/chrissotraidis/montezumasreturn",
+      "art": "https://raw.githubusercontent.com/chrissotraidis/padmint/main/art/montezumasreturn.png",
+      "box_art": "https://images.launchbox-app.com/2ba3bb9c-21b9-492c-92a7-037f5a8849e2.png",
+      "box_back": "https://images.launchbox-app.com/3fc5e073-97af-4b49-af88-045389c3c1eb.png",
+      "box_spine": null,
+      "link": "padmint-montezumasreturn",
+      "checked": true
+    },
+    {
       "id": "nightpad",
       "name": "NightPad",
       "title": "007: Nightfire",
@@ -419,7 +433,7 @@
       "box_back": "https://images.launchbox-app.com/0edddd5d-4175-423d-8418-9340c9eae803.jpg",
       "box_spine": "https://images.launchbox-app.com/d5755b52-d75c-405d-98e7-20e54526bed3.jpg",
       "link": "padmint-paperpad",
-      "checked": true
+      "checked": false
     },
     {
       "id": "peonpad",

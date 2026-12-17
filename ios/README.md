@@ -40,7 +40,7 @@ existing app with the same signing identity to retain its data.
 - **Official covers and titles, if you want them.** On first launch the app asks.
   If you agree, it downloads box art for every game and shows each game's official
   title (*The Legend of Zelda: The Wind Waker*) with the PadMint name (*BlueWake*)
-  underneath, and the 3D boxes get their real backs (36 games) and spines (29).
+  underneath, and the 3D boxes get their real backs (40 games) and spines (29).
   Until then it shows PadMint's own card art and names. Names under covers are
   off unless you turn them on in Settings.
 - **Your own covers.** Long-press any game, or use ⋯ on its page, to pick a picture
@@ -78,7 +78,7 @@ Games installed before that release show up after you rebuild them. The library
 asks iOS which of those links it can open.
 
 iOS answers that question only for links the app declares, and iOS 27 answers
-for the first 25 only. PadMint builds 31 iPhone/iPad games, so the app checks
+for the first 25 only. PadMint builds 36 iPhone/iPad games, so the app checks
 the first 25 in the catalog. Each of the others shows **Tap Play to check**: the
 library tries its link, and if the game opens it's remembered as installed.
 Opening a link needs no declaration, so every game can be launched from here.
@@ -106,7 +106,7 @@ title, console and the addresses of its box art, back (`box_back`) and spine
 | Steam | Age of Empires II, Daggerfall, RollerCoaster Tycoon 2, Unreal Tournament, Fallout 2 |
 | GOG | Caesar III, Pharaoh + Cleopatra |
 | Wikipedia | Diablo, Tribes 2, Kid Pix (its title screen: no box scan is available) |
-| [LaunchBox Games Database](https://gamesdb.launchbox-app.com) | Fronts of Starsiege: Tribes and Tribes: Vengeance; every back and spine, matched by title and console in its `Metadata.zip`, North American scans first. Spines printed in another language are left out |
+| [LaunchBox Games Database](https://gamesdb.launchbox-app.com) | Fronts of Starsiege: Tribes, Tribes: Vengeance and [Montezuma’s Return!](https://gamesdb.launchbox-app.com/games/details/94055-montezumas-return); every back and spine, matched by title and console in its `Metadata.zip`, North American scans first. Spines printed in another language are left out |
 
 The app downloads them only after the player agrees and keeps them on the device.
 A game's page names where its box art came from. A picture the player chooses

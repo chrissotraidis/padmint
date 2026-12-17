@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "montezumasreturn",
+  "repo_url": "https://github.com/chrissotraidis/montezumasreturn",
+  "name": "Montezuma's Return!",
+  "game": "Montezuma's Return! (Windows)",
+  "player_targets": [
+    "ios",
+    "macos",
+    "n64"
+  ],
+  "player_game_file": "build",
+  "free_space_gb": 15,
+  "player_help": "https://github.com/chrissotraidis/montezumasreturn/blob/main/docs/BUILD_AND_PLAY.md",
+  "reviewed_revision": null,
+  "notes": "The player's U.S. V1.29W disc supplies the data for a personal build. Apple apps request the same ISO on first launch.",
+  "before_build": {
+    "commands": [
+      "brew install cmake ninja bison sevenzip openjdk@17 python@3.13 llvm@20",
+      "command -v rustup >/dev/null || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
+    ]
+  },
+  "manifest": null,
+  "player_next": {
+    "ios": {
+      "sideload": true,
+      "steps": [
+        "Sign and install {file} on your iPhone or iPad. Open the app, choose the same ISO in Files and tap Start Game."
+      ]
+    },
+    "macos": {
+      "steps": [
+        "Extract {file}, move MontezumaReturn.app to Applications and open it. Select the same ISO when prompted."
+      ]
+    },
+    "n64": {
+      "steps": [
+        "Extract {file}. In ares, use 8 MiB of memory and open Full-Campaign-ParaLLEl.n64. On Android, use the included RetroArch ParaLLEl N64 options or open FZ/Campaign-FZ.z64 in M64Plus FZ with Software-Renderer. Physical N64 hardware is untested.",
+        "Choose Start Campaign. Start opens Pause and L saves to the Controller Pak. The Android Play Guide in the ZIP covers controls and both emulators."
+      ]
+    }
+  }
+}

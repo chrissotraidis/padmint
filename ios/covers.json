@@ -166,6 +166,12 @@
       "box_back": "https://images.launchbox-app.com/a7ffaa59-34d7-419d-b2dd-1e166894350a.jpg",
       "box_spine": "https://images.launchbox-app.com/9b3eb70f-5fe3-4e04-a933-6574e4d81d85.jpg"
     },
+    "montezumasreturn": {
+      "title": "Montezuma's Return!",
+      "platform": "PC",
+      "box_art": "https://images.launchbox-app.com/2ba3bb9c-21b9-492c-92a7-037f5a8849e2.png",
+      "box_back": "https://images.launchbox-app.com/3fc5e073-97af-4b49-af88-045389c3c1eb.png"
+    },
     "nightpad": {
       "title": "007: Nightfire",
       "platform": "Xbox",

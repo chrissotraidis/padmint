@@ -288,6 +288,16 @@ class MacCopyTests(unittest.TestCase):
 
 
 class Nintendo64Tests(unittest.TestCase):
+    def test_n64_plan_describes_the_archive(self):
+        from padmint import ui
+        entry = {"name": "Sample", "repo_url": "https://github.com/chrissotraidis/sample"}
+        with mock.patch.object(ui, "catalog", return_value={"sample": entry}), \
+                mock.patch.object(ui, "release_recipe", return_value={}), \
+                mock.patch.object(cli, "before_build", return_value=None):
+            for lang in ("en", "es", "pt"):
+                with self.subTest(lang=lang):
+                    self.assertIn("ZIP", ui.plan("sample", "n64", lang)["output"])
+
     def test_guided_n64_choice(self):
         entry = {"id": "sample", "name": "Sample", "player_targets": ["n64"]}
         with mock.patch.object(cli, "catalog", return_value={"sample": entry}), \

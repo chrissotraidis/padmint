@@ -124,7 +124,7 @@ that work on the computer you're using:
 
 | Your computer | Builds here | Builds on GitHub's Mac |
 |---|---|---|
-| **Mac with Apple Silicon** (M1 or newer) | All 35 games for iPhone/iPad, 11 of them also as Mac apps, and Lemonade Remixed for Mac | 21 games, under **Other ways to build** |
+| **Mac with Apple Silicon** (M1 or newer) | All 36 games for iPhone/iPad, 12 of them also as Mac apps, plus Lemonade Remixed for Mac and one N64 build | 21 games, under **Other ways to build** |
 | **Windows PC** | 8 games, experimental | 21 games |
 | **Linux** | KartPad and SquirrelPad, experimental | 21 games |
 | **Intel Mac** | KartPad, experimental | 21 games |
@@ -170,6 +170,7 @@ column works from any computer with a browser.
 | KartPad | Mario Kart Wii (Wii) | ✓ + Mac app | Exp., also Android data ³ | — |
 | MaskPad | The Legend of Zelda: Majora's Mask (N64) | ✓ | — | ✓ |
 | MeleePad | Super Smash Bros. Melee (GameCube) | ✓ + Mac app | Exp. | — |
+| [Montezuma’s Return!](https://github.com/chrissotraidis/montezumasreturn) | Montezuma’s Return! (U.S. Windows V1.29W ISO) | Exp. iPhone/iPad + Mac app + N64 (emulator-tested only) | — | — |
 | NightPad | 007: Nightfire (Xbox) | ✓ | — | — |
 | OpenRCT2 Touch | RollerCoaster Tycoon 2 (PC) | ✓ | — | ✓ |
 | OpenTTDPad | OpenTTD (Transport Tycoon Deluxe) | ✓ | — | ✓ |

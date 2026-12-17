@@ -7,9 +7,9 @@ first section; then what is built but not published. The platform counts under
 are history with their evidence. Any PR that finishes an item below updates this
 page too.
 
-N64 is available to private recipes and guided builds on Apple Silicon Macs.
-The private Montezuma player check produced a personal four-cartridge ZIP.
-A public game listing requires the owner’s decision.
+Montezuma’s Return! builds on Apple Silicon from the player’s U.S. V1.29W ISO.
+The three choices are Mac, iPhone/iPad and Nintendo 64. The N64 ZIP contains
+four cartridges for emulators. Physical console testing remains open.
 
 Evidence and history live in other files:
 
@@ -18,8 +18,6 @@ Evidence and history live in other files:
 - [COMPATIBILITY.md](COMPATIBILITY.md): the recipe matrix
 - [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md): wording decisions
 - [ROADMAP.md](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md): longer-term ideas and earlier handoffs
-
-A local game recipe can now declare `n64` as its build target and return a private cartridge. The first requesting project is Montezuma's Return!. Catalog publication is a separate release decision.
 
 ## Where we are (12 December 2026)
 

@@ -51,11 +51,11 @@
 		<string>padmint-kartpad</string>
 		<string>padmint-maskpad</string>
 		<string>padmint-meleepad</string>
+		<string>padmint-montezumasreturn</string>
 		<string>padmint-nightpad</string>
 		<string>padmint-openrct2touch</string>
 		<string>padmint-openttdpad</string>
 		<string>padmint-ottsel</string>
-		<string>padmint-paperpad</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

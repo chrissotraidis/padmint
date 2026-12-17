@@ -1,10 +1,12 @@
 # PadMint status
 
-What each recent PadMint release changed. Updated **11 December 2026**.
+What each recent PadMint release changed. Updated **17 December 2026**.
 
 **Next work:** [What PadMint still needs](docs/REMAINING.md) is the current
 queue. Older releases, from 0.5.22 back, and the October build evidence are in
 [STATUS-HISTORY.md](STATUS-HISTORY.md).
+
+**Next release** — [Montezuma’s Return!](https://github.com/chrissotraidis/montezumasreturn) adds personal Mac, iPhone/iPad and Nintendo 64 builds on Apple Silicon. Supply a complete U.S. Windows V1.29W ISO. The Nintendo 64 ZIP includes the campaign and standalone Temple for emulators. Physical N64 hardware remains untested.
 
 **v0.6.16:** expands GitHub Cloud Build and ships the iPhone/iPad library upgrades alongside the 11 December game releases.
 - **GitHub Cloud Build:** adds [ETPad](https://github.com/chrissotraidis/etpad), [OpenTTDPad](https://github.com/chrissotraidis/OpenTTDPad) ([#320](https://github.com/chrissotraidis/padmint/pull/320)), [SunPad](https://github.com/chrissotraidis/sunpad) and [TheftPad](https://github.com/chrissotraidis/theftpad) ([#321](https://github.com/chrissotraidis/padmint/pull/321)) to **Build on GitHub's Mac** (no build-time game file).
