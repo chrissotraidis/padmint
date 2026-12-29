@@ -33,6 +33,29 @@ class InstalledTests(unittest.TestCase):
                 "hardwareProperties": {"udid": udid, "reality": "physical", "platform": "iOS", "deviceType": kind},
                 "connectionProperties": {"pairingState": "paired"}}
 
+    def test_failed_scans_keep_the_last_successful_version_and_time(self):
+        saved = {"id": "IPAD", "name": "Ipad", "kind": "ipad", "model": "", "checked": 100,
+                 "apps": [{"game": "kartpad", "version": "0.8.11"}]}
+        listed = {"devices": [self.device("IPAD", "iPad")]}
+        for replies in ([OSError()], [{}], [listed, {}], [listed, OSError()]):
+            with self.subTest(replies=replies), mock.patch.object(installed, "ask", side_effect=replies):
+                installed.saved_path().write_text(json.dumps({"IPAD": saved}))
+                self.assertEqual(installed.phones("tool", {}), [dict(saved, reachable=False)])
+                self.assertEqual(installed.read_saved(), {"IPAD": saved})
+        # A successful scan with no apps is different from a failed scan.
+        with mock.patch.object(installed, "ask", side_effect=[listed, {"apps": []}]):
+            device, = installed.phones("tool", {})
+            self.assertTrue(device["reachable"])
+            self.assertEqual(device["apps"], [])
+
+    def test_check_again_marks_previous_results_as_unverified_until_the_scan_finishes(self):
+        device = {"id": "IPAD", "reachable": True, "checked": 100}
+        with mock.patch.dict(installed.STATE, state="ready", devices=[device]), \
+                mock.patch.object(installed.threading, "Thread"):
+            status = installed.status(fresh=True)
+            self.assertEqual(status["state"], "checking")
+            self.assertEqual(status["devices"], [dict(device, reachable=False)])
+
     def test_a_reachable_ipad_is_read_and_an_away_iphone_keeps_what_was_seen(self):
         fixtures = self.home / "fixtures"
         fixtures.mkdir()

@@ -77,7 +77,7 @@ def devicectl():
 def ask(tool, args, timeout):
     with tempfile.TemporaryDirectory() as folder:
         out = os.path.join(folder, "out.json")
-        subprocess.run([tool, *args, "--json-output", out], capture_output=True, timeout=timeout)
+        subprocess.run([tool, *args, "--json-output", out], capture_output=True, timeout=timeout, check=True)
         with open(out) as handle:
             return json.load(handle)["result"]
 
@@ -93,13 +93,19 @@ def read_saved():
         return {}
 
 
+def last_seen(devices):
+    return [dict(entry, reachable=False) for entry in devices]
+
+
 def phones(tool, known):
     """Each paired iPhone and iPad with the PadMint games on it."""
     saved = read_saved()
+    if not tool:
+        return last_seen(saved.values())
     try:
-        listed = ask(tool, ["list", "devices"], 30).get("devices", [])
+        listed = ask(tool, ["list", "devices"], 30)["devices"]
     except (OSError, ValueError, KeyError, subprocess.SubprocessError):
-        return list(saved.values())
+        return last_seen(saved.values())
     found = {}
     for device in listed:
         hardware = device.get("hardwareProperties") or {}
@@ -113,7 +119,7 @@ def phones(tool, known):
                       "kind": "ipad" if hardware.get("deviceType") == "iPad" else "iphone",
                       "model": hardware.get("marketingName") or "", "reachable": False})
         try:
-            apps = ask(tool, ["device", "info", "apps", "--device", udid], 40).get("apps", [])
+            apps = ask(tool, ["device", "info", "apps", "--device", udid], 40)["apps"]
             entry["apps"] = [{"game": known[key(app.get("name"))], "version": app.get("version") or ""}
                              for app in apps if key(app.get("name")) in known]
             entry["checked"] = int(time.time())
@@ -133,7 +139,7 @@ def check():
     known = names()
     tool = devicectl()
     mac = mac_apps(known) if sys.platform == "darwin" else []
-    devices = phones(tool, known) if tool else []
+    devices = phones(tool, known) if sys.platform == "darwin" else []
     with LOCK:
         STATE.update({"state": "ready", "mac": mac, "devices": devices, "xcode": bool(tool),
                       "checked": int(time.time())})
@@ -144,9 +150,8 @@ def status(fresh=False):
     with LOCK:
         start = STATE["state"] != "checking" and (fresh or STATE["state"] == "idle")
         if start:
-            if STATE["state"] == "idle":
-                saved = read_saved()
-                STATE["devices"] = [dict(entry, reachable=False) for entry in saved.values()]
+            previous = read_saved().values() if STATE["state"] == "idle" else STATE["devices"]
+            STATE["devices"] = last_seen(previous)
             STATE["state"] = "checking"
     if start:
         threading.Thread(target=lambda: _safe_check(), daemon=True).start()
@@ -169,4 +174,4 @@ def snapshot():
             return json.loads(json.dumps(STATE))
     # The Applications folders take a moment to read, so the first view is already right about this Mac.
     return {"state": "idle", "mac": mac_apps(names()) if sys.platform == "darwin" else [], "xcode": False,
-            "checked": None, "devices": [dict(entry, reachable=False) for entry in read_saved().values()]}
+            "checked": None, "devices": last_seen(read_saved().values())}
