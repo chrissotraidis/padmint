@@ -4,17 +4,17 @@ import shutil
 import subprocess
 import unittest
 
-from padmint.ui import PAGE
+from padmint.ui import PAGE, strings
 
 
 @unittest.skipUnless(shutil.which('node'), 'Node is needed to exercise browser JavaScript')
-class FileResponseTests(unittest.TestCase):
+class WindowScriptTests(unittest.TestCase):
     def run_case(self, case):
         page = PAGE.split('<script>')[1].split('</script>')[0]
-        data = {'games': [], 'downloads': [], 'later': [], 'text': {'file_ok': 'Selected: {file}', 'file_formats': 'Accepted: {formats}'}}
+        data = {'games': [], 'downloads': [], 'later': [], 'lang': 'en', 'text': strings('en')}
         script = r'''
 const assert = require('node:assert/strict');
-const element = () => ({value:'',textContent:'',children:[],dataset:{},style:{},
+const element = () => ({value:'',textContent:'',children:[],dataset:{},style:{setProperty(){}},
   classList:{add(){},remove(){},toggle(){},contains(){return false}},
   setAttribute(){},scrollIntoView(){},focus(){},
   append(...args){this.textContent+=args.map(x=>typeof x==='string'?x:x.textContent).join('')},
@@ -36,8 +36,63 @@ function select(id){choose(id);dev='ios';ready()}
 ''' + case + r'''
 })().catch(error=>{console.error(error);process.exitCode=1});
 '''
-        result = subprocess.run(['node', '-e', script], capture_output=True, text=True, timeout=10)
+        result = subprocess.run(['node'], input=script, capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_last_seen_ipad_does_not_hide_a_build_or_offer_it_again(self):
+        self.run_case(r'''
+const kart=D.games[0];kart.id='kartpad';
+V={done:true,games:{kartpad:'v0.8.16'}};
+D.library=[{id:'kartpad',platform:'ios',version:'v0.8.16',when:1798329600}];
+const ipad={id:'pad',kind:'ipad',name:'My iPad',reachable:false,checked:1795132800,
+            apps:[{game:'kartpad',version:'0.8.11'}]};
+I.devices=[ipad];
+for(const state of ['idle','checking','ready']){
+  I.state=state;
+  copiesBox(kart);
+  const text=$('copies').textContent;
+  assert.match(text,/Built for iPhone\/iPadv0.8.16/);
+  assert.ok(text.includes(ago(D.library[0].when)));
+  assert.ok(text.includes('My iPadv0.8.11last seen '+ago(ipad.checked)));
+  assert.doesNotMatch(text,/not installed|is out|To update/);
+  assert.equal(inView('kartpad','updates'),false);
+  assert.doesNotMatch(row(kart,0).textContent,/On iPad|0.8.11/);
+  for(view of ['mine','dev:pad']){
+    const line=mgRow('kartpad',0).textContent;
+    assert.match(line,/last seen/);
+    assert.match(line,/0.8.16/);
+    assert.doesNotMatch(line,/Update to|Installed/);
+  }
+}
+V.games.kartpad='v0.8.17';
+assert.deepEqual(stateOf('kartpad').old.map(c=>c.version),['0.8.16']);
+assert.match(row(kart,0).textContent,/v0.8.16 → v0.8.17/);
+view='updates';
+assert.match(mgRow('kartpad',0).textContent,/Update to v0.8.17/);
+ipad.reachable=true;
+assert.deepEqual(stateOf('kartpad').old.map(c=>c.version),['0.8.11']);
+ipad.apps[0].version='0.8.17';
+assert.equal(inView('kartpad','updates'),false);
+assert.doesNotMatch(mgRow('kartpad',0).textContent,/last seen|0.8.16/);
+''')
+
+    def test_cached_only_and_mixed_devices(self):
+        self.run_case(r'''
+V={done:true,games:{a:'v2'}};
+I={state:'ready',devices:[{id:'pad',kind:'ipad',name:'iPad',apps:[{game:'a',version:'1'}]}]};
+assert.equal(inView('a','updates'),false);
+assert.match(mgRow('a',0).textContent,/Not reachable/);
+assert.doesNotMatch(mgRow('a',0).textContent,/Installed|Up to date/);
+assert.doesNotMatch(row(D.games[0],0).textContent,/On iPad/);
+I.devices.push({id:'phone',kind:'iphone',name:'Phone',reachable:true,apps:[{game:'b',version:'1'}]});
+D.library=[{id:'a',platform:'ios',version:'v2'},{id:'b',platform:'ios',version:'v2'}];
+assert.equal(inView('b','dev:pad'),false);
+assert.doesNotMatch(mgRow('a',0).textContent,/not found|not installed/);
+I.devices[1].apps.push({game:'a',version:'1.5'});
+assert.deepEqual(stateOf('a').old.map(c=>c.version),['1.5']);
+view='dev:pad';
+assert.doesNotMatch(mgRow('a',0).textContent,/Update to|Up to date|Installed/);
+''')
 
     def test_older_success_cannot_replace_a_newer_rejected_file(self):
         self.run_case(r'''
@@ -84,9 +139,9 @@ const plan={repo:'https://example.invalid',needs:[],tools:[],inputs:[
   {formats:['exe'],description:'Original installer.'},{description:'Or another original file.'}]};
 showPlan(plan);
 assert.match($('fileHint').textContent,/Or another original file/);
-assert.doesNotMatch($('fileHint').textContent,/Accepted:/);
+assert.doesNotMatch($('fileHint').textContent,/File types:/);
 plan.inputs.pop();showPlan(plan);
-assert.match($('fileHint').textContent,/Accepted: EXE/);
+assert.match($('fileHint').textContent,/File types: EXE/);
 ''')
 
     def test_stale_prerequisites_cannot_block_new_input(self):

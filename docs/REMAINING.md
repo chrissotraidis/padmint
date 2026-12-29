@@ -1,7 +1,7 @@
 # What PadMint still needs
 
 This page answers **"what do we still need to do for PadMint?"** Start here when
-continuing work. **Where we are** (12 December 2026, PadMint **0.6.16**) is the
+continuing work. **Where we are** (28 December 2026, PadMint **0.6.18**) is the
 first section; then what is built but not published. The platform counts under
 "Where it stands" remain the 12 November snapshot, and the dated sections after it
 are history with their evidence. Any PR that finishes an item below updates this
@@ -19,19 +19,26 @@ Evidence and history live in other files:
 - [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md): wording decisions
 - [ROADMAP.md](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md): longer-term ideas and earlier handoffs
 
-## Where we are (12 December 2026)
+## Where we are (28 December 2026)
 
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
 
+- **PadMint 0.6.18, iPhone and iPad versions** ([#328](https://github.com/chrissotraidis/padmint/issues/328)).
+  When the Mac cannot reach an iPad, My games shows the local build and when
+  PadMint last saw the iPad copy. Only a local build or a confirmed installation
+  can trigger an update. Tests cover KartPad 0.8.11 last seen, 0.8.16 built and
+  0.8.17 available. A physical iPad disconnect and reconnect still needs a check.
 - **Catalog audit, December 13.** The README help check now recognizes explicit
   HTML anchors as well as headings. BlueWake 0.14.0 keeps `#install` above
   its renamed download section. The catalog link and player app are unchanged.
-- **PadMint:** [0.6.16](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.16)
-  is the latest release. The catalog audit reads all 36 published game recipes
-  with zero problems (plus 8 ready-made apps and paused EctoPad: 45 catalog
-  entries total), and `scripts/audit-catalog.py --windows-routes` passes across
-  all 8 Windows-route games with zero problems. PadMint 0.6.16 ships
+- [PadMint 0.6.17](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.17)
+  added Montezuma’s Return! and fixed downloads for
+  explicit release tags ([#327](https://github.com/chrissotraidis/padmint/pull/327)).
+  On 28 December the catalog audit passed for all 37 published game recipes.
+  With 8 ready-made apps and paused EctoPad, the catalog has 46 entries.
+  The Windows route audit passed for all 8 games.
+- [PadMint 0.6.16](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.16) shipped
   [#314](https://github.com/chrissotraidis/padmint/pull/314) (unified build
   route names and output glossary across EN, ES and PT),
   [#315](https://github.com/chrissotraidis/padmint/pull/315) (Windows route

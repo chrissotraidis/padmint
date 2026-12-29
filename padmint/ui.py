@@ -1015,7 +1015,7 @@ html{min-height:100%;background:var(--bg)}body{min-height:100vh;background-attac
 .tl .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mg .body .t{font-size:.98rem}
 .tl .s{white-space:nowrap;flex:none;font-size:.78rem}
 .mg .where{flex-direction:row;flex-wrap:wrap;gap:.1rem 1.1rem;margin-top:.18rem}
-.mg .cp{font-size:.8rem;gap:.32rem;flex-wrap:nowrap;white-space:nowrap}.mg .cp .ic{width:13px;height:13px;opacity:.75}.mg .cp .badge{display:none}
+.mg .cp{font-size:.8rem;gap:.32rem;flex-wrap:wrap;overflow-wrap:anywhere}.mg .cp .ic{width:13px;height:13px;opacity:.75}.mg .cp .badge{display:none}
 .cp .vv{color:var(--muted);font-variant-numeric:tabular-nums}.cp .vv.old{color:var(--warn);font-weight:650}
 .mg .side{gap:.4rem}.mg button.btn.main.small{min-height:1.95rem;font-size:.8rem;padding:0 .85rem;box-shadow:none;background:color-mix(in srgb,var(--mint) 16%,transparent);color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 35%,transparent)}.mg button.btn.main.small:hover:not(:disabled){background:var(--mint);color:#05261a;box-shadow:none}@media (prefers-color-scheme:light){.mg button.btn.main.small{color:#0b6b45}}.mg .chev{font-size:1.2rem}
 .item{padding:.5rem 1rem;gap:.85rem}.item .art{width:40px;height:40px;border-radius:10px}
@@ -1199,13 +1199,15 @@ function ico(k){const s=el("span",null,"ic");s.innerHTML='<svg viewBox="0 0 24 2
 const norm=v=>String(tagVersion(v)||"").replace(/^v/,"");
 const onMac=()=>String(D.host||"").startsWith("macos");
 const known=id=>all().some(x=>x.id==id);
-function copies(id){const out=[],lib=(D.library||[]).filter(l=>l.id==id);
+function copies(id){const out=[],history=[],lib=(D.library||[]).filter(l=>l.id==id);
  for(const d of I.devices||[]){const mine=(d.apps||[]).filter(a=>a.game==id);if(!mine.length)continue;const top=mine.map(a=>norm(a.version)).sort((x,y)=>cmpv(y||"0",x||"0"))[0];
-  out.push({where:"dev:"+d.id,kind:d.kind,label:d.name,version:top,platform:"ios",away:!d.reachable,seen:d.checked,extra:mine.length-1})}
+  (d.reachable?out:history).push({where:"dev:"+d.id,kind:d.kind,label:d.name,version:top,platform:"ios",away:!d.reachable,seen:d.checked,extra:mine.length-1})}
  for(const a of I.mac||[])if(a.game==id){const b=lib.find(l=>l.platform=="macos"),bv=b?norm(b.version):"";out.push({where:"mac",kind:"mac",label:S.this_mac,version:bv&&a.version&&bv.startsWith(a.version)?bv:norm(a.version),platform:"macos"})}
- for(const l of lib)if(!out.some(c=>c.platform==l.platform))out.push({where:l.platform=="android"?"android":"built",kind:l.platform=="android"?"android":"built",label:fill("built_copy",{device:S["short_"+l.platform]||l.platform}),version:norm(l.version),platform:l.platform,built:true,when:l.when});
- return out}
-function stateOf(id){const c=copies(id),v=latest(id),old=v?c.filter(x=>x.version&&cmpv(x.version,v)<0):[];return {copies:c,latest:v,old,stale:old.length>0}}
+ // A last sighting is history. Only a live install can stand in for a build.
+ for(const l of lib)if(!out.some(c=>c.platform==l.platform))out.push({where:l.platform=="android"?"android":"built",kind:l.platform=="android"?"android":"built",label:fill("built_for",{device:S["short_"+l.platform]||l.platform}),version:norm(l.version),platform:l.platform,built:true,when:l.when});
+ return out.concat(history)}
+const needsUpdate=(c,v)=>!c.away&&v&&c.version&&cmpv(c.version,v)<0;
+function stateOf(id){const c=copies(id),v=latest(id),old=c.filter(x=>needsUpdate(x,v));return {copies:c,latest:v,old,stale:old.length>0}}
 function mineIds(){const ids=new Set((D.library||[]).map(l=>l.id));for(const d of I.devices||[])for(const a of d.apps||[])ids.add(a.game);for(const a of I.mac||[])ids.add(a.game);return [...ids].filter(known)}
 function places(){const out=(I.devices||[]).map(d=>({view:"dev:"+d.id,name:d.name,kind:d.kind,count:new Set((d.apps||[]).map(a=>a.game).filter(known)).size,away:!d.reachable,d}));
  if(onMac())out.push({view:"mac",name:S.this_mac,kind:"mac",count:mineIds().filter(id=>copies(id).some(c=>c.platform=="macos")).length});
@@ -1213,20 +1215,22 @@ function places(){const out=(I.devices||[]).map(d=>({view:"dev:"+d.id,name:d.nam
 const fits=(c,v)=>v=="mine"||v=="updates"||(v=="mac"?c.platform=="macos":v=="android"?c.platform=="android":c.where==v);
 function inView(id,v){return v=="updates"?stateOf(id).stale:copies(id).some(c=>fits(c,v))}
 function viewName(){const p=places().find(d=>d.view==view);return view=="updates"?S.sn_updates:view=="library"?S.library:p?p.name:S.sn_mine}
-function whereLine(c,v){const li=el("div",null,"cp"+(c.built?" built":"")+(c.away?" away":"")),stale=!!v&&!!c.version&&cmpv(c.version,v)<0,bits=[c.version?"v"+c.version:c.platform=="macos"?S.in_apps:S.version_unknown];
- if(c.built&&c.when)bits.push(fill("built_when",{when:ago(c.when)}));
- if(c.away&&c.seen&&I.state=="ready")bits.push(fill("seen",{when:ago(c.seen)}));
- if(c.built&&c.platform=="ios"&&I.state=="ready"&&(I.devices||[]).some(d=>d.reachable))bits.push(S.not_on_devices);
+function whereLine(c,v){const li=el("div",null,"cp"+(c.built?" built":"")+(c.away?" away":"")),stale=needsUpdate(c,v),bits=[c.version?"v"+c.version:c.platform=="macos"?S.in_apps:S.version_unknown];
+ if(c.built&&c.when)bits.push(ago(c.when));
+ if(c.away)bits.push(c.seen?fill("seen",{when:ago(c.seen)}):S.device_away);
+ if(c.built&&c.platform=="ios"&&I.state=="ready"&&I.devices.length&&I.devices.every(d=>d.reachable))bits.push(S.not_on_devices);
  if(c.platform=="android")bits.push(S.android_unseen);if(c.extra)bits.push(fill("n_copies",{n:c.extra+1}));
  const ver=bits.shift(),rest=bits.join(" · ");li.append(ico(c.kind),el("b",c.label),el("span",ver,"vv"+(stale?" old":"")));if(rest)li.append(el("span",rest,"d"));if(stale)li.append(el("span",fill("new_version",{version:v}),"badge upd"));return li}
 function copiesBox(x){const b=$("copies"),st=x&&stateOf(x.id);if(!st||!st.copies.length){b.classList.add("hidden");b.replaceChildren();return}
  b.replaceChildren(el("h3",S.your_copies),...st.copies.map(c=>whereLine(c,st.latest)));if(st.stale&&D.games.some(g=>g.id==x.id))b.append(el("p",fill("update_how",{version:st.latest}),"uphow"));b.classList.remove("hidden")}
-function mgRow(id,i){const x=all().find(y=>y.id==id),st=stateOf(id),shown=st.copies.filter(c=>fits(c,view)),old=st.latest?shown.filter(c=>c.version&&cmpv(c.version,st.latest)<0):[],r=el("div",null,"mg"+(old.length?" stale":""));r.style.setProperty("--c",colorOf(x));r.style.setProperty("--i",Math.min(i,20));
+function mgRow(id,i){const x=all().find(y=>y.id==id),st=stateOf(id),shown=st.copies.filter(c=>fits(c,view)),old=st.old.filter(c=>fits(c,view)),r=el("div",null,"mg"+(old.length?" stale":""));r.style.setProperty("--c",colorOf(x));r.style.setProperty("--i",Math.min(i,20));
  const body=el("div",null,"body"),where=el("div",null,"where"),tl=el("div",null,"tl");tl.append(el("span",x.about?title(x):x.name,"t"),el("span",x.name+(systemOf(x)?" · "+systemOf(x):""),"s"));body.append(tl);
+ // On an offline device's page, show the build alongside its last known copy.
+ if(view.startsWith("dev:")&&shown.some(c=>c.away))shown.unshift(...st.copies.filter(c=>c.built&&c.platform=="ios"));
  where.append(...shown.map(c=>whereLine(c,st.latest)));body.append(where);
  const side=el("div",null,"side");
  if(old.length){const g=D.games.find(y=>y.id==id),p=g&&g.platforms.find(q=>q.id==old[0].platform),b=el("button",fill("update_to",{version:st.latest}),"btn main small");b.onclick=e=>{e.stopPropagation();choose(id);if(p)pickDevice(p.id)};side.append(b)}
- else if(st.latest&&shown.some(c=>c.version))side.append(el("span","✓ "+S.latest_short,"okt"));else if(shown.length){const s=el("span","✓ "+S.installed,"okt soft");s.title=S.installed_tip;side.append(s)}
+ else if(!shown.some(c=>c.away)&&st.latest&&shown.some(c=>c.version))side.append(el("span","✓ "+S.latest_short,"okt"));else if(shown.some(c=>!c.away&&!c.built)){const s=el("span","✓ "+S.installed,"okt soft");s.title=S.installed_tip;side.append(s)}
  side.append(el("span","›","chev"));r.append(art(x),body,side);r.onclick=()=>choose(id);return r}
 function shelf(){const busy=!!sel||view=="library"||view=="storage"||!$("progress").classList.contains("hidden");$("shelf").classList.toggle("hidden",busy);if(busy)return;
  const ids=mineIds().filter(id=>inView(id,view)).sort((a,b)=>sortKey(all().find(x=>x.id==a)).localeCompare(sortKey(all().find(x=>x.id==b))));
@@ -1250,7 +1254,7 @@ function side(){const mine=mineIds(),ups=mine.filter(id=>stateOf(id).stale).leng
  parts.push(el("div",S.sn_library,"sh"),item("mine","mine",S.sn_mine,mine.length||""),item("updates","updates",S.sn_updates,V.done?(ups||""):"",ups?"hot":""),item("library","library",S.sn_browse,all().length));
  if(pl.length){parts.push(el("div",S.sn_devices,"sh"));for(const d of pl)parts.push(item(d.view,d.kind,d.name,d.count||"",d.away?"away":""))}
  parts.push(el("div","","sh"),item("storage","storage",S.nav_storage,""));$("sidenav").replaceChildren(...parts)}
-async function seen(fresh){try{const r=await (await fetch("/api/installed"+(fresh?"?fresh=1":""),{headers:H})).json();if(r.error)return;I=r;if(!moved&&!sel&&(view=="mine"||view=="library")){const n=mineIds().length;if(n)view="mine";else if(r.state=="ready")view="library"}layout();if(view=="library"&&!sel&&r.state=="ready")cards();if(sel)hero(all().find(x=>x.id==sel));if(r.state!="ready")setTimeout(()=>seen(false),900)}catch(e){}}
+async function seen(fresh){try{const r=await (await fetch("/api/installed"+(fresh?"?fresh=1":""),{headers:H})).json();if(r.error)return;I=r;if(!moved&&!sel&&(view=="mine"||view=="library")){const n=mineIds().length;if(n)view="mine";else if(r.state=="ready")view="library"}layout();if(view=="library"&&!sel&&(fresh||r.state=="ready"))cards();if(sel)hero(all().find(x=>x.id==sel));if(r.state!="ready")setTimeout(()=>seen(false),900)}catch(e){}}
 function hero(x){const cloud=x&&x.cloud&&D.games.some(g=>g.id==x.id),ports=x&&x.other_ports||[];
  $("buildRoutes").classList.toggle("hidden",!cloud&&!ports.length);$("cloudRoute").classList.toggle("hidden",!cloud);
  if(cloud){$("cloudText").textContent=x.cloud.text;$("cloudLink").href=x.cloud.url}
@@ -1356,9 +1360,12 @@ function row(x,i){const kind=groupOf(x.id),b=el("button",null,"item "+kind);b.st
  if(kind=="build"&&x.ready){const on=x.platforms.filter(p=>x.ready.platforms.includes(p.id)).map(p=>p.short||p.label);if(on.length)meta.push(fill("ready_tag",{devices:on.join(", ")}))}
  if(kind=="build"&&x.setup&&x.setup!="easy")meta.push(S["setup_"+x.setup]);if((kind=="later"||kind=="github")&&x.text)b.title=x.text;
  const line=[x.name+(systemOf(x)?" · "+systemOf(x):""),...meta].filter(Boolean).join(" · ");body.append(el("span",x.about?title(x):x.name,"t"),el("span",line,"s"));body.title=line;
- const side=el("span",null,"side"),st=stateOf(x.id),v=st.latest,where=[...new Set(st.copies.map(kindName))].join(" · ");
+ const side=el("span",null,"side"),st=stateOf(x.id),v=st.latest,where=[...new Set(st.copies.filter(c=>!c.away&&!c.built).map(kindName))].join(" · ");
  if(kind=="later"||kind=="github"){}else if(st.stale){const o=st.old.map(c=>c.version).sort(cmpv)[0];side.append(el("span",(o?"v"+o+" → ":"")+v,"own upd"))}
- else if(st.copies.length)side.append(el("span","✓ "+fill("lib_on",{where}),"own"));else if(mineIds().length)side.append(el("span",S.lib_not_installed,"own none"));
+ else if(where)side.append(el("span","✓ "+fill("lib_on",{where}),"own"));
+ else if(st.copies.some(c=>c.built))side.append(el("span",S.built_short,"own"));
+ else if(st.copies.length)side.append(el("span",S.device_away,"own none"));
+ else if(mineIds().length)side.append(el("span",S.lib_not_installed,"own none"));
  const have=kind!="later"&&kind!="github"&&st.copies.length&&!st.stale;
  if(kind=="github"){side.append(el("span",x.tag,"act build"));b.append(art(x),body,side);b.onclick=()=>choose(x.id);return b}
  side.append(el("span",kind=="later"&&x.status?S["status_"+x.status]:kind=="later"&&x.tag?x.tag:S[kind!="later"&&st.stale?"act_update":have?"act_open":{build:"act_build",download:"act_download",later:"act_later"}[kind]],"act "+(have?"open":kind)+(kind!="later"&&st.stale?" upd":"")));
