@@ -1,10 +1,12 @@
 # PadMint status
 
-What each recent PadMint release changed. Updated **17 December 2026**.
+What each recent PadMint release changed. Updated **28 December 2026**.
 
 **Next work:** [What PadMint still needs](docs/REMAINING.md) is the current
 queue. Older releases, from 0.5.22 back, and the October build evidence are in
 [STATUS-HISTORY.md](STATUS-HISTORY.md).
+
+**v0.6.18** — When a Mac can’t reach an iPhone or iPad, My games now shows the latest local build and the version PadMint last saw on the device, with the age of each. A saved device record can no longer hide a newer build or prompt you to build it again. A failed check keeps the last successful reading ([#328](https://github.com/chrissotraidis/padmint/issues/328), [#329](https://github.com/chrissotraidis/padmint/pull/329)). The optional iPhone/iPad library is build 24 with no feature changes.
 
 **v0.6.17** — [Montezuma’s Return!](https://github.com/chrissotraidis/montezumasreturn) adds personal Mac, iPhone/iPad and Nintendo 64 builds on Apple Silicon. Supply a complete U.S. Windows V1.29W ISO. The Nintendo 64 ZIP includes the campaign and standalone Temple for emulators. Physical N64 hardware remains untested.
 
