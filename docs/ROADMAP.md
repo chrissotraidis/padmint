@@ -1,20 +1,14 @@
 # PadMint roadmap: every game, from every computer
 
-Player-route summary audited 29 October 2026 against PadMint 0.5.24; the demand
-snapshot below remains dated 19 October. This is the working checklist for which
-games PadMint can make on which computer, for which device, and what to do next.
-Update it in the same pull request as the work: tick the box, change the cell,
-and refresh the numbers with `scripts/demand-report.py` and
-`scripts/audit-catalog.py`. Earlier decisions are in [DECISIONS.md](DECISIONS.md)
-(D5, D13–D18); per-game details are in [COMPATIBILITY.md](COMPATIBILITY.md).
-The focused Windows roster and active queue are in [WINDOWS.md](WINDOWS.md).
-Tracking issues: [#75](https://github.com/chrissotraidis/padmint/issues/75)
-(local Windows/Linux coverage) and
-[#215](https://github.com/chrissotraidis/padmint/issues/215) (more cloud choices).
+The [active backlog](REMAINING.md) tracks PadMint 0.6.19 and unreleased
+work. Use the [audited recipe matrix](COMPATIBILITY.md#current-player-recipes)
+and [Windows coverage](WINDOWS.md) for current routes. The roadmap below
+preserves the October and November plans, demand figures and design decisions.
+[Issue #75](https://github.com/chrissotraidis/padmint/issues/75) remains open.
 
 ## Resume work
 
-**Current queue: [What PadMint still needs](REMAINING.md)**, which opens with where we are (updated 29 November 2026).
+**Current queue: [What PadMint still needs](REMAINING.md)**, which opens with where we are (updated 30 December 2026).
 It replaces the lists below as the place to start; they stay as dated notes.
 
 **Owner handoff, 29 October 2026:** save the documentation and small fixes now,
@@ -24,7 +18,7 @@ clearer choices on Windows, Linux and Mac. Recheck the affected release and PR
 before acting; the dated findings below are a starting point, not proof that a
 draft is still current. No background builds or scheduled work are requested.
 
-### Current state, 1 November 2026
+### Historical baseline, 1 November 2026
 
 PadMint **0.5.29** applied the requested route wording
 ([Build-route wording](BUILD_ROUTE_COPY.md)): build steps name the computer,

@@ -1,5 +1,9 @@
 # Goal: build SunPad for iPhone/iPad on a Windows PC
 
+**30 December 2026.** The current 0.4.x engine has a [GitHub build](WINDOWS.md).
+The 0.3.0 local proof below used the previous engine. Check the [current
+queue](REMAINING.md#the-queue-in-order) before resuming.
+
 Players keep asking for this (Discord, 10 November 2026). This page is a goal
 loop: hand it to an agent with "work through docs/SUNPAD_WINDOWS_GOAL.md", and
 each turn moves one step forward until the goal is met or a step needs Chris.
@@ -9,7 +13,7 @@ each turn moves one step forward until the goal is met or a step needs Chris.
 A Windows player opens PadMint, picks SunPad, chooses **Build on this Windows
 PC**, gives it their own GMSE01 disc, and gets an `.ipa` that installs with
 Sideloadly and plays on an iPad. SunPad then counts as done in
-[REMAINING.md](REMAINING.md#2-bring-the-seven-mac-only-games-to-windows): its
+[REMAINING.md](REMAINING.md#3-build-the-github-only-games-on-windows-itself): its
 published recipe declares Windows hosts, `scripts/player-check.sh` passes, and a
 copy built on Windows plays on a device.
 

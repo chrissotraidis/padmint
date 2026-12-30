@@ -1,14 +1,10 @@
 # Build compatibility
 
-Public recipe snapshot: **1 November 2026**, checked against each game's latest
-release recipe with PadMint **v0.5.29**. The live audit checked **39 entries**
-with zero inconsistencies. The daily Catalog check (`scripts/audit-catalog.py`)
-compares the live catalog with each latest release; trust its output over this
-table when they differ. This audit did not repeat the game builds recorded below.
-The table describes the recipe shipped with each game's latest public release.
-It does not promote a declared host to tested gameplay support. See
-[catalog-wide compatibility work](https://github.com/chrissotraidis/padmint/issues/75)
-for the remaining implementation and acceptance work.
+**30 December 2026, PadMint 0.6.19.** A clean run of
+`scripts/audit-catalog.py --json` found zero problems across 46 entries.
+The [recipe matrix](#current-player-recipes) covers 37 buildable games.
+Eight other apps are direct downloads and EctoPad is paused. These are the
+routes offered by the catalog. For remaining tests, see [the backlog](REMAINING.md).
 
 **Choose by the game and device you want to play on.** A Windows or Linux
 PadMint download does not make a Mac-only game recipe portable.
@@ -17,7 +13,8 @@ On Windows and Linux, the downloaded launcher runs PadMint locally and opens
 its interface in a browser at `127.0.0.1`. **Windows local** and **Linux local**
 mean compilation on that computer. **GitHub Cloud Build** links to a guide and
 workflow that the player starts on GitHub's temporary macOS machine. These
-routes produce iPhone/iPad apps, Mac apps where offered, or Android packs.
+routes produce iPhone/iPad apps, Mac apps, KartPad Android game data or the
+Montezuma’s Return! Nintendo 64 ZIP.
 See [Building games on Windows](WINDOWS.md) for published routes and private
 proofs, and [Resume work](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md#resume-work) for the deferred improvements.
 Windows evidence does not qualify Linux; each OS and architecture needs its own
@@ -35,7 +32,8 @@ recorded build. Physical-device acceptance remains a separate check.
 
 ## DarkPad route
 
-DarkPad uses its own recipe from the [0.1.0 release](https://github.com/chrissotraidis/darkpad/releases/tag/v0.1.0).
+DarkPad now publishes [0.1.2](https://github.com/chrissotraidis/darkpad/releases/tag/v0.1.2).
+The checks below used its 0.1.0 recipe.
 Its catalog entry is included in PadMint 0.5.23. Apple Silicon Mac → iPhone/iPad
 passed `scripts/player-check.sh` on October 28 using PadMint main `7e4c44c`
 (v0.5.22), Apple's Python 3.9.6 and an empty PadMint folder. DarkPad source:
@@ -110,64 +108,64 @@ The library uses NightPad's own app icon, copied unchanged from
 
 ## Current player recipes
 
-Every release link is the exact version checked on 1 November.
-
-**Known blocker:** AgePad 0.1.0 can reject updated Steam libraries; its declared
-Mac host does not establish that today's installed Steam works. See
-[agepad#15](https://github.com/chrissotraidis/agepad/pull/15).
-BlueWake 0.10.0 separately publishes Windows and Linux desktop downloads;
-its Linux recipe target is not offered by PadMint.
-
-macOS targets marked planned are omitted. Guided setup offers each Mac target on Apple Silicon (This Mac),
-alongside the game's other targets. Intel Macs show why the Mac target is unavailable.
+Each row is an output offered by the catalog on 30 December. The host
+columns use the recipe’s declared status. **Planned** hosts cannot run
+the build. The GitHub column covers iPhone/iPad builds, including HaloPad’s
+separate Xbox route. Desktop downloads from BlueWake are separate.
 
 | Project and release | Output | Apple Silicon Mac | Intel Mac | Windows local x64 / ARM64 | Linux local x64 / ARM64 | GitHub Cloud Build |
 |---|---|---|---|---|---|---|
-| [agepad v0.1.0](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.0) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [annepad v0.2.3](https://github.com/chrissotraidis/annepad/releases/tag/v0.2.3) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [annepad v0.2.3](https://github.com/chrissotraidis/annepad/releases/tag/v0.2.3) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [ballpad v1.1.2](https://github.com/chrissotraidis/ballpad/releases/tag/v1.1.2) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [bananapad v0.3.0](https://github.com/chrissotraidis/bananapad/releases/tag/v0.3.0) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
-| [barrelpad v0.2.1](https://github.com/chrissotraidis/barrelpad/releases/tag/v0.2.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [bearbirdpad v0.3.0](https://github.com/chrissotraidis/bearbirdpad/releases/tag/v0.3.0) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
-| [bellpad v0.2.3](https://github.com/chrissotraidis/bellpad/releases/tag/v0.2.3) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [bellpad v0.2.3](https://github.com/chrissotraidis/bellpad/releases/tag/v0.2.3) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [bluewake v0.10.0](https://github.com/chrissotraidis/bluewake/releases/tag/v0.10.0) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [brawlerpad v0.2.2](https://github.com/chrissotraidis/brawlerpad/releases/tag/v0.2.2) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [brawlerpad v0.2.2](https://github.com/chrissotraidis/brawlerpad/releases/tag/v0.2.2) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [ctrpad v0.2.4](https://github.com/chrissotraidis/ctrpad/releases/tag/v0.2.4) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [ctrpad v0.2.4](https://github.com/chrissotraidis/ctrpad/releases/tag/v0.2.4) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [dinopad v0.3.1](https://github.com/chrissotraidis/dinopad/releases/tag/v0.3.1) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
-| [darkpad v0.1.0](https://github.com/chrissotraidis/darkpad/releases/tag/v0.1.0) | iPhone/iPad | Verified build | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Private, experimental; hosted build passed |
-| [f0x v0.1.1](https://github.com/chrissotraidis/f0x/releases/tag/v0.1.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [f0x v0.1.1](https://github.com/chrissotraidis/f0x/releases/tag/v0.1.1) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [galaxypad v0.2.2](https://github.com/chrissotraidis/galaxypad/releases/tag/v0.2.2) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [goldenpad v0.3.0](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
-| [harkinianpad v0.2.2](https://github.com/chrissotraidis/harkinianpad/releases/tag/v0.2.2) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [kartpad v0.8.7](https://github.com/chrissotraidis/kartpad/releases/tag/v0.8.7) | iPhone/iPad | Experimental | Experimental | Experimental / Experimental | Experimental / Experimental | — |
-| [kartpad v0.8.7](https://github.com/chrissotraidis/kartpad/releases/tag/v0.8.7) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [kartpad v0.8.7](https://github.com/chrissotraidis/kartpad/releases/tag/v0.8.7) | Android | Experimental | Experimental | Experimental / Experimental | Experimental / Experimental | — |
-| [lemonaderemixed v1.0.1](https://github.com/chrissotraidis/lemonaderemixed/releases/tag/v1.0.1) | macOS | Supported | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [maskpad v0.2.1](https://github.com/chrissotraidis/maskpad/releases/tag/v0.2.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [meleepad v0.3.0](https://github.com/chrissotraidis/meleepad/releases/tag/v0.3.0) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
-| [meleepad v0.3.0](https://github.com/chrissotraidis/meleepad/releases/tag/v0.3.0) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [nightpad v0.2.0](https://github.com/chrissotraidis/nightpad/releases/tag/v0.2.0) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [OpenRCT2Touch touch-v0.1.0](https://github.com/chrissotraidis/OpenRCT2Touch/releases/tag/touch-v0.1.0) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [ottsel v0.1.0](https://github.com/chrissotraidis/ottsel/releases/tag/v0.1.0) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [ottsel v0.1.0](https://github.com/chrissotraidis/ottsel/releases/tag/v0.1.0) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [paperpad v0.2.3](https://github.com/chrissotraidis/paperpad/releases/tag/v0.2.3) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [projectreach v0.3.14](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.14) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Project route |
-| [projectreach v0.3.14](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.14) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Project route |
-| [snappad v0.2.1](https://github.com/chrissotraidis/snappad/releases/tag/v0.2.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [snappad v0.2.1](https://github.com/chrissotraidis/snappad/releases/tag/v0.2.1) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [spaghettipad v0.2.1](https://github.com/chrissotraidis/spaghettipad/releases/tag/v0.2.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [squirrelpad v0.2.0](https://github.com/chrissotraidis/squirrelpad/releases/tag/v0.2.0) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
-| [starshippad v0.2.1](https://github.com/chrissotraidis/starshippad/releases/tag/v0.2.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [sunpad v0.2.3](https://github.com/chrissotraidis/sunpad/releases/tag/v0.2.3) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [sunpad v0.2.3](https://github.com/chrissotraidis/sunpad/releases/tag/v0.2.3) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [tribespad v0.3.0](https://github.com/chrissotraidis/tribespad/releases/tag/v0.3.0) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
-| [tribespad v0.3.0](https://github.com/chrissotraidis/tribespad/releases/tag/v0.3.0) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
-| [utp v0.1.2](https://github.com/chrissotraidis/utp/releases/tag/v0.1.2) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Yes, iPhone/iPad |
+| [agepad v0.1.4](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [annepad v0.2.6](https://github.com/chrissotraidis/annepad/releases/tag/v0.2.6) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [annepad v0.2.6](https://github.com/chrissotraidis/annepad/releases/tag/v0.2.6) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [ballpad v1.1.4](https://github.com/chrissotraidis/ballpad/releases/tag/v1.1.4) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [bananapad v0.3.2](https://github.com/chrissotraidis/bananapad/releases/tag/v0.3.2) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
+| [barrelpad v0.2.3](https://github.com/chrissotraidis/barrelpad/releases/tag/v0.2.3) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [bearbirdpad v0.3.2](https://github.com/chrissotraidis/bearbirdpad/releases/tag/v0.3.2) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
+| [bellpad v0.2.5](https://github.com/chrissotraidis/bellpad/releases/tag/v0.2.5) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [bellpad v0.2.5](https://github.com/chrissotraidis/bellpad/releases/tag/v0.2.5) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [bluewake v0.14.0](https://github.com/chrissotraidis/bluewake/releases/tag/v0.14.0) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Planned / Planned | — |
+| [brawlerpad v0.2.4](https://github.com/chrissotraidis/brawlerpad/releases/tag/v0.2.4) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [brawlerpad v0.2.4](https://github.com/chrissotraidis/brawlerpad/releases/tag/v0.2.4) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [ctrpad v0.2.5](https://github.com/chrissotraidis/ctrpad/releases/tag/v0.2.5) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [ctrpad v0.2.5](https://github.com/chrissotraidis/ctrpad/releases/tag/v0.2.5) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [darkpad v0.1.2](https://github.com/chrissotraidis/darkpad/releases/tag/v0.1.2) | iPhone/iPad | Verified | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Private |
+| [dinopad v0.3.3](https://github.com/chrissotraidis/dinopad/releases/tag/v0.3.3) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
+| [etpad v0.1.1](https://github.com/chrissotraidis/etpad/releases/tag/v0.1.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [f0x v0.1.3](https://github.com/chrissotraidis/f0x/releases/tag/v0.1.3) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [f0x v0.1.3](https://github.com/chrissotraidis/f0x/releases/tag/v0.1.3) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [galaxypad v0.2.4](https://github.com/chrissotraidis/galaxypad/releases/tag/v0.2.4) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [goldenpad v0.3.2](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.2) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
+| [harkinianpad v0.2.5](https://github.com/chrissotraidis/harkinianpad/releases/tag/v0.2.5) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [kartpad v0.8.17](https://github.com/chrissotraidis/kartpad/releases/tag/v0.8.17) | Android game data | Experimental | Experimental | Experimental / Experimental | Experimental / Experimental | — |
+| [kartpad v0.8.17](https://github.com/chrissotraidis/kartpad/releases/tag/v0.8.17) | iPhone/iPad | Experimental | Experimental | Experimental / Experimental | Experimental / Experimental | — |
+| [kartpad v0.8.17](https://github.com/chrissotraidis/kartpad/releases/tag/v0.8.17) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [lemonaderemixed v1.0.1](https://github.com/chrissotraidis/lemonaderemixed/releases/tag/v1.0.1) | macOS | Verified | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [maskpad v0.2.4](https://github.com/chrissotraidis/maskpad/releases/tag/v0.2.4) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [meleepad v0.4.1](https://github.com/chrissotraidis/meleepad/releases/tag/v0.4.1) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Unavailable / Unavailable | — |
+| [meleepad v0.4.1](https://github.com/chrissotraidis/meleepad/releases/tag/v0.4.1) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [montezumasreturn v0.1.0-beta.1](https://github.com/chrissotraidis/montezumasreturn/releases/tag/v0.1.0-beta.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [montezumasreturn v0.1.0-beta.1](https://github.com/chrissotraidis/montezumasreturn/releases/tag/v0.1.0-beta.1) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [montezumasreturn v0.1.0-beta.1](https://github.com/chrissotraidis/montezumasreturn/releases/tag/v0.1.0-beta.1) | Nintendo 64 ZIP | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [nightpad v0.2.2](https://github.com/chrissotraidis/nightpad/releases/tag/v0.2.2) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [openrct2touch touch-v0.1.2](https://github.com/chrissotraidis/OpenRCT2Touch/releases/tag/touch-v0.1.2) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [openttdpad v0.2.1](https://github.com/chrissotraidis/OpenTTDPad/releases/tag/v0.2.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [ottsel v0.1.7](https://github.com/chrissotraidis/ottsel/releases/tag/v0.1.7) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [ottsel v0.1.7](https://github.com/chrissotraidis/ottsel/releases/tag/v0.1.7) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [paperpad v0.2.5](https://github.com/chrissotraidis/paperpad/releases/tag/v0.2.5) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [projectreach v0.3.18](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Xbox edition only |
+| [projectreach v0.3.18](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [ringpad v0.1.2](https://github.com/chrissotraidis/ringpad/releases/tag/v0.1.2) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [snappad v0.2.5](https://github.com/chrissotraidis/snappad/releases/tag/v0.2.5) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [snappad v0.2.5](https://github.com/chrissotraidis/snappad/releases/tag/v0.2.5) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [spaghettipad v0.2.4](https://github.com/chrissotraidis/spaghettipad/releases/tag/v0.2.4) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [squirrelpad v0.2.3](https://github.com/chrissotraidis/squirrelpad/releases/tag/v0.2.3) | iPhone/iPad | Experimental | Unavailable | Experimental / Experimental | Experimental / Experimental | — |
+| [starshippad v0.2.3](https://github.com/chrissotraidis/starshippad/releases/tag/v0.2.3) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [sunpad v0.4.1](https://github.com/chrissotraidis/sunpad/releases/tag/v0.4.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [theftpad v0.1.0](https://github.com/chrissotraidis/theftpad/releases/tag/v0.1.0) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [tribespad v0.3.1](https://github.com/chrissotraidis/tribespad/releases/tag/v0.3.1) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
+| [tribespad v0.3.1](https://github.com/chrissotraidis/tribespad/releases/tag/v0.3.1) | macOS | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | — |
+| [utp v0.1.4](https://github.com/chrissotraidis/utp/releases/tag/v0.1.4) | iPhone/iPad | Experimental | Unavailable | Unavailable / Unavailable | Unavailable / Unavailable | Shared |
 
 **Android as the build host:** only KartPad's phone route is offered, through
 Termux and a Linux ARM64 environment. It remains experimental: the recorded
@@ -199,7 +197,7 @@ PadMint compilation step. PadMint links their download and data-import steps.
 
 ## Status by game
 
-Where each tracker app stands on the shared pipeline, and the smallest next step.
+Earlier engineering evidence for the shared pipeline, and the smallest next step.
 Games are grouped by family so shared build work can be reused; each port still
 requires its own validation.
 Windows build hardening resumed on 26 October 2026
@@ -217,8 +215,8 @@ it does not imply both operating systems were tested.
 | Game | Status | Smallest next step |
 |---|---|---|
 | KartPad | **Android is a ready-to-play download** on [its releases](https://github.com/chrissotraidis/kartpad/releases/latest): the APK includes the game code, so on Android PadMint's useful output is the `KartPad game data` folder. iPhone/iPad is built through PadMint (the release's `ios-for-padmint.ipa` has no game code). The Mac copy builds through PadMint on Apple Silicon Macs. The 0.7.9–0.7.13 ready-to-play Apple downloads won't get updates. Earlier: Android packs built on Mac, Windows and Linux raced on an Android 16 emulator; iPhone off a Mac is experimental | A data-only Android target in KartPad's recipe, so PadMint skips the 1 GB NDK and the unused pack |
-| BlueWake | Ready-to-play Windows and Linux desktop downloads ship in 0.10.0 outside PadMint. On 31 October the iPhone module [#100](https://github.com/chrissotraidis/bluewake/pull/100) completed a full packaged PadMint 0.5.27 build on Windows 11 ARM64 from the original disc (8,344 s), with module/companion, ABI, imports and IPA readback checks; a warm repeat recompiled nothing (build stage 93 s, 924 s with the disc check). #100 marks its Windows hosts experimental, because PadMint refuses planned hosts | Publish an iPhone recipe enabling Windows and its matching app, then device checks. Released 0.10.0 still declares only Mac for iPhone |
-| SunPad | **Mac only from 0.4.0.** SunPad 0.4.0 replaced its translated-module engine with the Super Mario Sunshine decompilation, which PadMint builds on an Apple silicon Mac with Homebrew LLVM; the disc is chosen in the app. 0.3.0 to 0.3.2 built on Windows ARM64 and x64 and Linux (a Windows 11 ARM64 copy was played on an iPad Pro); those hosts are not offered for the new engine yet | Build the new engine off a Mac (LLVM with its pass plugin on Windows and Linux); the Mac app on the new engine |
+| BlueWake | Ready-to-play Windows and Linux desktop downloads ship in 0.10.0 outside PadMint. On 31 October the iPhone module [#100](https://github.com/chrissotraidis/bluewake/pull/100) completed a full packaged PadMint 0.5.27 build on Windows 11 ARM64 from the original disc (8,344 s), with module/companion, ABI, imports and IPA readback checks; a warm repeat recompiled nothing (build stage 93 s, 924 s with the disc check). #100 marks its Windows hosts experimental, because PadMint refuses planned hosts | Windows hosts shipped in 0.11.0. Record a maintainer device check on the current release |
+| SunPad | **Apple Silicon or GitHub Cloud Build.** SunPad 0.4.0 replaced its translated-module engine with the Super Mario Sunshine decompilation, which PadMint builds on an Apple silicon Mac with Homebrew LLVM; the disc is chosen in the app. 0.3.0 to 0.3.2 built on Windows ARM64 and x64 and Linux (a Windows 11 ARM64 copy was played on an iPad Pro); those hosts are not offered for the new engine yet | Build the new engine off a Mac (LLVM with its pass plugin on Windows and Linux); the Mac app on the new engine |
 | MeleePad | **Build here (experimental)** since [meleepad v0.3.0](https://github.com/chrissotraidis/meleepad/releases/tag/v0.3.0) (1 November): its release carries the Windows recipe and a matching app without game code, and PadMint 0.5.27 built the published release on Windows 11 ARM64 from the player's file. Earlier: [#52](https://github.com/chrissotraidis/meleepad/pull/52) builds the offline module directly with pinned DolRecomp. Both supported revisions built on Mac; on 31 October the packaged PadMint 0.5.27 ZIP built it on Windows 11 ARM64 from the reviewed v1.02 image in 931 s, adding only the module and its identity file to the app. All 241 generated files match Mac after newline normalization. Its recipe now names the `windows-x86_64` host correctly. Slippi online builds stay separate | Install and play a Windows-built copy on an iPhone or iPad; a native x64 Windows PC |
 
 **N64 recompilations** (reference: GoldenPad)
@@ -229,23 +227,23 @@ it does not imply both operating systems were tested.
 | GoldenPad | **Build here (experimental)** since [goldenpad v0.3.0](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0) (1 November): its release carries the Windows recipe and a matching app without game code, and PadMint 0.5.27 built the published release on Windows 11 ARM64 from the player's file. Earlier: [#52](https://github.com/chrissotraidis/goldenpad/pull/52) builds a private module and matching empty shell. On 1 November the PadMint 0.5.27 Windows ZIP built it on Windows 11 ARM64 from a fresh clone and a shell built at the same revision, adding only the module. An emulated x64-toolchain backend, a non-English-path backend and the static Mac route passed earlier. Native x64/ARM64 generator CI passes | Install and play a Windows-built copy on an iPhone or iPad; a native x64 Windows PC |
 | BearBirdPad | **Build here (experimental)** since [bearbirdpad v0.3.0](https://github.com/chrissotraidis/bearbirdpad/releases/tag/v0.3.0) (1 November): its release carries the Windows recipe and a matching app without game code, and PadMint 0.5.27 built the published release on Windows 11 ARM64 from the player's file. Earlier: [#27](https://github.com/chrissotraidis/bearbirdpad/pull/27) has matching Mac shell/module checks and a static Mac regression build. On 1 November the PadMint 0.5.27 Windows ZIP built it on Windows 11 ARM64 in 98 s, leaving all 279 shell entries unchanged. Emulated x64 and Unicode-path backends passed earlier; all 433 generated source files match Mac after newline normalization | Install and play a Windows-built copy on an iPhone or iPad; a native x64 Windows PC |
 | BananaPad | **Build here (experimental)** since [bananapad v0.3.0](https://github.com/chrissotraidis/bananapad/releases/tag/v0.3.0) (1 November): its release carries the Windows recipe and a matching app without game code, and PadMint 0.5.27 built the published release on Windows 11 ARM64 from the player's file. Earlier: [#22](https://github.com/chrissotraidis/bananapad/pull/22): on 1 November the PadMint 0.5.27 Windows ZIP built it on Windows 11 ARM64 from the player's ROM in 108 s, leaving all 248 shell entries unchanged; the recipe is now `experimental`. Earlier backends with non-English work/TEMP paths match the prior validated build. Native public generator CI passes on Mac ARM64 and Windows x64/ARM64 | Install and play a Windows-built copy on an iPhone or iPad; a native x64 Windows PC |
-| SnapPad | [Draft #12](https://github.com/chrissotraidis/snappad/pull/12) completed the Windows ARM64 ROM-to-IPA pipeline with fresh source and Python-environment preparation using verified cached tools, plus non-English work/TEMP paths. All 89 generated code/header files are byte-identical to Mac, all 63 shell entries stay unchanged, and a warm repeat performs no build. Independent IPA readback and native public generator CI pass | Device checks and reviewed, published compiler tools, matching shell and PadMint prerequisites |
+| SnapPad | [Merged #12](https://github.com/chrissotraidis/snappad/pull/12) completed the Windows ARM64 ROM-to-IPA pipeline with fresh source and Python-environment preparation using verified cached tools, plus non-English work/TEMP paths. All 89 generated code/header files are byte-identical to Mac, all 63 shell entries stay unchanged, and a warm repeat performs no build. Independent IPA readback and native public generator CI pass | Device checks and reviewed, published compiler tools, matching shell and PadMint prerequisites |
 | DinoPad | **Build here (experimental)** since [dinopad v0.3.1](https://github.com/chrissotraidis/dinopad/releases/tag/v0.3.1) (1 November): its release carries the Windows recipe and a matching app without game code, and PadMint 0.5.27 built the published release on Windows 11 ARM64 from the player's file. Earlier: [#19](https://github.com/chrissotraidis/dinopad/pull/19): on 31 October the supported ROM completed the private pipeline on Windows 11 ARM64 (PadMint 0.5.27 release ZIP, fresh tools, 934 s) and on Mac. The first real generation found and fixed two missing runtime headers. Translated game code and RSP output match across hosts; only the MIPS patch objects differ (mips-clang 18.1.8 vs LLVM 22.1.8). The recipe now declares Windows hosts experimental, and the packaged recipe run passed with a locally built shell. 0.3.1 asks Windows players only for Visual Studio | Install and play a Windows-built copy on an iPhone or iPad; a native x64 Windows PC |
-| AnnePad | [Draft #20](https://github.com/chrissotraidis/annepad/pull/20): on 1 November one Windows script took the supported ROM to the game module on Windows 11 ARM64 in 25 min. pret's Make build rebuilt the ROM byte for byte, the generated code matches a Mac generation (two files only reordered), and a matching shell accepted the module (only the module added) | Publish PadMint's IDO, binutils and Rabbitizer builds (see [WINDOWS.md](WINDOWS.md#managed-windows-tools-still-to-publish)), declare Windows in the recipe, release the shell, then device checks |
+| AnnePad | [Merged #20](https://github.com/chrissotraidis/annepad/pull/20): on 1 November one Windows script took the supported ROM to the game module on Windows 11 ARM64 in 25 min. pret's Make build rebuilt the ROM byte for byte, the generated code matches a Mac generation (two files only reordered), and a matching shell accepted the module (only the module added) | Publish PadMint's IDO, binutils and Rabbitizer builds (see [WINDOWS.md](WINDOWS.md#managed-windows-tools-still-to-publish)), declare Windows in the recipe, release the shell, then device checks |
 
 **Engine and decompilation ports** (reference: SpaghettiPad)
 
 | Game | Status | Smallest next step |
 |---|---|---|
-| SpaghettiPad | Published recipe builds on the hosted Mac route from a Windows or Linux browser. [Draft #29](https://github.com/chrissotraidis/spaghettipad/pull/29) separately builds local iPhone modules on Windows and Linux x64/ARM64 | Complete released local-module recipe with matching runtime delivery |
+| SpaghettiPad | Published recipe builds on the hosted Mac route from a Windows or Linux browser. [Merged #29](https://github.com/chrissotraidis/spaghettipad/pull/29) separately builds local iPhone modules on Windows and Linux x64/ARM64 | Complete released local-module recipe with matching runtime delivery |
 | HarkinianPad | Published recipe builds on the hosted Mac route from a Windows or Linux browser. Resources have separate five-host evidence in [#35](https://github.com/chrissotraidis/harkinianpad/pull/35) | Complete and validate a local Windows app/module route |
 | MaskPad, StarshipPad, PaperPad, BrawlerPad, BarrelPad, BellPad, BallPad | Published recipes build on the hosted Mac route from a Windows or Linux browser; local app builds remain Mac-hosted | Complete and validate local Windows routes with matching runtimes |
 | CTRPad | Published iPhone/iPad recipe builds on the hosted Mac route from a Windows or Linux browser. The local iPhone/iPad and Mac app builds remain Mac-hosted | Complete and validate a local Windows iPhone route |
-| AgePad | Requires compatible installed Mac Steam game files. [Draft #13](https://github.com/chrissotraidis/agepad/pull/13) makes injection portable; an actual Windows run correctly rejected six incompatible Steam files. [Draft #15](https://github.com/chrissotraidis/agepad/pull/15) fetches the pinned Mac client files from Valve's public update server, because six of the eight v0.1.0 pins went stale when Steam updated; with them, injection on Mac produces a 71 MB IPA | iPad check of #15, a matching base-app release, then a SteamCMD route for Windows |
+| AgePad | Requires compatible installed Mac Steam game files. [Merged #13](https://github.com/chrissotraidis/agepad/pull/13) makes injection portable; an actual Windows run correctly rejected six incompatible Steam files. [Merged #15](https://github.com/chrissotraidis/agepad/pull/15) fetches the pinned Mac client files from Valve's public update server, because six of the eight v0.1.0 pins went stale when Steam updated; with them, injection on Mac produces a 71 MB IPA | The Mac build recovered in 0.1.2. Check whether SteamCMD can supply the Mac game files on Windows |
 | GalaxyPad | Published recipe builds on the hosted Mac route from a Windows or Linux browser, then accepts the player’s supported WBFS in the app. This does not establish a local Windows compiler route | Complete and validate a local Windows route; keep device acceptance separate |
-| Ottsel | Published recipe remains Mac-only (USA `SCUS-97124` Black Label disc). [Draft #7](https://github.com/chrissotraidis/ottsel/pull/7) ports the extractor and GOAL compiler to Windows ARM64; its compiled game data is byte-identical to Mac, and CI builds and starts the tools on x64 and ARM64. One sorting fix there also changes Mac output, so it needs a device check | A game-free shell and module boundary, then a Windows recipe and device checks |
+| Ottsel | Published recipe remains Mac-only (USA `SCUS-97124` Black Label disc). [Merged #7](https://github.com/chrissotraidis/ottsel/pull/7) ports the extractor and GOAL compiler to Windows ARM64; its compiled game data is byte-identical to Mac, and CI builds and starts the tools on x64 and ARM64. One sorting fix there also changes Mac output, so it needs a device check | A game-free shell and module boundary, then a Windows recipe and device checks |
 
-**New in PadMint 0.5.5:** F0X, EctoPad, SnapPad, OpenRCT2 Touch and UTP build
+**Historical snapshot at PadMint 0.5.5.** F0X, EctoPad, SnapPad, OpenRCT2 Touch and UTP build
 through PadMint (each passed a clean player check before its first recipe
 release), RAtouch is listed as a download, and nothing is listed as not
 available yet. Mac targets were added for F0X, EctoPad, SnapPad, BellPad, AnnePad, SunPad, MeleePad and BrawlerPad; each Mac
@@ -442,7 +440,7 @@ observations from different environments, not a performance comparison.
 | KartPad iOS off a Mac | Experimental route previously tried on Windows 11 ARM and Ubuntu with iPhone 14; a Windows 11 Surface Laptop 2 user [reports a v0.7.3 IPA build and updates on iPhone/iPad](https://github.com/chrissotraidis/kartpad/issues/310#issuecomment-5961520278) | The Surface report has no gameplay check and reports an exit opening the import menu; independent Intel/AMD build-and-play and broader device acceptance remain open |
 | KartPad iOS folder import | [#380](https://github.com/chrissotraidis/kartpad/issues/380): folder opening replaced copy mode in 0.7.4; 0.8.1 separated folder selection from file selection and added feedback | The issue remains open; those changes do not establish physical-device picker acceptance for every provider |
 | SpaghettiPad v0.2.1 | [Reporter confirmed both iPhone and iPad work](https://github.com/chrissotraidis/spaghettipad/issues/26#issuecomment-5955452885) after the SDK 27 startup fix | This validates those reported devices, not every host or device |
-| SpaghettiPad off-Mac work | [Draft #29](https://github.com/chrissotraidis/spaghettipad/pull/29): native Windows/Linux x64 and ARM64 module builds, resource generation and portable package fixtures | Complete released PadMint recipe, matching runtime delivery and target-device acceptance of each host's output |
+| SpaghettiPad off-Mac work | [Merged #29](https://github.com/chrissotraidis/spaghettipad/pull/29): native Windows/Linux x64 and ARM64 module builds, resource generation and portable package fixtures | Complete released PadMint recipe, matching runtime delivery and target-device acceptance of each host's output |
 | HarkinianPad | [Merged #35](https://github.com/chrissotraidis/harkinianpad/pull/35): resources on five native hosts and full Mac-hosted iOS CI at the reviewed candidate | Portable resources do not establish complete off-Mac apps. Released in v0.2.1 (4 October) |
 | StarshipPad | Public v0.2.0 builds through PadMint 0.3.5 with Xcode 27 (4 October, 12.5 minutes); the earlier SDK-selection failure no longer happens. That app has no scene startup (iOS 27 risk); [merged #22](https://github.com/chrissotraidis/starshippad/pull/22) adds it | Released in v0.2.1 (4 October); no physical iOS 27 check |
 | SunPad | v0.2.0's SDK 27 app lacked the scene startup iOS/iPadOS 27 requires; [merged #55](https://github.com/chrissotraidis/sunpad/pull/55) adds it, and v0.2.1 (4 October) ships the updated app, which opens to the game screen on the iOS 27.0 Simulator | Physical iOS 27/game/save acceptance; [#54](https://github.com/chrissotraidis/sunpad/issues/54) reporter OS and crash cause are unconfirmed |

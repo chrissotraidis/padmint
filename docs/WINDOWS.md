@@ -1,6 +1,6 @@
 # Building games on Windows
 
-Published-route snapshot: **1 November 2026**, PadMint **v0.5.29**.
+Published routes checked **30 December 2026** with PadMint **0.6.19**.
 
 This page answers one question: **which game builds can run on a Windows
 computer with PadMint?** It is about the *build computer*. The result is an
@@ -30,32 +30,29 @@ the exact copy):
 
 ## Every game from a Windows PC: running list
 
-Updated **1 November 2026** for PadMint **0.5.29**, from the live catalog audit
-(`scripts/audit-catalog.py`) and each game's open pull requests. This is the
-work queue for "every game can be built from Windows". A game moves to **Build
-here** only after the gates in [Active queue](#active-queue) are met.
+Of the 36 games with iPhone/iPad recipes, eight have experimental local
+Windows builds. Twenty offer a PadMint GitHub build, including DarkPad’s
+private route. HaloPad has its own Xbox-edition workflow. Seven still need
+an Apple Silicon Mac. Lemonade Remixed makes only a Mac app. The eight
+ready-made apps require no compilation. EctoPad remains paused.
 
-**Today, from Windows** (counts updated 28 November for PadMint 0.6.11): 25 of
-the 31 games with build routes can produce an iPhone/iPad app (8 built locally,
-17 on GitHub's Mac), and all 8 ready-made apps install with Sideloadly. Six
-other games still need an Apple Silicon Mac for iPhone/iPad: SnapPad, AnnePad,
-Ottsel, AgePad (which has a known Steam-version blocker), NightPad and SunPad,
-whose 0.4.0 engine builds only on a Mac for now. EctoPad is a separate paused
-entry. The eight local Windows builds are experimental: a maintainer has built
-each one only on Windows 11 ARM64. SunPad 0.3.0 was the only one whose
-Windows-built copy a maintainer installed and played on an iPad.
+The [recipe matrix](COMPATIBILITY.md#current-player-recipes) records the
+current releases. Older version links below identify the builds tested.
+A Windows route needs a separate install and play check on a device.
 
 | Game (port) | From Windows today | Why there is no local Windows build yet | Next fix |
 |---|---|---|---|
 | Mario Kart Wii (KartPad) | **Build here**: Android game data, iPhone/iPad (experimental) | — | Physical-device check of a Windows-built IPA |
-| 19 games on the shared workflow: BallPad, BarrelPad, BellPad, BrawlerPad, CTRPad, ETPad, F0X, GalaxyPad, HarkinianPad, MaskPad, OpenRCT2 Touch, OpenTTDPad, PaperPad, SpaghettiPad, StarshipPad, SunPad, TheftPad, TribesPad, UTP | **GitHub Cloud Build** | The app's engine still needs Apple's SDK to compile; the game is added in the app, so GitHub's Mac can build it | None for players. Local builds follow [spaghettipad#29](https://github.com/chrissotraidis/spaghettipad/pull/29) (merged); PaperPad's pinned downloads wait for [paperpad#24](https://github.com/chrissotraidis/paperpad/pull/24) |
+| 19 games on the shared workflow: BallPad, BarrelPad, BellPad, BrawlerPad, CTRPad, ETPad, F0X, GalaxyPad, HarkinianPad, MaskPad, OpenRCT2 Touch, OpenTTDPad, PaperPad, SpaghettiPad, StarshipPad, SunPad, TheftPad, TribesPad, UTP | **GitHub Cloud Build** | The app's engine still needs Apple's SDK to compile; the game is added in the app, so GitHub's Mac can build it | None for players. Local builds follow [spaghettipad#29](https://github.com/chrissotraidis/spaghettipad/pull/29) (merged); [paperpad#24](https://github.com/chrissotraidis/paperpad/pull/24) also merged |
 | Perfect Dark (DarkPad) | **GitHub Cloud Build**, private copy of PadMint (0.5.27) | Same as above | A private manual run, then install and play it |
 | Halo (HaloPad) | Xbox edition: **HaloPad's own GitHub workflow** | Custom Edition converts the PC game with Wine and Mac tools | No Windows design for Custom Edition yet |
 | Conker's Bad Fur Day (SquirrelPad) | **Build here** (experimental), [squirrelpad v0.2.0](https://github.com/chrissotraidis/squirrelpad/releases/tag/v0.2.0) | — | PadMint built the published release from the player's file on Windows 11 ARM64 (103 s). Next: install and play a Windows-built copy on a device |
 | GoldenEye 007 (GoldenPad) | **Build here** (experimental), [goldenpad v0.3.0](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0) | — | PadMint built the published release from the player's file on Windows 11 ARM64 (126 s). Next: install and play a Windows-built copy on a device |
 | Banjo-Kazooie (BearBirdPad) | **Build here** (experimental), [bearbirdpad v0.3.0](https://github.com/chrissotraidis/bearbirdpad/releases/tag/v0.3.0) | — | PadMint built the published release from the player's file on Windows 11 ARM64 (155 s). Next: install and play a Windows-built copy on a device |
 | Donkey Kong 64 (BananaPad) | **Build here** (experimental), [bananapad v0.3.0](https://github.com/chrissotraidis/bananapad/releases/tag/v0.3.0) | — | PadMint built the published release from the player's file on Windows 11 ARM64 (134 s). Next: install and play a Windows-built copy on a device |
-| Super Mario Sunshine (SunPad) | Apple Silicon Mac since [sunpad v0.4.0](https://github.com/chrissotraidis/sunpad/releases/tag/v0.4.0) | Its new engine compiles the Super Mario Sunshine decompilation with an LLVM pass plugin, which Clang on Windows can't load, and includes system headers the open-source SDK lacks | A standalone pointer-pass tool and those headers (SunPad's task E8.5). SunPad 0.3.0, on the legacy engine, built on Windows 11 ARM64 and was played on an iPad Pro |
+| Sonic Adventure (RingPad) | Apple Silicon Mac | The published recipe offers only a Mac host | Review its iPhone build dependencies |
+| Montezuma’s Return! | Apple Silicon Mac | Its iPhone, Mac and Nintendo 64 recipes require Apple Silicon | Assess Windows support for the personal iPhone build |
+| Lemonade Remixed | Mac app only | No iPhone/iPad target | Outside this Windows-to-iPhone queue |
 | Super Smash Bros. Melee (MeleePad) | **Build here** (experimental), [meleepad v0.3.0](https://github.com/chrissotraidis/meleepad/releases/tag/v0.3.0) | — | PadMint built the published release from the player's file on Windows 11 ARM64 (3,863 s). Next: install and play a Windows-built copy on a device |
 | Pokémon Snap (SnapPad) | Apple Silicon Mac | Reads the ROM while compiling; its decompilation tools still come from a private, locally verified bundle | [snappad#12](https://github.com/chrissotraidis/snappad/pull/12): publish those tools through PadMint's managed tools, then add Windows hosts to the recipe. SnapPad's release pause still applies |
 | The Wind Waker (BlueWake) | **Build here** (experimental), [bluewake v0.11.0](https://github.com/chrissotraidis/bluewake/releases/tag/v0.11.0). BlueWake also has ready-to-play Windows and Linux desktop downloads | — | The recipe declares Windows ARM64 and x64 since 0.11.0 (8 November), and PadMint lists them from 0.6.2. The Windows proof ([bluewake#100](https://github.com/chrissotraidis/bluewake/pull/100)) took 2 h 19 min on Windows 11 ARM64 from the original disc, and a contributor built and played an x64 copy. Next: a maintainer installs and plays a Windows-built copy on a device |
@@ -124,7 +121,7 @@ the way GoldenPad, BearBirdPad, BananaPad, SquirrelPad and DinoPad do.
 
 | Route | Games | Result | Current status |
 |---|---|---|---|
-| **Build here with PadMint** | KartPad, GoldenPad, BearBirdPad, BananaPad, SquirrelPad, DinoPad, MeleePad | iPhone/iPad `.ipa` (and a KartPad game-data pack for the published Android app) | Experimental; published recipes. The six N64/GameCube ports download a game-free app from their release and add the module PadMint builds from the player's file. Needs Visual Studio 2022 Build Tools with C++ |
+| **Build here with PadMint** | KartPad, BlueWake, GoldenPad, BearBirdPad, BananaPad, SquirrelPad, DinoPad, MeleePad | iPhone/iPad `.ipa` (and a KartPad game-data pack for the published Android app) | Experimental; published recipes. The six N64/GameCube ports download a game-free app from their release and add the module PadMint builds from the player's file. Needs Visual Studio 2022 Build Tools with C++ |
 | **GitHub Cloud Build** | BallPad, BarrelPad, BellPad, BrawlerPad, CTRPad, ETPad, F0X, GalaxyPad, HarkinianPad, MaskPad, OpenRCT2 Touch, OpenTTDPad, PaperPad, SpaghettiPad, StarshipPad, SunPad, TheftPad, TribesPad, UTP | iPhone/iPad `.ipa` | Published workflow; not a local Windows build |
 | **Separate GitHub workflow** | HaloPad, Xbox edition | iPhone/iPad `.ipa` or Mac app | [Use HaloPad's own repository and workflow](https://github.com/chrissotraidis/projectreach#on-windows-linux-or-any-computer); Custom Edition still needs an Apple Silicon Mac |
 | **Private GitHub Cloud Build** | DarkPad | iPhone/iPad `.ipa` | Experimental; [clean hosted build passed](https://github.com/chrissotraidis/padmint/actions/runs/40830430386/job/123303170832), with no IPA uploaded. Installation and gameplay are unvalidated. [Private setup and Actions allowance](GUIDE.md#darkpad-private-github-build) |
@@ -135,10 +132,9 @@ the way GoldenPad, BearBirdPad, BananaPad, SquirrelPad and DinoPad do.
 Windows x64 and Linux x86-64 builds from its own releases. PadMint's Windows
 work does not turn the other games into Windows desktop ports.
 
-The 39-entry catalog passed the live recipe audit on 1 November 2026 with
-zero inconsistencies. This checks published declarations and links, not fresh
-game builds or device acceptance. On 1 November the audit listed Windows hosts for
-GoldenPad, BearBirdPad, BananaPad, SquirrelPad, DinoPad and MeleePad.
+The [catalog audit](REMAINING.md#where-it-stands) and the separate
+`--windows-routes` check passed all eight local routes on 30 December.
+Both Windows architectures are declared for each one. Build evidence below is dated.
 
 PadMint 0.5.27 ([PR #216](https://github.com/chrissotraidis/padmint/pull/216))
 added the private-repository DarkPad cloud route and made HaloPad's existing
@@ -184,23 +180,16 @@ route for the Xbox edition.
 Start with [Resume work](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md#resume-work)
 and recheck each affected PR and release before using this per-game queue.
 
-1. Install and play a Windows-built copy of each new route (GoldenPad,
-   BearBirdPad, BananaPad, SquirrelPad, DinoPad, MeleePad) on an iPhone or iPad,
-   and repeat one on a native x64 Windows PC.
-2. SnapPad: publish its decompilation tools through PadMint's managed tools
-   (its backend still reads a private, locally verified bundle), then add
-   Windows x64 and ARM64 to the recipe, publish it and run the physical-device
-   check. SnapPad's release pause still applies.
-3. SunPad: 0.3.0 built on Windows (10 November, with a device check). Its
-   0.4.0 engine is Mac only until a standalone pointer-pass tool exists
-   (SunPad's task E8.5).
-4. BlueWake: publish an iPhone recipe with Windows hosts and the matching app,
-   then a device check. The current 0.10.0 desktop downloads are already published.
-   AnnePad (#20) and SnapPad (#12) wait for the published IDO, binutils and
-   Rabbitizer builds. AgePad needs the Mac game through SteamCMD; Ottsel's game-free shell
-   waits for its signed whole-game execution on the Mac: today only part of the
-   kernel runs from signed ahead-of-time code (docs/SIGNED_AOT_RECOVERY.md), so a
-   module boundary designed now could not be checked on a device.
+1. Verify all eight Windows-built iPhone apps on devices. Repeat at least
+   one build on a native x64 PC. Keep the contributor’s BlueWake result
+   separate from maintainer testing.
+2. Obtain approval before publishing the managed tools that SnapPad and
+   AnnePad need. Their private build proofs are recorded below.
+3. SunPad 0.3.0 built on Windows and played on iPad. The new 0.4.x engine
+   uses Apple Silicon or GitHub Cloud Build. A local route needs a standalone
+   pointer-pass tool and the missing SDK headers.
+4. Follow the [remaining game-specific work](REMAINING.md#2-extend-local-windows-coverage)
+   for AgePad, Ottsel and the other Mac-dependent builds.
 
 Do not mark another game as **Build here** merely because a private proof
 exists. A row moves to **Build here (experimental)** only after all of these are

@@ -5,7 +5,9 @@ display) with an Xbox controller. This page records the latest pass, what
 shipped from it, and the issues still open, in the order to fix them. Update it
 in the same PR as a fix or a retest.
 
-Latest pass: **26 November 2026**, iPad Pro 12.9-inch (6th generation),
+**30 December backlog.** See the [six game release holds](REMAINING.md#tv-retests)
+and the [PadMint library retest](#7-padmint-library). The latest recorded
+physical TV pass was **26 November 2026**, iPad Pro 12.9-inch (6th generation),
 iPadOS 27.2.1, PadMint library 0.6.10 (build 16, with
 [#294](https://github.com/chrissotraidis/padmint/pull/294)). Earlier pass:
 20 November 2026 on a 1280×720 TV.
@@ -61,7 +63,7 @@ those wait loops
 Forcing the same idle on the iPad took character select and menus to 60 fps
 and cut slow frames from 552 to 16.
 
-**Status:** on the iPad (build 40). On the iPad's own screen with no overrides,
+**Earlier measurement on iPad build 40.** On the iPad's own screen with no overrides,
 the classic-v1 route now runs menus and character select at 60 fps (speed
 1.00); build 39 ran character select at 12.6 fps (speed 0.21). Matches are a
 separate limit: 33–44 fps with the CPU thread at 99%, also in the 20 November
@@ -116,9 +118,9 @@ then check Starsiege with the controller connected.
   no link, which is why the second try worked
   ([agepad#20](https://github.com/chrissotraidis/agepad/pull/20), 1.2.1 build 6,
   on the iPad). A cold start through the link now opens the game.
-- **Black screen on quit:** still open. Steam's logs show the quit session never
-  ended (it stayed alive for two days); the game leaves through C `exit()`.
-  AgePad now keeps the previous session's logs. **Retest:** open AgePad from
+- **Black screen on quit.** The quit-lifecycle fix shipped in 0.1.4. The
+  original Steam session stayed alive for two days. Check the previous
+  session’s log after reopening. **Retest:** open AgePad from
   PadMint once (it should start first time), quit from the game menu, then open
   it again so the kept log shows where the quit stops.
 - Stutter in a skirmish and the Steam "newer version" warning are unchanged
@@ -153,11 +155,12 @@ above, in play and in menus.
   check it.
 - Choose file opens one dialog at a time
   ([#296](https://github.com/chrissotraidis/padmint/pull/296), for
-  [#295](https://github.com/chrissotraidis/padmint/issues/295)) and ships in the
-  next PadMint release.
+  [#295](https://github.com/chrissotraidis/padmint/issues/295)) and shipped in 0.6.11.
 
-**Retest on the TV:** the logo position, and text size with the TV set to a
-higher resolution.
+**Retest on the TV.** With the post-0.6.19 carousel changes, rotate the
+iPad and use both carousel styles at large text sizes. Move with the
+controller, open a game’s details and return. Check the logo, title, Play
+button and controller hints at 720 points and a higher display setting.
 
 ### 8. RAtouch: sidebar on the TV
 
@@ -170,12 +173,13 @@ sidebar should appear. Tap the Sidebar tab to toggle it.
 
 ## Parked
 
-- **SunPad:** 0.4.0 on its new engine shipped on 28 November (PadMint 0.6.11)
-  and is on the iPad; it needs its own TV pass.
-- **KartPad:** 0.8.13 shipped on 28 November without the TV change, which is on
-  the pushed branch `codex/tv-extended-display-rebased`; ship it with the next
-  KartPad release.
-- **BlueWake 0.13.0:** a draft release made on 22 November waits for review.
+- **SunPad.** Test the 0.4.x engine with a TV and controller.
+- **KartPad.** [0.8.14](https://github.com/chrissotraidis/kartpad/releases/tag/v0.8.14)
+  shipped orientation handling. For [#644](https://github.com/chrissotraidis/kartpad/issues/644)
+  move the pointer back to the iPad while steering in Windowed Apps. Check
+  that input continues, then repeat with mirroring.
+- **BlueWake.** [0.14.0](https://github.com/chrissotraidis/bluewake/releases/tag/v0.14.0)
+  is published. The old 0.13.0 draft is superseded.
 - **UTP:** the trackpad cursor offset is in UTP's known issues and needs a
   trackpad session.
 
