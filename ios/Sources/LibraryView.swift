@@ -728,7 +728,7 @@ private struct FlatCarousel: View {
     var body: some View {
         GeometryReader { geo in
             let compact = heightClass == .compact
-            let width = compact ? (geo.size.width - 8) / 2 : geo.size.width
+            let width = compact ? max(0, geo.size.width - 8) / 2 : geo.size.width
             let itemWidth = min(width * (sizeClass == .regular ? 0.36 : 0.66), 460)
             // Leave the caption (name, status and Play) its room on a wide screen such as a TV.
             let height = compact ? max(80, geo.size.height - 32)

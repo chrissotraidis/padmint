@@ -24,8 +24,15 @@ Evidence and history live in other files:
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
 
-- **PadMint 0.6.19, library layout (build 25).** Checked on the iPhone 18 Pro Max
-  simulator with controller hints visible, in portrait and landscape, at default
+- **After 0.6.19, landscape carousel.** The flat carousel now allows for
+  a zero-width layout pass during rotation. Its previous width calculation
+  triggered an invalid frame warning on the iPhone 17e simulator. A UI test
+  checks both carousel styles at XXL, including the title, Play button and
+  opening the selected game’s details. All 28 tests passed on each of the
+  iPhone 17e and 11-inch iPad Air simulators with no invalid frame warning.
+- **PadMint 0.6.19, library layout (build 25).** Rechecked the release on
+  the 11-inch iPad Air simulator as well as the iPhone 18 Pro Max. The phone
+  checks covered portrait and landscape with controller hints at default
   and larger text sizes. Grid, list, both carousels, game details, the cover
   prompt and Get It were checked. The 21 library unit tests and 6 library UI
   tests passed. Retest on a physical iPad and an external TV with a controller.
