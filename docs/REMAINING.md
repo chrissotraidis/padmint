@@ -44,6 +44,9 @@ the detail and the evidence.
   Storage skips linked directories so a cache link cannot count a kept
   download twice or remove it. A temporary-folder test checks the totals
   across games before and after cleanup through the builder's local API.
+  With the landscape changes included, Apple's Python ran 569 Builder tests
+  on 30 December. All 566 applicable tests passed and three Windows tests
+  were skipped. The combined iOS source and tests matched the simulator run above.
 - **PadMint 0.6.18, iPhone and iPad versions** ([#328](https://github.com/chrissotraidis/padmint/issues/328)).
   When the Mac cannot reach an iPad, My games shows the local build and when
   PadMint last saw the iPad copy. Only a local build or a confirmed installation
