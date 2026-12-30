@@ -34,6 +34,9 @@ the detail and the evidence.
   Game pages show the space used by that game's downloads and caches and how
   much can be removed. The Storage button opens the existing review screen.
   Shared tools, finished copies outside PadMint and saves are excluded.
+  Storage skips linked directories so a cache link cannot count a kept
+  download twice or remove it. A temporary-folder test checks the totals
+  across games before and after cleanup through the builder's local API.
 - **PadMint 0.6.18, iPhone and iPad versions** ([#328](https://github.com/chrissotraidis/padmint/issues/328)).
   When the Mac cannot reach an iPad, My games shows the local build and when
   PadMint last saw the iPad copy. Only a local build or a confirmed installation

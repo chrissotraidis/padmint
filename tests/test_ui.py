@@ -49,6 +49,36 @@ class WindowTests(unittest.TestCase):
         with urllib.request.urlopen(request, timeout=10) as response:
             return response.status, response.read()
 
+    @mock.patch("padmint.storage.STATE", {"state": "idle"})
+    @mock.patch("padmint.ui.latest_tags", return_value={"kartpad": "v0.8.17"})
+    def test_storage_rescans_after_cleanup_and_keeps_the_current_build(self, _tags):
+        headers = {"X-PadMint-Token": "secret-token"}
+
+        def scan():
+            for _ in range(100):
+                report = json.loads(self.request("/api/storage", headers=headers)[1])
+                if report["state"] == "ready":
+                    return report
+                self.assertEqual(report["state"], "measuring")
+                time.sleep(0.05)
+            self.fail("Storage scan did not finish")
+
+        with tempfile.TemporaryDirectory() as home, mock.patch.dict(os.environ, {"PADMINT_HOME": home}):
+            files = {}
+            for name in ("games/kartpad-v0.8.17", "cache/kartpad", "apps/sunpad"):
+                path = Path(home) / name / "data"
+                path.parent.mkdir(parents=True)
+                path.write_bytes(b"x" * 5000)
+                info = path.stat()
+                files[name] = getattr(info, "st_blocks", 0) * 512 or info.st_size
+            report = scan()
+            self.assertEqual(report["total"], sum(files.values()))
+            own = {i["id"]: i["size"] for i in report["items"] if i["game"] == "kartpad"}
+            self.assertEqual(own, {key: files[key] for key in ("games/kartpad-v0.8.17", "cache/kartpad")})
+            _, body = self.request("/api/remove", {"ids": ["cache/kartpad"]}, headers)
+            self.assertEqual(json.loads(body)["freed"], files.pop("cache/kartpad"))
+            self.assertEqual({i["id"]: i["size"] for i in scan()["items"]}, files)
+
     def test_the_plan_lists_downloads_for_an_offered_game_only(self):
         headers = {"X-PadMint-Token": "secret-token"}
         status, body = self.request("/api/plan?game=kartpad&platform=android", headers=headers)

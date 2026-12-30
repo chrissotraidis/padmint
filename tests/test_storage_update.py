@@ -49,6 +49,22 @@ class StorageTests(FolderTests):
         self.assertFalse((self.home / "games/kartpad-v0.7.9").exists())
         self.assertTrue((self.home / "games/kartpad-v0.8.3").exists())
 
+    def test_linked_caches_do_not_count_or_remove_a_kept_download(self):
+        self.make("games/kartpad-v0.8.3")
+        download = self.home / "games/kartpad-v0.8.3"
+        (self.home / "cache").mkdir()
+        try:
+            (self.home / "cache/kartpad").symlink_to(download, target_is_directory=True)
+            (self.home / "apps").symlink_to(download.parent, target_is_directory=True)
+        except OSError as error:
+            self.skipTest(f"directory links unavailable: {error}")
+        with mock.patch.object(storage, "_host", return_value="macos-arm64"):
+            self.assertEqual([item["id"] for item in storage.items()], ["games/kartpad-v0.8.3"])
+            for item in ("cache/kartpad", "apps/kartpad-v0.8.3"):
+                with self.assertRaises(ValueError):
+                    storage.remove([item])
+        self.assertTrue((download / "file.bin").exists())
+
     def test_an_old_download_is_removed_with_gits_read_only_files(self):
         # Git marks its object files read-only, and Windows refuses to delete those until
         # they are made writable: Remove stopped there, with the folder half gone.

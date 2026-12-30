@@ -43,14 +43,19 @@ def game_of(folder_name):
     return max(matches, key=len) if matches else None
 
 
+def _folders(root):
+    """List only real subfolders. A linked cache can point to a download we keep."""
+    if not root.is_dir() or root.resolve() != root:
+        return []
+    return [path for path in root.iterdir() if path.is_dir() and path.resolve() == path]
+
+
 def items(latest=None):
     """Everything in PadMint's folder worth listing, with whether it may be removed."""
     latest = latest or {}
-    home = tools.home()
+    home = tools.home().resolve()
     found = []
-    games = home / "games"
-    folders = sorted((p for p in games.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime) \
-        if games.is_dir() else []
+    folders = sorted(_folders(home / "games"), key=lambda p: p.stat().st_mtime)
     owner = {path.name: game_of(path.name) for path in folders}
     newest = {}
     for path in folders:
@@ -71,23 +76,19 @@ def items(latest=None):
     lock = tools.lock()
     host = _host()
     wanted = {f"{name}-{tools.version(tool, host)}" for name, tool in lock.items()}
-    root = home / "tools"
-    for path in sorted(root.iterdir()) if root.is_dir() else []:
-        if path.is_dir():
-            used = path.name in wanted
-            found.append({"id": "tools/" + path.name, "kind": "tool", "name": path.name,
-                          "reason": "current" if used else "unused", "removable": not used})
+    for path in sorted(_folders(home / "tools")):
+        used = path.name in wanted
+        found.append({"id": "tools/" + path.name, "kind": "tool", "name": path.name,
+                      "reason": "current" if used else "unused", "removable": not used})
     for sub in ("apps", "cache"):
-        for path in sorted((home / sub).iterdir()) if (home / sub).is_dir() else []:
-            if path.is_dir():
-                found.append({"id": f"{sub}/{path.name}", "kind": sub, "game": path.name if path.name in catalog() else None,
-                              "name": path.name, "reason": "cache", "removable": True})
+        for path in sorted(_folders(home / sub)):
+            found.append({"id": f"{sub}/{path.name}", "kind": sub, "game": path.name if path.name in catalog() else None,
+                          "name": path.name, "reason": "cache", "removable": True})
     current = update.installed()
-    for path in sorted(update.folder().iterdir()) if update.folder().is_dir() else []:
-        if path.is_dir():
-            kept = bool(current) and path.name == current[0]
-            found.append({"id": "padmint/" + path.name, "kind": "padmint", "version": path.name,
-                          "reason": "current" if kept else "old", "removable": not kept})
+    for path in sorted(_folders(home / "padmint")):
+        kept = bool(current) and path.name == current[0]
+        found.append({"id": "padmint/" + path.name, "kind": "padmint", "version": path.name,
+                      "reason": "current" if kept else "old", "removable": not kept})
     return found
 
 
@@ -128,9 +129,9 @@ def remove(ids, latest=None):
     for item_id in ids:
         if item_id not in allowed:
             raise ValueError(f"PadMint keeps {item_id}")
-        path = (home / item_id).resolve()
-        if home not in path.parents:
-            raise ValueError(f"{item_id} is outside PadMint's folder")
+        path = home / item_id
+        if path.resolve() != path or home not in path.parents:
+            raise ValueError(f"PadMint keeps {item_id}")
         freed += size(path)
         # A game's download holds Git's read-only files, and the Android NDK's paths are longer
         # than Windows allows: a plain rmtree stops at either, with the folder half removed.
