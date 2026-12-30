@@ -22,7 +22,10 @@ the copies it built, with the version on each. **Updates** shows the ones behind
 the latest release. **All games** is the full library, with tabs for **Build
 here**, **Ready-made apps**, **GitHub Cloud Build** and **Other routes**. Under
 **Devices**, each iPhone, iPad, this Mac and Android has its own list.
-**Storage** shows the space PadMint uses and frees what it no longer needs.
+Each game page shows how much space that game uses in PadMint’s folder and how
+much you can free. This includes its source downloads, app downloads and caches.
+Shared tools and copies you saved elsewhere are separate. Choose **Storage**
+to review files for all games before removing anything.
 **Settings**, at the bottom, holds the language (English, Spanish or
 Portuguese), your devices, where copies are saved and help. To find a game, just
 start typing.

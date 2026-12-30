@@ -29,8 +29,11 @@ the detail and the evidence.
   and larger text sizes. Grid, list, both carousels, game details, the cover
   prompt and Get It were checked. The 21 library unit tests and 6 library UI
   tests passed. Retest on a physical iPad and an external TV with a controller.
-  Quick start now explains disk usage and cleanup. Per-game storage details
-  remain separate ([#330](https://github.com/chrissotraidis/padmint/issues/330)).
+  Quick start now explains disk usage and cleanup.
+- **After 0.6.19** ([#330](https://github.com/chrissotraidis/padmint/issues/330)).
+  Game pages show the space used by that game's downloads and caches and how
+  much can be removed. The Storage button opens the existing review screen.
+  Shared tools, finished copies outside PadMint and saves are excluded.
 - **PadMint 0.6.18, iPhone and iPad versions** ([#328](https://github.com/chrissotraidis/padmint/issues/328)).
   When the Mac cannot reach an iPad, My games shows the local build and when
   PadMint last saw the iPad copy. Only a local build or a confirmed installation

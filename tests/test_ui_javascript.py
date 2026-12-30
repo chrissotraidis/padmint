@@ -39,6 +39,64 @@ function select(id){choose(id);dev='ios';ready()}
         result = subprocess.run(['node'], input=script, capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_game_storage_counts_only_owned_files_and_opens_storage(self):
+        self.run_case(r'''
+const items=[
+ {game:'a',kind:'game',size:4000000,removable:false},
+ {game:'a',kind:'game',size:2000000,removable:true},
+ {game:'a',kind:'apps',size:1000000,removable:true},
+ {game:'a',kind:'cache',size:3000000,removable:true},
+ {game:'b',kind:'game',size:9000000,removable:false},
+ {kind:'tool',size:3000000000,removable:true}];
+ST={state:'ready',when:Date.now()/1000,items};
+choose('a');
+assert.equal($('gameUsage').textContent,'10 MB in PadMint’s folder · 6 MB can go');
+choose('b');
+assert.equal($('gameUsage').textContent,'9 MB in PadMint’s folder');
+assert.equal(gameUsage('c',items),'0 KB in PadMint’s folder');
+let destination;
+go=v=>{destination=v};
+$('gameStorage').onclick();
+assert.equal(destination,'storage');
+assert.equal(pending.filter(r=>r.url.includes('remove')).length,0);
+''')
+
+    def test_game_storage_polls_once_then_shares_the_scan_across_games(self):
+        self.run_case(r'''
+const calls=[],timeouts=[];
+global.setTimeout=fn=>timeouts.push(fn);
+fetch=async url=>{
+  if(!url.startsWith("/api/storage"))return {json:async()=>goodPlan};
+  calls.push(url);
+  return {json:async()=>calls.length===1?{state:'measuring'}:
+    {state:'ready',when:Date.now()/1000,items:[{game:'a',size:2000000},{game:'b',size:5000000}]}};
+};
+choose('a');
+await new Promise(resolve=>setImmediate(resolve));
+assert.equal($('gameUsage').textContent,S.st_calc);
+await timeouts.shift()();
+assert.equal($('gameUsage').textContent,'2 MB in PadMint’s folder');
+choose('b');
+assert.equal($('gameUsage').textContent,'5 MB in PadMint’s folder');
+assert.deepEqual(calls,['/api/storage?fresh=1','/api/storage']);
+''')
+
+    def test_late_storage_scan_does_not_relabel_another_game(self):
+        self.run_case(r'''
+let finish;
+fetch=()=>new Promise(resolve=>{finish=resolve});
+sel='a';
+const old=loadStorage(true,sel);
+sel='b';
+$('gameUsage').textContent='second game';
+finish({json:async()=>({state:'ready',items:[]})});
+await old;
+assert.equal($('gameUsage').textContent,'second game');
+fetch=async()=>{throw Error('offline')};
+await loadStorage(true,sel);
+assert.equal($('gameUsage').textContent,'');
+''')
+
     def test_last_seen_ipad_does_not_hide_a_build_or_offer_it_again(self):
         self.run_case(r'''
 const kart=D.games[0];kart.id='kartpad';

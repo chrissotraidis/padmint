@@ -1079,7 +1079,9 @@ details.which ul{margin:.4rem 0 .2rem;padding-left:1.2rem;font-size:.9rem;color:
 <section class="intro" id="intro"><h1 data-t="hero_title"></h1><p data-t="hero_text"></p><ol><li data-t="intro_1"></li><li data-t="intro_2"></li><li data-t="intro_3"></li></ol><div class="row"><button class="btn link" id="aboutOpen" data-t="learn_more"></button></div></section>
 <section class="hidden" id="nowBox"></section>
 <section class="hidden" id="shelf"><div class="sechead"><div><h2 id="shelfTitle"></h2><p class="note" id="shelfSub"></p></div><div class="row"><span class="muted small" id="shelfNote"></span><button class="btn small ghost" id="lookAgain"></button></div></div><div id="shelfList"></div></section>
-<section class="card" id="pickCard"><h2 id="pickTitle"></h2><p class="here hidden" id="here"></p><button class="btn back hidden" id="changeGame" data-t="change"></button><div id="hero" class="hidden"></div><div id="copies" class="hidden"></div>
+<section class="card" id="pickCard"><h2 id="pickTitle"></h2><p class="here hidden" id="here"></p><button class="btn back hidden" id="changeGame" data-t="change"></button><div id="hero" class="hidden"></div>
+<div id="gameSpace" class="row hidden"><span id="gameUsage" class="muted small"></span><button type="button" id="gameStorage" class="btn small" data-t="nav_storage"></button></div>
+<div id="copies" class="hidden"></div>
 <div id="finder"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" autocomplete="off"></div><label class="sysw"><select id="system" aria-label="System"></select></label></div>
 <div class="pills" id="pills"><div class="tabs" id="tabs" role="tablist"><button class="tab" data-g="all" role="tab"><span data-t="tab_all"></span><span class="n"></span></button><button class="tab" data-g="build" role="tab"><span data-t="tab_build"></span><span class="n"></span></button><button class="tab" data-g="download" role="tab"><span data-t="tab_download"></span><span class="n"></span></button><button class="tab" data-g="github" role="tab"><span data-t="tab_github"></span><span class="n"></span></button><button class="tab" data-g="later" role="tab"><span id="laterHead" data-t="later_head"></span><span class="n"></span></button><button class="tab" data-g="missing" role="tab"><span data-t="tab_missing"></span><span class="n"></span></button></div></div>
 <p class="note" id="groupNote"></p><div class="list" id="list"></div><p class="small hidden" id="gamePage"><a target="_blank" rel="noopener" id="gamePageLink"></a></p><p class="muted hidden" id="noMatch" data-t="no_match"></p></section>
@@ -1259,6 +1261,7 @@ function hero(x){const cloud=x&&x.cloud&&D.games.some(g=>g.id==x.id),ports=x&&x.
  $("buildRoutes").classList.toggle("hidden",!cloud&&!ports.length);$("cloudRoute").classList.toggle("hidden",!cloud);
  if(cloud){$("cloudText").textContent=x.cloud.text;$("cloudLink").href=x.cloud.url}
  $("otherPorts").classList.toggle("hidden",!ports.length);$("portChoices").replaceChildren(...ports.map(p=>{const b=el("button",p.github?fill("port_github",{name:p.name}):p.name,"btn");b.onclick=()=>choose(p.id);return b}));
+ $("gameSpace").classList.toggle("hidden",!x);
  const h=$("hero");if(!x){h.classList.add("hidden");h.replaceChildren();copiesBox(null);return}
  const kind=groupOf(x.id),body=el("div",null,"hbody"),facts=el("div",null,"facts"),v=latest(x.id),st=stateOf(x.id);h.style.setProperty("--c",colorOf(x));
  body.append(el("h2",x.about?title(x):x.name),el("p",x.name+(systemOf(x)?" · "+fill("original",{system:systemOf(x)}):""),"muted"));
@@ -1311,8 +1314,28 @@ async function watchUpdate(state,go){const r=await (await fetch("/api/update",{h
    state.replaceChildren(el("p",S.up_restarting,"muted loading"));const wait=async()=>{try{const ok=await fetch("/api/versions",{headers:H});if(ok.ok){location.reload();return}}catch(e){}setTimeout(wait,700)};setTimeout(wait,1200)}}}
 // Storage: what PadMint keeps in its folder, and removing what it no longer needs.
 let ST=null;
+$("gameStorage").onclick=()=>go("storage");
+function gameUsage(id,items){
+ const own=items.filter(i=>i.game===id),total=own.reduce((n,i)=>n+i.size,0),removable=own.reduce((n,i)=>n+(i.removable?i.size:0),0);
+ return fill("st_game_size",{size:size(total)})+(removable?" · "+fill("st_can_go",{size:size(removable)}):"")}
+function showGameStorage(id){
+ // Reuse a recent scan when browsing. The Storage page always starts a fresh one.
+ const cached=ST&&ST.state==="ready"&&Date.now()-ST.when*1000<60000;
+ $("gameUsage").textContent=cached?gameUsage(id,ST.items):S.st_calc;
+ if(!cached)loadStorage(true,id)}
 function storageView(){watch=false;sel=null;view="storage";$("form").classList.add("hidden");$("progress").classList.add("hidden");$("storage").classList.remove("hidden");nav("storage");intro();scrollTo({top:0});loadStorage(true)}
-async function loadStorage(fresh){const r=await (await fetch("/api/storage"+(fresh?"?fresh=1":""),{headers:H})).json();if($("storage").classList.contains("hidden"))return;ST=r;renderStorage();if(r.state=="measuring"||r.state=="idle")setTimeout(()=>loadStorage(false),900)}
+async function loadStorage(fresh,id=null){
+ const active=()=>id?sel===id:!$("storage").classList.contains("hidden");
+ if(!active())return;
+ let r;
+ try{r=await (await fetch("/api/storage"+(fresh?"?fresh=1":""),{headers:H})).json()}
+ catch(e){r={state:"failed",error:String(e)}}
+ if(!active())return;
+ ST=r;
+ const pending=r.state==="measuring"||r.state==="idle";
+ if(!id)renderStorage();
+ else if(!pending)$("gameUsage").textContent=r.state==="ready"?gameUsage(id,r.items):"";
+ if(pending)setTimeout(()=>loadStorage(false,id),900)}
 function nameOf(i){const g=i.game&&all().find(x=>x.id==i.game);return g?(g.about?title(g):g.name):i.kind=="padmint"?"PadMint":i.name||i.id}
 function stRow(i){const r=el("div",null,"st-row"),g=i.game&&all().find(x=>x.id==i.game),port=g?g.name:i.name||i.id,game=g&&g.about?title(g):"";let t,sub;
  if(i.kind=="game"){const v=latest(i.game);t=port+" "+(i.version?tagVersion(i.version):"");sub=[game,i.reason=="current"&&v&&v!=tagVersion(i.version)?fill("st_r_behind",{version:v}):S["st_r_"+(i.reason=="current"?"newest":i.reason)]]}
@@ -1393,7 +1416,7 @@ function home(keep){if(!keep)view=(mineIds().length?"mine":"library");$("storage
  $("search").value="";system="";group="all";watch=true;now(null);filters();back(true)}
 $("home").onclick=e=>{e.preventDefault();home()};$("lookAgain").onclick=()=>seen(true);$("home").setAttribute("aria-label",S.home||"PadMint");
 $("settingsSide").onclick=openSettings;{const lc=$("lang").onchange;$("lang").onchange=async()=>{await lc();if($("settingsPanel").parentNode==$("sheetBody"))openSettings()}}$("search").oninput=cards;document.onkeydown=e=>{if(e.key=="Escape"&&!$("sheet").classList.contains("hidden")){closeSheet();return}const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable]"))return;const find=(e.key=="f"&&(e.metaKey||e.ctrlKey))||e.key=="/",typed=e.key.length==1&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/\S/.test(e.key);if(!find&&!typed)return;if(!$("sheet").classList.contains("hidden")||!$("progress").classList.contains("hidden"))return;if(sel)back(true);if(view!="library")go("library");const box=$("search");box.focus();if(find){e.preventDefault();box.select()}};$("changeGame").onclick=back;for(const b of document.querySelectorAll(".backBtn"))b.onclick=back;
-function choose(id){++fileRequest;reading=false;sel=id;file=null;dev=null;editFile=editDev=false;$("fileState").textContent="";$("path").value="";cards();const g=game(),a=app(),w=waiting();
+function choose(id){++fileRequest;reading=false;sel=id;showGameStorage(id);file=null;dev=null;editFile=editDev=false;$("fileState").textContent="";$("path").value="";cards();const g=game(),a=app(),w=waiting();
  $("laterBox").classList.toggle("hidden",!w);
  if(w){$("laterName").textContent=S["route_"+(w.github&&!(w.cloud&&w.cloud.external)?"github":w.route||"other")+"_t"]||w.name;$("laterAbout").textContent="";$("laterText").textContent=(w.steps||[]).length?fill("github_page",{name:w.name}):w.text;$("laterSteps").classList.toggle("hidden",!(w.steps||[]).length);$("laterSteps").replaceChildren(...(w.steps||[]).map(s=>el("li",s)));
   for(const id of ["laterFork","laterSideloadly"])$(id).classList.toggle("hidden",!w.github||!!(w.cloud&&(w.cloud.private||w.cloud.external)));$("laterFork").textContent=S.github_fork;$("laterSideloadly").textContent=S.github_sideloadly;
