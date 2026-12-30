@@ -1,7 +1,7 @@
 # What PadMint still needs
 
 This page answers **"what do we still need to do for PadMint?"** Start here when
-continuing work. **Where we are** (28 December 2026, PadMint **0.6.18**) is the
+continuing work. **Where we are** (30 December 2026, PadMint **0.6.19**) is the
 first section; then what is built but not published. The platform counts under
 "Where it stands" remain the 12 November snapshot, and the dated sections after it
 are history with their evidence. Any PR that finishes an item below updates this
@@ -19,11 +19,18 @@ Evidence and history live in other files:
 - [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md): wording decisions
 - [ROADMAP.md](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md): longer-term ideas and earlier handoffs
 
-## Where we are (28 December 2026)
+## Where we are (30 December 2026)
 
 Ask "where are we at?" and this section is the answer; the rest of the page has
 the detail and the evidence.
 
+- **PadMint 0.6.19, library layout (build 25).** Checked on the iPhone 18 Pro Max
+  simulator with controller hints visible, in portrait and landscape, at default
+  and larger text sizes. Grid, list, both carousels, game details, the cover
+  prompt and Get It were checked. The 21 library unit tests and 6 library UI
+  tests passed. Retest on a physical iPad and an external TV with a controller.
+  Quick start now explains disk usage and cleanup. Per-game storage details
+  remain separate ([#330](https://github.com/chrissotraidis/padmint/issues/330)).
 - **PadMint 0.6.18, iPhone and iPad versions** ([#328](https://github.com/chrissotraidis/padmint/issues/328)).
   When the Mac cannot reach an iPad, My games shows the local build and when
   PadMint last saw the iPad copy. Only a local build or a confirmed installation

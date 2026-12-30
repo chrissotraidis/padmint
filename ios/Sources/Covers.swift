@@ -374,7 +374,8 @@ struct Backdrop: View {
                 if style == .glow, let game, let image = covers.glow(for: game) {
                     Image(uiImage: image).resizable().interpolation(.medium).scaledToFill()
                         .blur(radius: 18)
-                        .opacity(0.6)
+                        // Keep labels legible even over a solid white or black cover.
+                        .opacity(0.28)
                         .id(game.id)
                         .transition(.opacity)
                 }

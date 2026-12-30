@@ -62,6 +62,10 @@ you need, lists anything to install first with a **Check again** button, and
 shows every download and its size before anything starts. Then press **Make my
 copy**. A first build takes from a few minutes to a few hours.
 
+**Disk space.** Building several games can use tens of gigabytes. Open
+**Storage** in the sidebar to see what PadMint keeps and remove old downloads
+and caches. Your installed games, original game files and saves stay in place.
+
 **4. Install it** on your iPhone or iPad with Sideloadly
 ([steps below](#install-on-iphone-or-ipad)). The page also explains Mac and
 Android installs.

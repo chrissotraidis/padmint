@@ -1,10 +1,12 @@
 # PadMint status
 
-What each recent PadMint release changed. Updated **28 December 2026**.
+What each recent PadMint release changed. Updated **30 December 2026**.
 
 **Next work:** [What PadMint still needs](docs/REMAINING.md) is the current
 queue. Older releases, from 0.5.22 back, and the October build evidence are in
 [STATUS-HISTORY.md](STATUS-HISTORY.md).
+
+**v0.6.19** — The iPhone and iPad library (build 25) keeps covers, Play buttons and controller hints on screen at larger text sizes. In landscape, both carousel styles put the game details beside the cover. The cover prompt and installation instructions scroll when space is tight. Game pages stack long labels and give instructions more contrast. Quick start now explains how to reclaim disk space.
 
 **v0.6.18** — When a Mac can’t reach an iPhone or iPad, My games now shows the latest local build and the version PadMint last saw on the device, with the age of each. A saved device record can no longer hide a newer build or prompt you to build it again. A failed check keeps the last successful reading ([#328](https://github.com/chrissotraidis/padmint/issues/328), [#329](https://github.com/chrissotraidis/padmint/pull/329)). The optional iPhone/iPad library is build 24 with no feature changes.
 

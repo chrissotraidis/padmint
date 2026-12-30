@@ -6,6 +6,7 @@ struct LibraryView: View {
     @EnvironmentObject private var covers: CoverStore
     @EnvironmentObject private var focus: ControllerFocus
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var heightClass
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("layout") private var layout: Layout = .grid
@@ -55,17 +56,27 @@ struct LibraryView: View {
         return "library"
     }
 
+    private var gameCount: some View {
+        Text("\(library.installed.count) installed · \(library.games.count) games")
+            .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+            .onTapGesture { if searching { closeSearch() } }
+    }
+
+    private var libraryPage: some View {
+        VStack(spacing: 0) {
+            content
+            hintBar
+        }
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
-            content
+            libraryPage
                 .safeAreaInset(edge: .top, spacing: 0) {
                     VStack(spacing: 10) {
-                        HStack {
-                            Spacer()
-                            Text("\(library.installed.count) installed · \(library.games.count) games")
-                                .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                        if heightClass != .compact {
+                            gameCount.frame(maxWidth: .infinity, alignment: .trailing).padding(.horizontal)
                         }
-                        .padding(.horizontal)
                         FilterBar()
                     }
                     .padding(.bottom, 8)
@@ -77,11 +88,11 @@ struct LibraryView: View {
                 }
                 .navigationTitle("")
                 .navigationBarTitleDisplayMode(.inline)
-                // The hint bar is inset inside the stack, like the header: an inset on the
-                // stack itself left the carousel's Play button under the bar on a TV.
-                .safeAreaInset(edge: .bottom, spacing: 0) { hintBar }
-                .navigationDestination(for: Game.self) {
-                    GameDetail(game: $0).safeAreaInset(edge: .bottom, spacing: 0) { hintBar }
+                .navigationDestination(for: Game.self) { game in
+                    VStack(spacing: 0) {
+                        GameDetail(game: game)
+                        hintBar
+                    }
                 }
                 .modifier(LibrarySearch(attached: !controller || searchRequested, text: $search, isPresented: $searching))
                 .toolbar {
@@ -91,6 +102,9 @@ struct LibraryView: View {
                         ToolbarItem(placement: .topBarLeading) { logo }.sharedBackgroundVisibility(.hidden)
                     } else {
                         ToolbarItem(placement: .topBarLeading) { logo }
+                    }
+                    if heightClass == .compact {
+                        ToolbarItem(placement: .principal) { gameCount }
                     }
                     if controller && !searchRequested {
                         ToolbarItem {
@@ -232,16 +246,18 @@ struct LibraryView: View {
         }
     }
 
-    /// Space for the hint bar, so it never covers the games or a page's last row. A TV crops
-    /// its edges, and iPadOS puts the window's handle at the bottom middle of a second
-    /// screen, so the bar sits higher there.
     /// PadMint's mark for the navigation bar (no glass behind it, unlike the buttons).
     private var logo: some View {
         PadMintMark(size: sizeClass == .regular ? 40 : 30, animated: true).fixedSize()
     }
 
+    // Reserve the bar's height on each page. Keep it clear of the iPadOS window handle on a TV.
     @ViewBuilder private var hintBar: some View {
-        if controller { ControllerHints(items: hints).padding(.bottom, onSecondScreen ? 36 : 0) }
+        if controller {
+            ControllerHints(items: hints)
+                .padding(.top, 6)
+                .padding(.bottom, onSecondScreen ? 36 : 0)
+        }
     }
 
     /// What the hint bar shows for the screen in front.
@@ -299,25 +315,37 @@ private struct ControllerHints: View {
     }
     let items: [Item]
 
-    var body: some View {
-        HStack(spacing: 16) {
-            ForEach(items, id: \.self) { item in
+    private func row(_ group: ArraySlice<Item>) -> some View {
+        HStack(spacing: group.count == items.count ? 16 : 10) {
+            ForEach(group, id: \.self) { item in
                 HStack(spacing: 4) {
                     ForEach(item.symbols, id: \.self) { Image(systemName: $0) }
                     Text(item.label)
                 }
             }
         }
+        .fixedSize()
+    }
+
+    var body: some View {
+        // A wide hint bar must never expand the navigation stack past the screen.
+        ViewThatFits(in: .horizontal) {
+            row(items[...])
+            VStack(spacing: 6) {
+                let split = (items.count + 1) / 2
+                row(items.prefix(split))
+                row(items.dropFirst(split))
+            }
+            ScrollView(.horizontal) { row(items[...]) }
+                .scrollIndicators(.hidden)
+        }
         .font(.footnote.weight(.semibold))
         .foregroundStyle(.secondary)
-        .lineLimit(1)
-        .fixedSize()
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial, in: Capsule())
-        .overlay { Capsule().strokeBorder(Color.primary.opacity(0.1), lineWidth: 0.5) }
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Color.primary.opacity(0.1), lineWidth: 0.5) }
         .padding(.bottom, 6)
-        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 }
@@ -501,10 +529,13 @@ struct GameGrid: View {
     let games: [Game]
     let sort: SortOrder
     let heading: String?
+    @AppStorage("showNames") private var showNames = false
+    @ScaledMetric(relativeTo: .subheadline) private var labelWidth: CGFloat = 104
 
     var body: some View {
         let regular = sizeClass == .regular
         let scale = coverSize.scale
+        let minimum = max((regular ? 150 : 104) * scale, showNames ? min(labelWidth, 240) : 0)
         VStack(alignment: .leading, spacing: 18) {
             if let heading { Text(heading).font(.title2.bold()).padding(.horizontal) }
             ForEach(library.sections(games, by: sort), id: \.title) { section in
@@ -513,7 +544,7 @@ struct GameGrid: View {
                 }
                 // Cells align at the bottom, so covers of mixed shapes stand on one line and a
                 // row is only as tall as its tallest cover (a row of wide N64 boxes stays short).
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: (regular ? 150 : 104) * scale), spacing: regular ? 22 : 14,
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: minimum), spacing: regular ? 22 : 14,
                                              alignment: .bottom)],
                           alignment: .leading, spacing: 26) {
                     ForEach(section.games) { GameTile(game: $0, coverHeight: (regular ? 210 : 140) * scale) }
@@ -546,7 +577,7 @@ struct GameTile: View {
                     Text(game.heading(official: official))
                         .font(.subheadline.weight(.semibold)).lineLimit(2, reservesSpace: true)
                         .multilineTextAlignment(.leading)
-                    Text(game.subheading(official: official)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(game.subheading(official: official)).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -562,19 +593,47 @@ struct GameTile: View {
 
 // MARK: - Carousel
 
+// In landscape on a phone, give the controls their own column so the covers
+// don't collapse as the text grows. Only the caption needs to scroll.
+private struct CarouselStage<Art: View, Caption: View>: View {
+    @Environment(\.verticalSizeClass) private var heightClass
+    @ViewBuilder let art: () -> Art
+    @ViewBuilder let caption: () -> Caption
+
+    var body: some View {
+        let compact = heightClass == .compact
+        let layout = compact ? AnyLayout(HStackLayout(spacing: 8)) : AnyLayout(VStackLayout(spacing: 0))
+        layout {
+            art().clipped()
+            if compact {
+                GeometryReader { space in
+                    ScrollView {
+                        caption().frame(maxWidth: .infinity, minHeight: space.size.height)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                }
+            } else {
+                caption().fixedSize(horizontal: false, vertical: true).layoutPriority(1)
+                Spacer(minLength: 0)
+            }
+        }
+    }
+}
+
 /// The focused game's name, status and buttons under either carousel.
 private struct CarouselCaption: View {
     @EnvironmentObject private var library: LibraryModel
     @Environment(\.gameActions) private var actions
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("officialTitles") private var official = false
+    @Environment(\.verticalSizeClass) private var heightClass
     let game: Game
     let position: String
     /// Turns the carousel by one game, for a controller's left and right.
     let step: (Int) -> Void
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: heightClass == .compact ? 4 : 8) {
             Text(position).font(.caption.weight(.semibold)).foregroundStyle(.secondary).tracking(0.8)
             Text(game.heading(official: official))
                 .font(sizeClass == .regular ? .largeTitle.bold() : .title.bold())
@@ -589,10 +648,10 @@ private struct CarouselCaption: View {
                 .controllerFocus("carousel-game", isDefault: true, lift: 1, handles: .horizontal,
                                  move: { step($0 == .left ? -1 : $0 == .right ? 1 : 0) },
                                  page: { step($0 * 5) }, details: { actions.open(game) }) { actions.play(game) }
-            GameNote(game: game).font(.headline)
+            GameNote(game: game).font(.headline).multilineTextAlignment(.center)
             Button { actions.play(game) } label: {
                 Label(library.canTry(game) ? "Play" : "Get It", systemImage: library.canTry(game) ? "play.fill" : "arrow.down.circle")
-                    .font(.headline).padding(.horizontal, 12)
+                    .font(.headline).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 12)
             }
             .buttonStyle(PrimaryButtonStyle())
             .padding(.top, 6)
@@ -605,6 +664,7 @@ private struct CarouselCaption: View {
 
 /// Real 3D boxes on a reflective floor.
 private struct BoxCarousel: View {
+    @Environment(\.verticalSizeClass) private var heightClass
     @AppStorage("boxMotion") private var boxMotion = true
     @AppStorage("reflections") private var reflections = true
     @EnvironmentObject private var covers: CoverStore
@@ -623,28 +683,26 @@ private struct BoxCarousel: View {
                 if games.isEmpty {
                     ContentUnavailableView("No games match", systemImage: "magnifyingglass")
                 } else {
-                    VStack(spacing: 0) {
+                    CarouselStage {
                         CoverFlow3D(games: games, focused: $focused, faces: { covers.faces(for: $0) }, open: actions.open,
                                     prefetch: { covers.prefetch($0) },
                                     spin: focus.spin.filter { $0.scope == "library" }.map(\.radians).eraseToAnyPublisher())
                             .id("\(reflections)-\(boxMotion)")
                             // Up to 70% of the height: on a wide screen (a TV) the caption below
                             // keeps its room and the boxes take what is left.
-                            .frame(maxHeight: geo.size.height * 0.7)
+                            .frame(maxHeight: heightClass == .compact ? .infinity : geo.size.height * 0.7)
                             // The reflection fades into the floor instead of ending at the edge.
                             .mask {
                                 LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.7),
                                                        .init(color: .clear, location: 0.88)],
                                                startPoint: .top, endPoint: .bottom)
                             }
+                    } caption: {
                         if let current {
                             CarouselCaption(game: current, position: "\(focused + 1) of \(games.count)") { delta in
                                 focused = min(max(focused + delta, 0), games.count - 1)
                             }
-                            .fixedSize(horizontal: false, vertical: true)
-                            .layoutPriority(1)
                         }
-                        Spacer(minLength: 0)
                     }
                     .animation(.easeInOut(duration: 0.25), value: current?.id)
                 }
@@ -657,6 +715,7 @@ private struct BoxCarousel: View {
 
 /// Flat covers turning in a cover flow, for those who prefer it.
 private struct FlatCarousel: View {
+    @Environment(\.verticalSizeClass) private var heightClass
     @Environment(\.gameActions) private var actions
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -668,13 +727,15 @@ private struct FlatCarousel: View {
 
     var body: some View {
         GeometryReader { geo in
-            let itemWidth = min(geo.size.width * (sizeClass == .regular ? 0.36 : 0.66), 460)
+            let compact = heightClass == .compact
+            let width = compact ? (geo.size.width - 8) / 2 : geo.size.width
+            let itemWidth = min(width * (sizeClass == .regular ? 0.36 : 0.66), 460)
             // Leave the caption (name, status and Play) its room on a wide screen such as a TV.
-            let height = max(min(geo.size.height * 0.6, geo.size.height - 250, itemWidth * 1.45), 80)
+            let height = compact ? max(80, geo.size.height - 32)
+                : max(min(geo.size.height * 0.6, geo.size.height - 250, itemWidth * 1.45), 80)
             ZStack {
                 Backdrop(game: current)
-                VStack(spacing: 22) {
-                    Spacer(minLength: 0)
+                CarouselStage {
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(alignment: .bottom, spacing: 0) {
                             ForEach(games) { game in
@@ -700,8 +761,10 @@ private struct FlatCarousel: View {
                     }
                     .scrollTargetBehavior(.viewAligned)
                     .scrollPosition(id: $focused, anchor: .center)
-                    .contentMargins(.horizontal, max((geo.size.width - itemWidth) / 2, 0), for: .scrollContent)
+                    .contentMargins(.horizontal, max((width - itemWidth) / 2, 0), for: .scrollContent)
                     .frame(height: height + 20)
+                    .frame(maxHeight: .infinity)
+                } caption: {
                     if let current {
                         let index = games.firstIndex(of: current) ?? 0
                         CarouselCaption(game: current, position: "\(index + 1) of \(games.count)") { delta in
@@ -709,7 +772,6 @@ private struct FlatCarousel: View {
                             withAnimation(reduceMotion ? nil : .snappy) { focused = games[next].id }
                         }
                     }
-                    Spacer(minLength: 0)
                 }
                 .animation(.easeInOut(duration: 0.25), value: current?.id)
             }

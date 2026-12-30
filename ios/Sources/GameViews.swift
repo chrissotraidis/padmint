@@ -34,6 +34,20 @@ struct GameDetail: View {
 
     private var scope: String { "detail:\(game.id)" }
 
+    @ViewBuilder private var badges: some View {
+        Button { actions.showConsole(game.platform) } label: {
+            Chip(text: game.platform, symbol: "gamecontroller", trailing: "chevron.right")
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Shows every \(game.platform) game")
+        .accessibilityIdentifier("console-badge")
+        .controllerFocus("console", corner: 20, inset: 3) { actions.showConsole(game.platform) }
+        Chip(text: official ? game.name : game.title, symbol: official ? "app" : "text.book.closed")
+        if library.installed.contains(game.id) {
+            Chip(text: "Installed", symbol: "checkmark.circle.fill", selected: true)
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
@@ -42,25 +56,19 @@ struct GameDetail: View {
                     .id("\(reflections)-\(boxMotion)")
                     .frame(height: sizeClass == .regular ? 440 : 330)
                     .overlay(alignment: .bottom) {
-                        Text("Drag to turn the box").font(.caption).foregroundStyle(.secondary).padding(.bottom, 4)
+                        Text("Drag to turn the box").font(.caption)
+                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .background(.regularMaterial, in: Capsule())
                     }
                 VStack(spacing: 8) {
                     Text(game.heading(official: official))
                         .font(.largeTitle.bold()).multilineTextAlignment(.center)
                         .accessibilityIdentifier("detail-title")
-                    HStack(spacing: 8) {
-                        Button { actions.showConsole(game.platform) } label: {
-                            Chip(text: game.platform, symbol: "gamecontroller", trailing: "chevron.right")
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("Shows every \(game.platform) game")
-                        .accessibilityIdentifier("console-badge")
-                        .controllerFocus("console", corner: 20, inset: 3) { actions.showConsole(game.platform) }
-                        Chip(text: official ? game.name : game.title, symbol: official ? "app" : "text.book.closed")
-                        if library.installed.contains(game.id) {
-                            Chip(text: "Installed", symbol: "checkmark.circle.fill", selected: true)
-                        }
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) { badges }
+                        VStack(spacing: 8) { badges }
                     }
+                    .multilineTextAlignment(.center)
                     // The chip says installed; underneath, only what adds to it.
                     if let played = library.playedText(game) {
                         Text(played).font(.subheadline).foregroundStyle(.secondary)
@@ -119,7 +127,6 @@ struct HowToGet: View {
                  ? "\(game.name) is a ready-made app. Install it from its page; PadMint can't see it on this device yet."
                  : "Build \(game.name) with PadMint on your computer and install it on this device. It then shows up here with a check mark.")
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
             Link(game.link == nil ? "Open \(game.name)'s page" : "How to get it with PadMint", destination: page)
                 .buttonStyle(PrimaryButtonStyle())
                 .controllerFocus("how-to-get", isDefault: true, lift: 1.04) { openURL(page) }
@@ -174,18 +181,26 @@ private struct MoreOnConsole: View {
 struct GetGameSheet: View {
     @AppStorage("officialTitles") private var official = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.verticalSizeClass) private var heightClass
     let game: Game
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
-                CoverArt(game: game, corner: 12).frame(maxWidth: 220, maxHeight: 240)
-                Text(game.heading(official: official)).font(.title2.bold()).multilineTextAlignment(.center)
-                Text(game.subheading(official: official)).foregroundStyle(.secondary)
-                HowToGet(game: game)
-                Spacer()
+            let layout = heightClass == .compact ? AnyLayout(HStackLayout(spacing: 24)) : AnyLayout(VStackLayout(spacing: 16))
+            ScrollView {
+                layout {
+                    CoverArt(game: game, corner: 12).frame(maxWidth: 220, maxHeight: 240)
+                    VStack(spacing: 16) {
+                        Text(game.heading(official: official)).font(.title2.bold())
+                        Text(game.subheading(official: official)).foregroundStyle(.secondary)
+                        HowToGet(game: game)
+                    }
+                    .multilineTextAlignment(.center)
+                }
+                .padding(24)
+                .frame(maxWidth: .infinity)
             }
-            .padding(24)
+            .scrollBounceBehavior(.basedOnSize)
             .toolbar { Button("Done") { dismiss() } }
         }
         .environment(\.focusScope, "get")
@@ -199,21 +214,27 @@ struct BoxArtSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(spacing: 18) {
-            PadMintMark(size: 44)
-            Text("Use official covers and titles?").font(.title.bold()).multilineTextAlignment(.center)
-            Text("PadMint can download box art for all \(library.games.count) games from libretro-thumbnails, Steam, GOG and Wikipedia, keep it on this device, and show each game's official title, such as The Legend of Zelda: The Wind Waker, with its PadMint name underneath. PadMint doesn't include box art itself.\n\nYou can change this in Settings, or choose your own picture for any game.")
+        GeometryReader { space in
+            ScrollView {
+                VStack(spacing: 18) {
+                    PadMintMark(size: 44)
+                    Text("Use official covers and titles?").font(.title.bold())
+                    Text("PadMint can download box art for all \(library.games.count) games from libretro-thumbnails, Steam, GOG and Wikipedia, keep it on this device, and show each game's official title, such as The Legend of Zelda: The Wind Waker, with its PadMint name underneath. PadMint doesn't include box art itself.\n\nYou can change this in Settings, or choose your own picture for any game.")
+                        .foregroundStyle(.secondary)
+                    Button { choose(.download) } label: { Text("Use Official Covers and Titles").padding(.vertical, 6).frame(maxWidth: 320) }
+                        .buttonStyle(PrimaryButtonStyle())
+                        .controllerFocus("download", isDefault: true, lift: 1.04) { choose(.download) }
+                    Button("Keep PadMint Art and Names") { choose(.off) }
+                        .padding(.vertical, 6).padding(.horizontal, 10)
+                        .controllerFocus("keep", corner: 10, inset: 0, lift: 1) { choose(.off) }
+                }
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-            Button { choose(.download) } label: { Text("Use Official Covers and Titles").frame(maxWidth: 320) }
-                .buttonStyle(PrimaryButtonStyle())
-                .controllerFocus("download", isDefault: true, lift: 1.04) { choose(.download) }
-            Button("Keep PadMint Art and Names") { choose(.off) }
-                .padding(.vertical, 6).padding(.horizontal, 10)
-                .controllerFocus("keep", corner: 10, inset: 0, lift: 1) { choose(.off) }
+                .padding(32)
+                .frame(maxWidth: space.size.height < 500 ? 760 : 560)
+                .frame(maxWidth: .infinity, minHeight: space.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(32)
-        .frame(maxWidth: 560)
         .interactiveDismissDisabled()
         .environment(\.focusScope, "boxArt")
     }
